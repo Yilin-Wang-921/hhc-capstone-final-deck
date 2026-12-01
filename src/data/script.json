@@ -67,7 +67,7 @@
       "presenter": "yilin",
       "seconds": 20,
       "steps": 0,
-      "headline": "Five sections, five presenters, about 29 minutes.",
+      "headline": "Agenda",
       "script": "I will set up the problem. Cindy covers our research, Shentong explains the platform choice, Sneha walks through the warehouse, I come back for the Power BI dashboard, and Shirley closes with Looker Studio and our recommendations."
     },
     {
@@ -76,7 +76,7 @@
       "presenter": "yilin",
       "seconds": 30,
       "steps": 3,
-      "headline": "Three numbers sum up what we delivered.",
+      "headline": "Key findings",
       "script": "First, {{acmeCheckins}} ACME check-ins now load into one warehouse, and they match HHC's own weekly summary within 2.4 percent. Second, the warehouse costs $0 in year one, and Power BI adds {{pbiYear1}} a year for {{pbiUsers}} users. Third, {{lookerPages}} Looker Studio pages became {{pbiPages}} Power BI pages with a location selector."
     },
     {
@@ -85,7 +85,7 @@
       "presenter": "yilin",
       "seconds": 25,
       "steps": 0,
-      "headline": "HHC reports on three sites across western Pennsylvania.",
+      "headline": "HHC’s three sites",
       "script": "The History Center and the Fort Pitt Museum are in downtown Pittsburgh, and Meadowcroft is in Avella, {{mcDistance}} southwest. In the ACME data, the History Center averages about 412 check-ins a day, Fort Pitt about 109, and Meadowcroft about 88."
     },
     {
@@ -103,7 +103,7 @@
       "presenter": "yilin",
       "seconds": 25,
       "steps": 0,
-      "headline": "One weekly report touches six systems and four manual pipelines.",
+      "headline": "The cost of one weekly report",
       "script": "That one report touches {{systemsTouched}} systems through {{manualPipelines}} manual pipelines, covers {{sites}} sites, and ends in a Looker Studio report with {{lookerPages}} pages to check. Most of it is handled by one person."
     },
     {
@@ -112,7 +112,7 @@
       "presenter": "yilin",
       "seconds": 25,
       "steps": 3,
-      "headline": "The data lives in separate systems with nothing connecting them.",
+      "headline": "The problem",
       "script": "Every number passes through a manual copy step between the source systems and the dashboards. That makes reports slow, makes them depend on one person, and lets copy errors slip in."
     },
     {
@@ -121,7 +121,7 @@
       "presenter": "yilin",
       "seconds": 25,
       "steps": 3,
-      "headline": "Fixing it helps leadership, staff, and the whole organization.",
+      "headline": "Why it matters",
       "script": "Leadership gets one trusted set of numbers. Staff stop copying data and spend that time using it. The organization gets a system without a single point of failure that can take on new sources."
     },
     {
@@ -149,7 +149,7 @@
       "presenter": "cindy",
       "seconds": 40,
       "steps": 4,
-      "headline": "We worked in four overlapping phases from September to November.",
+      "headline": "Our approach",
       "script": "We started by assessing the current workflow through client meetings and HHC's report manuals. We then researched five warehouse platforms, benchmarked against other museums, and from mid-October built a working prototype."
     },
     {
@@ -176,7 +176,7 @@
       "presenter": "cindy",
       "seconds": 40,
       "steps": 3,
-      "headline": "We set aside three platforms that would add work or cost.",
+      "headline": "Why we set aside three platforms",
       "script": "PostgreSQL would leave HHC managing logins, backups and capacity itself. AWS is the most complex and would mean running AWS alongside Microsoft. Snowflake has the highest cost floor, with a connector of about $1,440 a year."
     },
     {
@@ -185,7 +185,7 @@
       "presenter": "cindy",
       "seconds": 45,
       "steps": 0,
-      "headline": "Museums report successfully on both Azure and BigQuery.",
+      "headline": "Museums succeed on both Azure and BigQuery.",
       "script": "The Natural History Museum and the British Museum in London run their reporting on Azure, and the Natural History Museum's retail team saves about 10 hours a week. The Met and the Victoria and Albert Museum use BigQuery."
     },
     {
@@ -212,7 +212,7 @@
       "presenter": "cindy",
       "seconds": 35,
       "steps": 3,
-      "headline": "There is no single best platform; the choice comes down to fit.",
+      "headline": "No single best platform: it comes down to fit.",
       "script": "Both shortlisted platforms work in museums, both cost $0 in year one, and many peers still report by hand. So the deciding factor is fit with HHC's tools and team. Shentong will explain how we chose."
     },
     {
@@ -267,7 +267,7 @@
       "presenter": "shentong",
       "seconds": 60,
       "steps": 4,
-      "headline": "For $42 a month, Power BI gives HHC what free Looker Studio can’t.",
+      "headline": "Why Power BI is worth $42 a month",
       "script": "Looker Studio is free, so why pay for Power BI? Because {{pbiYear1}} a year, about {{pbiMonthly}}, buys four things HHC asked for. HHC requested Power BI at kickoff. Its data model lets one page with a location selector replace three per-site copies, so {{lookerPages}} pages become {{pbiPages}}. It runs inside the Microsoft 365 HHC already pays for, so Power Automate can email reports to leadership. And it addresses the slow, laggy loading staff described in the current setup. That is about {{pbiShareOpex}} of HHC's operating budget."
     },
     {
@@ -276,7 +276,7 @@
       "presenter": "shentong",
       "seconds": 45,
       "steps": 0,
-      "headline": "BigQuery with Looker Studio is the all-Google alternative.",
+      "headline": "The all-Google alternative",
       "script": "Looker Studio is free, staff already use it, and it keeps the warehouse and reports in one Google account. The trade-off is less of the dashboard speed HHC asked for. You can switch between the two options here."
     },
     {
@@ -313,7 +313,7 @@
       "presenter": "sneha",
       "seconds": 50,
       "steps": 3,
-      "headline": "Data flows from five sources through three layers into the dashboards.",
+      "headline": "Architecture",
       "script": "Data now flows from five sources into one BigQuery warehouse. It moves through three layers: raw data as it arrives, a cleaned staging layer, and report-ready marts. Both Power BI and Looker Studio read only the marts."
     },
     {
@@ -331,7 +331,7 @@
       "presenter": "sneha",
       "seconds": 45,
       "steps": 0,
-      "headline": "Every fact table links to the same date and site tables.",
+      "headline": "The star schema",
       "script": "Inside the marts is a star schema. Attendance, web traffic, ads, shop sales and daily context all link to the same date table, and attendance also links to the site table, so reports can compare sources by day and by site."
     },
     {
@@ -367,7 +367,7 @@
       "presenter": "sneha",
       "seconds": 35,
       "steps": 4,
-      "headline": "We designed it to be cheap and simple for a small team.",
+      "headline": "Built for a small team",
       "script": "It runs within BigQuery's free tier. Dashboards read clean views, tables are named by source and content, and new sources plug into the same model."
     },
     {
@@ -376,7 +376,7 @@
       "presenter": "sneha",
       "seconds": 35,
       "steps": 0,
-      "headline": "Four of five sources are live; Shopify waits on credentials.",
+      "headline": "Source status",
       "script": "Google Analytics, weather, ACME and Google Ads are live. Shopify still uses mock data until HHC shares its store credentials. Yilin will now show the Power BI dashboard."
     },
     {
@@ -404,7 +404,7 @@
       "presenter": "yilin",
       "seconds": 27,
       "steps": 0,
-      "headline": "One attendance page with a location selector replaces three copies.",
+      "headline": "Location selector",
       "script": "Each attendance page has buttons for the History Center, Fort Pitt and Meadowcroft. Pick one to see that site, or none to see all three."
     },
     {
@@ -413,7 +413,7 @@
       "presenter": "yilin",
       "seconds": 30,
       "steps": 0,
-      "headline": "The website page shows the latest 30 days at a glance.",
+      "headline": "Web Analytics page",
       "script": "This is the website page. For its latest 30 days it shows {{webViews30}} page views and {{webSessions30}} sessions, with the change against the 30 days before."
     },
     {
@@ -422,7 +422,7 @@
       "presenter": "yilin",
       "seconds": 25,
       "steps": 0,
-      "headline": "Every page opens on its latest 30 days and moves forward on its own.",
+      "headline": "Period selector",
       "script": "The date window moves forward after each data refresh, and the header shows exactly which dates you are looking at. Shirley will cover Looker Studio and our recommendations."
     },
     {
@@ -441,7 +441,7 @@
       "presenter": "shirley",
       "seconds": 40,
       "steps": 0,
-      "headline": "HHC's existing Looker Studio report can read from the same warehouse.",
+      "headline": "Looker Studio on the same warehouse",
       "script": "HHC's current Looker Studio report can connect to the same BigQuery tables. Staff keep a tool they know, and the numbers no longer have to be pasted in by hand."
     },
     {
@@ -459,7 +459,7 @@
       "presenter": "shirley",
       "seconds": 45,
       "steps": 1,
-      "headline": "Monday morning goes from four manual steps to opening a dashboard.",
+      "headline": "Before and after",
       "script": "Before, Monday meant four manual steps across Sheets, Excel, ACME and Looker Studio. After, the data refreshes on a schedule, and staff open a dashboard that is already up to date."
     },
     {
@@ -468,7 +468,7 @@
       "presenter": "shirley",
       "seconds": 40,
       "steps": 4,
-      "headline": "What we did, in four steps.",
+      "headline": "Recap",
       "script": "We assessed {{manualPipelines}} manual pipelines, compared {{platforms}} platforms, benchmarked against museums and {{peersContacted}} peers, and built a warehouse holding {{acmeCheckins}} check-ins."
     },
     {
@@ -477,7 +477,7 @@
       "presenter": "shirley",
       "seconds": 40,
       "steps": 3,
-      "headline": "Three takeaways for HHC.",
+      "headline": "Key takeaways",
       "script": "The warehouse can run at $0 in year one. The reporting tool is the real cost decision, and Power BI is worth about {{pbiMonthly}}. And the data is already validated against HHC's own numbers."
     },
     {
@@ -486,7 +486,7 @@
       "presenter": "shirley",
       "seconds": 45,
       "steps": 4,
-      "headline": "Four limits shaped the prototype.",
+      "headline": "Limitations",
       "script": "Shopify uses mock data. ACME attendance currently ends on {{acmeEnd}}. The ArcGIS zip-code map is still built by hand. And the source of the convention-center events is not yet confirmed."
     },
     {
@@ -495,7 +495,7 @@
       "presenter": "shirley",
       "seconds": 45,
       "steps": 3,
-      "headline": "We recommend three steps to keep the system running.",
+      "headline": "Recommendations",
       "script": "First, keep BigQuery billing on with a budget alert and a daily query limit so costs stay near zero. Second, move the remaining sources to live keys. Third, adopt Power BI at {{pbiRate}} per person per year, and keep Looker Studio as the free fallback on the same warehouse."
     },
     {
@@ -504,7 +504,7 @@
       "presenter": "shirley",
       "seconds": 35,
       "steps": 3,
-      "headline": "Three next steps HHC can take on after the project.",
+      "headline": "Future work",
       "script": "Automate the monthly zip-code map from BigQuery into ArcGIS. Confirm and automate the convention-center events feed. And bring in more systems, like Humanitru and Constant Contact, through the same model. Thank you; we are happy to take questions."
     },
     {

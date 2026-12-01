@@ -58,14 +58,13 @@ export function Agenda({ s }) {
   // per-section planned seconds
   const secs = (id) => SLIDES.filter((x) => x.section === id).reduce((a, x) => a + x.seconds, 0)
   return (
-    <Frame s={s} theme="light" sources={[]} window="30-minute slot · appendix untimed">
+    <Frame s={s} theme="light" sources={[]} window="Appendix follows Q&A">
       <div style={{ display: 'grid', gridTemplateColumns: '1fr', marginTop: 10 }}>
         {rows.map((r, k) => (
-          <div key={r.id} style={{ display: 'grid', gridTemplateColumns: '120px 1fr 380px 140px', alignItems: 'center', padding: '22px 0', borderTop: `1px solid rgba(0,0,0,.14)`, ...(k === rows.length - 1 ? { borderBottom: '1px solid rgba(0,0,0,.14)' } : {}) }}>
+          <div key={r.id} style={{ display: 'grid', gridTemplateColumns: '120px 1fr 400px', alignItems: 'center', padding: '28px 0', borderTop: `1px solid rgba(0,0,0,.14)`, ...(k === rows.length - 1 ? { borderBottom: '1px solid rgba(0,0,0,.14)' } : {}) }}>
             <span className="mono" style={{ fontSize: 26, color: C.accent }}>{r.n}</span>
             <span><span className="disp" style={{ fontSize: 38, fontWeight: 600 }}>{r.title}</span><span style={{ fontSize: 24, opacity: .6, marginLeft: 22 }}>{r.subtitle}</span></span>
-            <span style={{ fontSize: 26, fontWeight: 500 }}>{P[r.presenter].name}</span>
-            <span className="mono" style={{ fontSize: 22, opacity: .6, textAlign: 'right' }}>{fmtMin(secs(r.id))}</span>
+            <span style={{ fontSize: 28, fontWeight: 500, textAlign: 'right' }}>{P[r.presenter].name}</span>
           </div>
         ))}
       </div>
@@ -121,7 +120,7 @@ export function Sites({ s }) {
           ))}
           <div className="mono" style={{ fontSize: 20, opacity: .55 }}>avg. check-ins per day</div>
         </div>
-        <div style={{ position: 'relative', marginTop: -40 }}><SitesMap w={1050} h={700} /></div>
+        <div style={{ position: 'relative' }}><SitesMap w={1050} h={640} /></div>
       </div>
     </Frame>
   )

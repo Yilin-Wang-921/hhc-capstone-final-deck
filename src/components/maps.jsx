@@ -14,38 +14,50 @@ const NEIGH = ['39', '54', '24', '10', '34', '36'] // OH WV MD DE NJ NY
 const neighbours = states.features.filter((f) => NEIGH.includes(f.id))
 const ALLEGHENY = '42003', WASHINGTON = '42125'
 
-/** Western-Pennsylvania map of HHC's three sites, with callout labels (the two Pittsburgh sites are ~1 mile apart). */
+// south-western PA counties the map zooms to (FIPS)
+const SW = ['42003', '42125', '42129', '42007', '42019', '42005', '42051', '42059', '42073', '42063', '42111']
+const swCounties = paCounties.filter((f) => SW.includes(f.id))
+const COUNTY_NAMES = { '42003': ['Allegheny', -80.02, 40.6], '42125': ['Washington', -80.18, 40.13], '42129': ['Westmoreland', -79.5, 40.18], '42007': ['Beaver', -80.35, 40.7], '42019': ['Butler', -79.92, 40.76] }
+
+/** South-western Pennsylvania map of HHC's three sites, with callout labels (the two Pittsburgh sites are ~1 mile apart). */
 export function SitesMap({ w = 1060, h = 740, dark = true }) {
   const { on, off, el } = useTip()
-  const proj = useMemo(() => geoConicConformal().parallels([39.9, 42]).rotate([77.8, 0]).fitExtent([[10, 10], [w - 10, h - 10]], PA), [w, h])
+  const proj = useMemo(() => geoMercator().fitExtent([[0, 0], [w, h]], { type: 'MultiPoint', coordinates: [[-81.12, 40.78], [-79.35, 40.78], [-81.12, 39.98], [-79.35, 39.98]] }), [w, h])
   const path = geoPath(proj)
   const ink = dark ? '#f1ece4' : C.ink
   const sites = facts.sites
-  // callout end-points (offsets in px from the dot)
-  const call = { hhc: [150, -150], fp: [150, -40], mc: [150, 90] }
+  const call = { hhc: [170, -110, 'start'], fp: [170, 60, 'start'], mc: [-120, 110, 'end'] }
+  const stateLabel = (name, lon, lat) => { const [x, y] = proj([lon, lat]); return <text x={x} y={y} fill={ink} opacity=".28" fontSize="24" className="t-disp" letterSpacing="6" textAnchor="middle">{name}</text> }
   return (
     <div style={{ position: 'relative', width: w, height: h }}>
       <svg width={w} height={h} style={{ overflow: 'hidden' }}>
-        {neighbours.map((f) => <path key={f.id} d={path(f)} fill="none" stroke={ink} strokeOpacity=".1" strokeWidth="1.2" />)}
+        {neighbours.map((f) => <path key={f.id} d={path(f)} fill={dark ? 'rgba(255,255,255,.015)' : 'rgba(0,0,0,.02)'} stroke={ink} strokeOpacity=".22" strokeWidth="1.5" />)}
         {paCounties.map((f) => (
-          <path key={f.id} d={path(f)} fill={f.id === ALLEGHENY || f.id === WASHINGTON ? (dark ? 'rgba(255,255,255,.1)' : 'rgba(0,0,0,.07)') : (dark ? 'rgba(255,255,255,.025)' : 'rgba(0,0,0,.025)')} stroke={ink} strokeOpacity=".14" strokeWidth=".8" />
+          <path key={f.id} d={path(f)} fill={f.id === ALLEGHENY || f.id === WASHINGTON ? (dark ? 'rgba(255,255,255,.1)' : 'rgba(0,0,0,.07)') : (dark ? 'rgba(255,255,255,.035)' : 'rgba(0,0,0,.03)')} stroke={ink} strokeOpacity=".22" strokeWidth="1" />
         ))}
-        <path d={path(PA)} fill="none" stroke={ink} strokeOpacity=".5" strokeWidth="2" />
-        <text x={path.centroid(PA)[0] + 30} y={path.centroid(PA)[1] + 10} fill={ink} opacity=".3" fontSize="32" className="t-disp" letterSpacing="8">PENNSYLVANIA</text>
+        <path d={path(PA)} fill="none" stroke={ink} strokeOpacity=".55" strokeWidth="2.5" />
+        {Object.entries(COUNTY_NAMES).map(([id, [n, lon, lat]]) => {
+          const [x, y] = proj([lon, lat])
+          return <text key={id} x={x} y={y} textAnchor="middle" fill={ink} opacity=".35" fontSize="20" className="t-mono">{n.toUpperCase()}</text>
+        })}
+        {stateLabel('OHIO', -80.78, 40.62)}
+        {stateLabel('W. VA.', -80.62, 40.05)}
         {sites.map((s) => {
-          const [x, y] = proj([s.lon, s.lat]); const [dx, dy] = call[s.id]
+          const [x, y] = proj([s.lon, s.lat]); const [dx, dy, anchor] = call[s.id]
+          const tx = x + dx + (anchor === 'end' ? -12 : 12)
           return (
             <g key={s.id} className="hit" onMouseEnter={on(x, y, <span><b>{s.full}</b><br />{s.town} · ~{fmt(s.avgDaily)} check-ins/day</span>)} onMouseLeave={off}>
-              <polyline points={`${x},${y} ${x + dx * .55},${y + dy} ${x + dx},${y + dy}`} fill="none" stroke={ENTITY[s.id]} strokeWidth="2" />
-              <circle cx={x} cy={y} r="9" fill={ENTITY[s.id]} stroke={dark ? '#121212' : '#fff'} strokeWidth="2.5" />
-              <text x={x + dx + 12} y={y + dy + 9} fill={ink} fontSize="26" fontWeight="600">{s.name}</text>
-              <text x={x + dx + 12} y={y + dy + 38} fill={ink} fontSize="20" opacity=".55" className="t-mono">{s.town}</text>
+              <polyline points={`${x},${y} ${x + dx * .45},${y + dy} ${x + dx},${y + dy}`} fill="none" stroke={ENTITY[s.id]} strokeWidth="2.5" />
+              <circle cx={x} cy={y} r="11" fill={ENTITY[s.id]} stroke={dark ? '#121212' : '#fff'} strokeWidth="3" />
+              <text x={tx} y={y + dy + 9} textAnchor={anchor} fill={ink} fontSize="28" fontWeight="600">{s.name}</text>
+              <text x={tx} y={y + dy + 40} textAnchor={anchor} fill={ink} fontSize="20" opacity=".6" className="t-mono">{s.town}</text>
             </g>
           )
         })}
         {(() => { const a = proj([facts.sites[0].lon, facts.sites[0].lat]), b = proj([facts.sites[2].lon, facts.sites[2].lat]); return (
-          <g><line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={ink} strokeOpacity=".5" strokeDasharray="3 5" />
-            <text x={(a[0] + b[0]) / 2 + 14} y={(a[1] + b[1]) / 2 + 22} textAnchor="start" fill={ink} opacity=".7" fontSize="20" className="t-mono">~{facts.f.mcDistance.value} mi</text></g>) })()}
+          <g><line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={ink} strokeOpacity=".55" strokeDasharray="4 6" strokeWidth="1.5" />
+            <text x={(a[0] + b[0]) / 2 - 14} y={(a[1] + b[1]) / 2 + 34} textAnchor="end" fill={ink} opacity=".75" fontSize="22" className="t-mono">~{facts.f.mcDistance.value} mi</text></g>) })()}
+        {(() => { const [x, y] = proj([-79.6, 40.04]); return <g transform={`translate(${x},${y})`}><line x1="0" x2={proj([-79.6 + 10 / 53, 40.04])[0] - x} y1="0" y2="0" stroke={ink} strokeOpacity=".6" strokeWidth="2" /><text x="0" y="-12" fill={ink} opacity=".6" fontSize="20" className="t-mono">10 mi</text></g> })()}
       </svg>
       {el}
     </div>
