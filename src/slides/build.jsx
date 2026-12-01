@@ -46,35 +46,43 @@ export function Architecture({ s }) {
   )
 }
 
-// ---------- timeline: clickable markers ----------
+// ---------- timeline: clickable markers + event cards ----------
 export function Timeline({ s }) {
   const t = facts.buildTimeline
   const [pick, setPick] = useState(t.length - 1)
   const d0 = new Date('2026-11-01'), d1 = new Date('2026-11-30'), W = 1640
   const x = (d) => ((new Date(d) - d0) / (d1 - d0)) * W
-  const cur = t[pick]
+  const ic = ['db', 'key', 'globe', 'ticket']
   return (
-    <Frame s={s} theme="light" window="November 2026 · click a date" sources={['buildLog']}>
-      <svg width="1696" height="250" viewBox="-20 0 1696 250">
-        <line x1="0" x2={W} y1="140" y2="140" stroke={C.ink} strokeWidth="2" />
-        {[1, 8, 15, 22, 29].map((d) => <g key={d}><line x1={x(`2026-11-${String(d).padStart(2, '0')}`)} x2={x(`2026-11-${String(d).padStart(2, '0')}`)} y1="132" y2="148" stroke={C.ink} /><text x={x(`2026-11-${String(d).padStart(2, '0')}`)} y="182" textAnchor="middle" fontSize="20" className="t-mono" opacity=".5">Nov {d}</text></g>)}
+    <Frame s={s} theme="light" window="November 2026 · click a date or card" sources={['buildLog']}>
+      <svg width="1696" height="200" viewBox="-28 0 1696 200">
+        <line x1="0" x2={W} y1="120" y2="120" stroke={C.ink} strokeWidth="2" />
+        {[1, 8, 15, 22, 29].map((d) => { const dd = `2026-11-${String(d).padStart(2, '0')}`; return <g key={d}><line x1={x(dd)} x2={x(dd)} y1="112" y2="128" stroke={C.ink} /><text x={x(dd)} y="162" textAnchor="middle" fontSize="20" className="t-mono" opacity=".5">Nov {d}</text></g> })}
         {t.map((e, k) => {
           const sel = k === pick
           return (
             <g key={e.date} className="hit" onClick={() => setPick(k)}>
-              <line x1={x(e.date)} x2={x(e.date)} y1="140" y2="60" stroke={sel ? C.accent : C.ink} strokeOpacity={sel ? 1 : .3} strokeWidth="2" />
-              <circle cx={x(e.date)} cy="140" r={sel ? 20 : 14} fill={sel ? C.accent : C.paper} stroke={sel ? C.accent : C.ink} strokeWidth="3" />
-              <text x={x(e.date)} y="44" textAnchor="middle" fontSize="26" fontWeight="600" fill={sel ? C.accent : C.ink} className="t-disp">{e.label}</text>
+              <line x1={x(e.date)} x2={x(e.date)} y1="120" y2="50" stroke={sel ? C.accent : C.ink} strokeOpacity={sel ? 1 : .3} strokeWidth="2" />
+              <circle cx={x(e.date)} cy="120" r={sel ? 20 : 14} fill={sel ? C.accent : C.paper} stroke={sel ? C.accent : C.ink} strokeWidth="3" />
+              <text x={x(e.date)} y="36" textAnchor="middle" fontSize="26" fontWeight="600" fill={sel ? C.accent : C.ink} className="t-disp">{e.label}</text>
             </g>
           )
         })}
       </svg>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 80, marginTop: 30 }}>
-        <div>
-          <div className="mono" style={{ fontSize: 22, color: C.accent }}>{cur.label}</div>
-          <div className="disp" style={{ fontSize: 50, fontWeight: 600, marginTop: 12, lineHeight: 1.1 }}>{cur.title}</div>
-        </div>
-        <div style={{ fontSize: 28, lineHeight: 1.5, opacity: .8, borderLeft: `3px solid ${C.accent}`, paddingLeft: 36, alignSelf: 'start' }}>{cur.detail}</div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 24, marginTop: 30 }}>
+        {t.map((e, k) => {
+          const sel = k === pick
+          return (
+            <div key={e.date} className="card hit" onClick={() => setPick(k)} style={{ minHeight: 380, padding: 34, borderTop: `6px solid ${sel ? C.accent : 'rgba(0,0,0,.15)'}`, background: sel ? '#fff' : undefined, boxShadow: sel ? '0 14px 40px rgba(0,0,0,.08)' : 'none', transition: 'all .25s' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span className="mono" style={{ fontSize: 22, color: sel ? C.accent : C.ink, opacity: sel ? 1 : .6 }}>{e.label}</span>
+                <Icon name={ic[k]} size={40} color={sel ? C.accent : C.grey} />
+              </div>
+              <div className="disp" style={{ fontSize: 32, fontWeight: 600, marginTop: 26, lineHeight: 1.12 }}>{e.title}</div>
+              <div style={{ fontSize: 23, marginTop: 14, opacity: .75, lineHeight: 1.45 }}>{e.detail}</div>
+            </div>
+          )
+        })}
       </div>
     </Frame>
   )

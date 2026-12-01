@@ -37,12 +37,12 @@ export function ToolChoice({ s }) {
   return (
     <Frame s={s} theme="light" window="Either tool reads the same warehouse" sources={['pbiRate', 'research']}>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 220px 1fr', alignItems: 'center', height: '100%', paddingBottom: 30 }}>
-        {side('Power BI', ENTITY.powerbi, F.pbiRate.label, ['Faster dashboards', 'What HHC asked for first', 'Location selector built'])}
+        {side('Power BI · recommended', ENTITY.powerbi, F.pbiRate.label, ['Faster dashboards', 'One model for all three sites', 'Fits Microsoft 365 + Power Automate'])}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
           <Icon name="db" size={70} color={ENTITY.bigquery} />
           <div className="mono" style={{ fontSize: 20, textAlign: 'center', opacity: .7 }}>same<br />BigQuery<br />warehouse</div>
         </div>
-        {side('Looker Studio', ENTITY.looker, '$0', ['Free at any size', 'Staff already use it', 'One Google account'])}
+        {side('Looker Studio · fallback', ENTITY.looker, '$0', ['Free at any size', 'Staff already use it', 'Reads the same warehouse'])}
       </div>
     </Frame>
   )
@@ -111,28 +111,43 @@ export function Recap({ s }) {
 
 // ---------- takeaways: infographic cards ----------
 export function Takeaways({ s }) {
+  const card = { display: 'flex', flexDirection: 'column', padding: 44 }
   return (
     <Frame s={s} theme="dark" window="Year-one costs · validation FY25–FY26" sources={['research', 'buildLog']}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 36, height: '100%', paddingBottom: 40 }}>
-        <R at={1} className="card" style={{ display: 'flex', flexDirection: 'column' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 36, height: '100%', alignItems: 'center' }}>
+        <R at={1} className="card" style={card}>
           <div className="kicker">01 · Cost</div>
-          <div className="hero" style={{ fontSize: 180, marginTop: 'auto', color: '#8fb0cf' }}>$0</div>
-          <h3 style={{ marginTop: 20 }}>The warehouse can run free in year one</h3>
+          <div style={{ height: 300, display: 'flex', alignItems: 'center' }}><span className="hero" style={{ fontSize: 220, color: '#8fb0cf' }}>$0</span></div>
+          <h3>The warehouse runs free in year one</h3>
+          <p>BigQuery’s free tier covers HHC’s current data.</p>
         </R>
-        <R at={2} className="card" style={{ display: 'flex', flexDirection: 'column' }}>
+        <R at={2} className="card" style={card}>
           <div className="kicker">02 · Decision</div>
-          <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'flex-end', gap: 26, height: 200 }}>
-            <div style={{ textAlign: 'center' }}><div className="mono" style={{ fontSize: 22 }}>$0</div><div style={{ width: 90, height: 6, background: ENTITY.looker, marginTop: 8 }} /><div className="mono" style={{ fontSize: 20, opacity: .6, marginTop: 8 }}>Looker</div></div>
-            <div style={{ textAlign: 'center' }}><div className="mono" style={{ fontSize: 22 }}>{F.pbiYear1.label}</div><div style={{ width: 90, height: 150, background: ENTITY.powerbi, marginTop: 8 }} /><div className="mono" style={{ fontSize: 20, opacity: .6, marginTop: 8 }}>Power BI</div></div>
+          <div style={{ height: 300, display: 'flex', alignItems: 'flex-end', gap: 40, paddingBottom: 10, marginTop: 10 }}>
+            {[['Looker', 0, ENTITY.looker], ['Power BI', 504, ENTITY.powerbi]].map(([n, v, c]) => (
+              <div key={n} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                <span className="disp" style={{ fontSize: 40, fontWeight: 600 }}>${v}</span>
+                <div style={{ width: 130, height: v ? 170 : 6, background: c, marginTop: 10, borderRadius: 2 }} />
+                <span className="mono" style={{ fontSize: 20, opacity: .65, marginTop: 10 }}>{n}</span>
+              </div>
+            ))}
           </div>
-          <h3 style={{ marginTop: 20 }}>The reporting tool is the real cost decision</h3>
+          <h3>The reporting tool is the real cost decision</h3>
+          <p>We recommend Power BI: {F.pbiMonthly.label} for speed and one model.</p>
         </R>
-        <R at={3} className="card" style={{ display: 'flex', flexDirection: 'column' }}>
+        <R at={3} className="card" style={card}>
           <div className="kicker">03 · Trust</div>
-          <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'baseline', gap: 20 }}>
-            <Icon name="shield" size={80} color={C.accentSoft} /><span className="hero" style={{ fontSize: 120, color: C.accentSoft }}>2.4%</span>
+          <div style={{ height: 300, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 22 }}>
+            {[['FY25', F.matchFY25.label, .6], ['FY26', F.matchFY26.label, 2.4]].map(([fy, l, v]) => (
+              <div key={fy}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 22 }}><span className="mono" style={{ opacity: .65 }}>{fy}</span><span className="disp" style={{ fontSize: 44, fontWeight: 600, color: C.accentSoft }}>{l}</span></div>
+                <div style={{ height: 10, background: 'rgba(255,255,255,.1)', marginTop: 8, borderRadius: 2 }}><div style={{ width: `${(v / 5) * 100}%`, height: '100%', background: C.accentSoft, borderRadius: 2 }} /></div>
+              </div>
+            ))}
+            <div className="mono" style={{ fontSize: 20, opacity: .5 }}>gap vs HHC weekly summary (scale 0–5%)</div>
           </div>
-          <h3 style={{ marginTop: 20 }}>Data validated against HHC's own numbers</h3>
+          <h3>Data validated against HHC’s own numbers</h3>
+          <p>ACME totals match within 2.4% in both years.</p>
         </R>
       </div>
     </Frame>
@@ -166,7 +181,7 @@ export function Recs({ s }) {
   const it = [
     ['shield', 'Protect the free tier', 'Keep BigQuery billing on with a budget alert and a daily query limit.'],
     ['key', 'Move sources to live keys', 'Connect Shopify and the remaining sources with HHC-owned credentials.'],
-    ['scale', 'Choose the dashboard tool', `Power BI at ${F.pbiRate.label} per person per year, or Looker Studio for free.`],
+    ['chart', 'Adopt Power BI', `${F.pbiRate.label} per person per year; Looker Studio stays a free fallback on the same warehouse.`],
   ]
   return (
     <Frame s={s} theme="dark" window="Recommended next 90 days" sources={['research', 'bqPricing', 'pbiRate']}>

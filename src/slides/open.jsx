@@ -74,22 +74,25 @@ export function Agenda({ s }) {
 }
 const fmtMin = (t) => (t ? `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}` : '')
 
-// ---------- 3 findings: three hero numbers ----------
+// ---------- 3 findings: three hero numbers as horizontal bands ----------
 export function Findings({ s }) {
   const items = [
-    { n: F.acmeCheckins.label, k: 'ACME check-ins in one warehouse', d: <>Annual totals within <b>2.4%</b> of HHC's own weekly summary</>, src: 'buildLog' },
-    { n: '$0', k: 'warehouse cost in year one', d: <>Power BI adds <b>{F.pbiYear1.label}/yr</b> for {F.pbiUsers.label} users; Looker Studio stays free</>, src: 'research' },
-    { n: <>{F.lookerPages.label}<span style={{ opacity: .35, margin: '0 .12em' }}>→</span>{F.pbiPages.label}</>, k: 'report pages', d: <>One page per topic, with a location selector instead of per-site copies</>, src: 'pbi' },
+    { n: F.acmeCheckins.label, k: 'Built', t: 'ACME check-ins in one warehouse', d: <>Annual totals within <b>2.4%</b> of HHC's own weekly summary</>, c: C.accentSoft },
+    { n: '$0', k: 'Cost', t: 'Warehouse cost in year one', d: <>Power BI adds <b>{F.pbiYear1.label}/yr</b> for {F.pbiUsers.label} users</>, c: '#f1ece4' },
+    { n: <>{F.lookerPages.label}<span style={{ opacity: .35, margin: '0 .18em', fontSize: '.7em', verticalAlign: '.12em' }}>→</span>{F.pbiPages.label}</>, k: 'Simplified', t: 'Report pages', d: <>One page per topic, with a location selector instead of per-site copies</>, c: '#f1ece4' },
   ]
   return (
     <Frame s={s} theme="dark" window="ACME Oct 2023 – Jul 2026 · costs are year one" sources={['buildLog', 'research', 'looker']}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1.25fr 1fr 1fr', gap: 64, height: '100%', alignItems: 'end', paddingBottom: 56 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'center' }}>
         {items.map((it, k) => (
-          <R at={k + 1} key={k}>
-            <div className="hero" style={{ fontSize: k === 0 ? 170 : 190, color: k === 0 ? C.accentSoft : '#f1ece4' }}>{it.n}</div>
-            <div className="kicker" style={{ marginTop: 28 }}>{it.k}</div>
-            <div style={{ height: 2, background: 'rgba(255,255,255,.2)', margin: '22px 0' }} />
-            <div style={{ fontSize: 26, opacity: .85, lineHeight: 1.4 }}>{it.d}</div>
+          <R at={k + 1} key={k} style={{ display: 'grid', gridTemplateColumns: '90px 780px 1fr', alignItems: 'center', padding: '26px 0', borderTop: '1px solid rgba(255,255,255,.14)', ...(k === 2 ? { borderBottom: '1px solid rgba(255,255,255,.14)' } : {}) }}>
+            <span className="mono" style={{ fontSize: 22, color: C.accentSoft }}>0{k + 1}</span>
+            <span className="hero" style={{ fontSize: 150, color: it.c }}>{it.n}</span>
+            <span>
+              <span className="kicker">{it.k}</span>
+              <span className="disp" style={{ display: 'block', fontSize: 40, fontWeight: 600, marginTop: 8 }}>{it.t}</span>
+              <span style={{ display: 'block', fontSize: 26, opacity: .78, marginTop: 8 }}>{it.d}</span>
+            </span>
           </R>
         ))}
       </div>
@@ -242,11 +245,11 @@ export function Value({ s }) {
   ]
   return (
     <Frame s={s} theme="light" sources={['manuals']} window="Benefits of an automated pipeline">
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 36, height: '100%', alignItems: 'stretch', paddingBottom: 50 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 36, height: '100%', alignItems: 'center', paddingBottom: 20 }}>
         {cards.map((c, k) => (
-          <R at={k + 1} key={k} className="card" style={{ display: 'flex', flexDirection: 'column', borderTop: `6px solid ${C.accent}` }}>
-            <Icon name={c.i} size={64} color={C.accent} />
-            <div className="kicker" style={{ marginTop: 'auto' }}>{c.who}</div>
+          <R at={k + 1} key={k} className="card" style={{ display: 'flex', flexDirection: 'column', borderTop: `6px solid ${C.accent}`, padding: 44, minHeight: 470 }}>
+            <Icon name={c.i} size={72} color={C.accent} />
+            <div className="kicker" style={{ marginTop: 70 }}>{c.who}</div>
             <h3 style={{ marginTop: 14, fontSize: 42 }}>{c.t}</h3>
             <p>{c.d}</p>
           </R>

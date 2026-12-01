@@ -42,13 +42,13 @@ export function Configs({ s }) {
 export function Slider({ s }) {
   const [u, setU] = useState(F.pbiUsers.value)
   const rate = F.pbiRate.value
-  const W = 1000, H = 440, maxU = 40, maxC = 2100
+  const W = 1000, H = 540, maxU = 40, maxC = 2100
   const x = (v) => (v / maxU) * W, y = (v) => H - (v / maxC) * H
   return (
     <Frame s={s} theme="dark" window="Power BI Pro, nonprofit rate, per year" sources={['pbiRate', 'research']}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 520px', gap: 70, height: '100%' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 520px', gap: 70, height: '100%', alignItems: 'center' }}>
         <div>
-          <svg width="1120" height="520" viewBox="-80 -20 1120 520" style={{ overflow: 'visible' }}>
+          <svg width="1120" height="640" viewBox="-80 -20 1120 640" style={{ overflow: 'visible' }}>
             {[0, 500, 1000, 1500, 2000].map((t) => (
               <g key={t}><line x1="0" x2={W} y1={y(t)} y2={y(t)} stroke="#fff" strokeOpacity=".08" />
                 <text x="-18" y={y(t) + 7} textAnchor="end" fontSize="20" className="t-mono" fill="#fff" opacity=".5">${fmt(t)}</text></g>
@@ -61,7 +61,7 @@ export function Slider({ s }) {
             <text x={x(36)} y={y(36 * rate) - 24} textAnchor="end" fontSize="24" fill={ENTITY.powerbi} fontWeight="600">Power BI</text>
             <line x1={x(u)} x2={x(u)} y1={y(u * rate)} y2={H} stroke="#fff" strokeOpacity=".35" strokeDasharray="4 6" />
             <circle cx={x(u)} cy={y(u * rate)} r="13" fill={ENTITY.powerbi} stroke="#121212" strokeWidth="4" />
-            {[10, 25].map((m) => <circle key={m} cx={x(m)} cy={y(m * rate)} r="5" fill="#fff" opacity=".6" />)}
+            {[10, 25].map((m) => <g key={m}><circle cx={x(m)} cy={y(m * rate)} r="6" fill="#fff" opacity=".7" /><text x={x(m) + 16} y={y(m * rate) + 34} fontSize="20" fill="#fff" opacity=".6" className="t-mono">{m} users · {money(Math.round(m * rate))}</text></g>)}
           </svg>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
@@ -113,30 +113,31 @@ export function Native({ s }) {
 // ---------- free tier: step price chart ----------
 export function FreeTier({ s }) {
   const { on, off, el } = useTip()
-  const W = 900, H = 400, maxT = 4, maxC = 20
+  const W = 940, H = 500, maxT = 4, maxC = 20
   const x = (v) => (v / maxT) * W, y = (v) => H - (v / maxC) * H
   const cost = (t) => Math.max(0, t - 1) * F.bqQueryOver.value
   return (
-    <Frame s={s} theme="light" window="BigQuery on-demand pricing, monthly" sources={['bqPricing']}>
-      <div style={{ display: 'grid', gridTemplateColumns: '520px 1fr', gap: 80, height: '100%' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 40, justifyContent: 'center' }}>
-          {[[F.bqFreeStorage.label, 'storage free each month', 'db'], [F.bqFreeQuery.label, 'queries free each month', 'search'], [F.bqQueryOver.label, 'per TiB of queries beyond that', 'dollar']].map(([n, l, i], k) => (
+    <Frame s={s} theme="light" window="BigQuery on-demand pricing, monthly · Google states limits in binary units (10 GiB ≈ 10.7 GB, 1 TiB ≈ 1.1 TB)" sources={['bqPricing']}>
+      <div style={{ display: 'grid', gridTemplateColumns: '520px 1fr', gap: 80, height: '100%', alignItems: 'center' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 48, justifyContent: 'center' }}>
+          {[[F.bqFreeStorage.label, 'of storage free each month', 'db'], [F.bqFreeQuery.label, 'of queries free each month', 'search'], [F.bqQueryOver.label, 'per TB of queries beyond that', 'dollar']].map(([n, l, i], k) => (
             <div key={k} style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
               <Icon name={i} size={48} color={k === 2 ? C.accent : ENTITY.bigquery} />
-              <div><div className="hero" style={{ fontSize: 84, color: k === 2 ? C.accent : C.ink }}>{n}</div><div style={{ fontSize: 24, opacity: .7, marginTop: 6 }}>{l}</div></div>
+              <div><div className="hero" style={{ fontSize: 100, color: k === 2 ? C.accent : C.ink }}>{n}</div><div style={{ fontSize: 24, opacity: .7, marginTop: 6 }}>{l}</div></div>
             </div>
           ))}
         </div>
         <div style={{ position: 'relative' }}>
-          <svg width="1060" height="560" viewBox="-90 -30 1060 560" style={{ overflow: 'visible' }}>
+          <svg width="1060" height="640" viewBox="-90 -30 1060 640" style={{ overflow: 'visible' }}>
             <rect x="0" y="0" width={x(1)} height={H} fill={ENTITY.bigquery} opacity=".1" />
             <text x={x(.5)} y="40" textAnchor="middle" fontSize="22" fill={ENTITY.bigquery} fontWeight="600">FREE</text>
             <text x={x(.5)} y="70" textAnchor="middle" fontSize="20" fill={ENTITY.bigquery} className="t-mono">HHC today</text>
             {[0, 5, 10, 15, 20].map((t) => <g key={t}><line x1="0" x2={W} y1={y(t)} y2={y(t)} stroke={C.ink} strokeOpacity=".08" /><text x="-16" y={y(t) + 7} textAnchor="end" fontSize="20" className="t-mono" opacity=".5">${t}</text></g>)}
-            {[0, 1, 2, 3, 4].map((t) => <text key={t} x={x(t)} y={H + 36} textAnchor="middle" fontSize="20" className="t-mono" opacity=".5">{t} TiB</text>)}
+            {[0, 1, 2, 3, 4].map((t) => <text key={t} x={x(t)} y={H + 36} textAnchor="middle" fontSize="20" className="t-mono" opacity=".5">{t} TB</text>)}
             <polyline points={`0,${y(0)} ${x(1)},${y(0)} ${x(4)},${y(cost(4))}`} fill="none" stroke={C.accent} strokeWidth="4" />
-            {[1, 2, 3, 4].map((t) => <circle key={t} cx={x(t)} cy={y(cost(t))} r="9" fill={C.accent} className="hit" onMouseEnter={on(x(t) + 90, y(cost(t)) + 30, <span><b>{t} TiB</b> queried / month → <b>{money(cost(t))}</b></span>)} onMouseLeave={off} />)}
+            {[1, 2, 3, 4].map((t) => <circle key={t} cx={x(t)} cy={y(cost(t))} r="9" fill={C.accent} className="hit" onMouseEnter={on(x(t) + 90, y(cost(t)) + 30, <span><b>{t} TB</b> queried / month → <b>{money(cost(t))}</b></span>)} onMouseLeave={off} />)}
             <text x={W} y={H + 74} textAnchor="end" fontSize="20" className="t-mono" opacity=".5">data queried per month →</text>
+            <text x={x(2.6)} y={y(cost(2.6)) + 56} textAnchor="start" fontSize="22" fill={C.accent}>+$6.25 per extra TB</text>
           </svg>
           {el}
         </div>
@@ -145,32 +146,46 @@ export function FreeTier({ s }) {
   )
 }
 
-// ---------- why BigQuery + Power BI ----------
+// ---------- why pay for Power BI: the case ----------
 export function WhyPBI({ s }) {
-  const r = [
-    { i: 'dollar', t: 'Low, predictable cost', d: `$0 warehouse; ${F.pbiYear1.label}/yr for ${F.pbiUsers.label} Power BI users.` },
-    { i: 'zap', t: 'Dashboard speed', d: 'The reporting priority HHC named first.' },
-    { i: 'globe', t: 'Fits Google data', d: 'Analytics and Ads already live in Google.' },
-    { i: 'plug', t: 'Free built-in connector', d: 'Power BI reads BigQuery directly.' },
+  const rows = [
+    { i: 'flag', t: 'It is what HHC asked for', d: 'Named as the reporting layer at kickoff and in the project brief.', vs: 'Looker Studio: kept as the free fallback' },
+    { i: 'layers', t: 'One model covers every site', d: `A shared data model lets one page filter by site: ${F.lookerPages.value} pages become ${F.pbiPages.value}.`, vs: 'Looker Studio today: one copy of the report per site' },
+    { i: 'mail', t: 'Runs inside Microsoft 365', d: 'HHC already pays for 365; Power Automate can email reports to leaders.', vs: 'Looker Studio: a separate Google account to manage' },
+    { i: 'zap', t: 'Faster for leadership', d: 'Dashboard speed was HHC’s first priority; staff call today’s setup slow.', vs: 'Looker Studio: the V&A’s dashboards timed out' },
   ]
   return (
-    <Frame s={s} theme="dark" window="Recommended configuration" sources={['research']}>
-      <div style={{ display: 'grid', gridTemplateColumns: '600px 1fr', gap: 80, height: '100%', alignItems: 'center' }}>
-        <svg width="560" height="560" viewBox="0 0 560 560">
-          <circle cx="200" cy="280" r="190" fill={ENTITY.bigquery} opacity=".85" />
-          <circle cx="370" cy="280" r="170" fill={ENTITY.powerbi} opacity=".85" style={{ mixBlendMode: 'screen' }} />
-          <text x="140" y="290" textAnchor="middle" fontSize="36" fill="#fff" fontWeight="600" className="t-disp">BigQuery</text>
-          <text x="430" y="290" textAnchor="middle" fontSize="36" fill="#121212" fontWeight="600" className="t-disp">Power BI</text>
-          <text x="285" y="510" textAnchor="middle" fontSize="22" fill="#fff" opacity=".6" className="t-mono">warehouse + reports</text>
-        </svg>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 34 }}>
-          {r.map((x, k) => (
-            <R at={k + 1} key={k} className="card">
-              <Icon name={x.i} size={52} color={k % 2 ? ENTITY.powerbi : '#8fb0cf'} />
-              <h3 style={{ marginTop: 26 }}>{x.t}</h3>
-              <p>{x.d}</p>
-            </R>
-          ))}
+    <Frame s={s} theme="dark" window="Year-one cost · 10 Power BI Pro users" sources={['meetings', 'pbiRate', 'caseStudies', 'computed']}>
+      <div style={{ display: 'grid', gridTemplateColumns: '560px 1fr', gap: 90, height: '100%', alignItems: 'center' }}>
+        <div>
+          <div className="kicker">The price</div>
+          <div className="hero" style={{ fontSize: 190, color: ENTITY.powerbi, marginTop: 16 }}>{F.pbiYear1.label}</div>
+          <div style={{ fontSize: 28, marginTop: 14 }}>a year · about <b>{F.pbiMonthly.label}</b></div>
+          <div className="mono" style={{ fontSize: 20, opacity: .6, marginTop: 8 }}>{F.pbiUsers.label} users × {F.pbiRate.label}</div>
+          <div style={{ marginTop: 56 }}>
+            <div style={{ position: 'relative', height: 30, background: 'rgba(255,255,255,.12)', borderRadius: 3 }}>
+              <div style={{ position: 'absolute', left: 0, top: -8, bottom: -8, width: 4, background: ENTITY.powerbi }} />
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 14, fontSize: 22 }}>
+              <span style={{ color: ENTITY.powerbi }}>▲ Power BI: {F.pbiShareOpex.label}</span>
+              <span className="muted">HHC operating budget {F.hhcOpex.label}</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div className="kicker">What it buys that the free option doesn’t</div>
+          <div style={{ marginTop: 10 }}>
+            {rows.map((r, k) => (
+              <R at={k + 1} key={k} style={{ display: 'grid', gridTemplateColumns: '76px 1fr', gap: 10, padding: '16px 0', borderTop: '1px solid rgba(255,255,255,.14)' }}>
+                <Icon name={r.i} size={44} color={ENTITY.powerbi} />
+                <div>
+                  <div className="disp" style={{ fontSize: 32, fontWeight: 600 }}>{r.t}</div>
+                  <div style={{ fontSize: 23, opacity: .82, marginTop: 4 }}>{r.d}</div>
+                  <div className="mono" style={{ fontSize: 20, opacity: .5, marginTop: 4 }}>{r.vs}</div>
+                </div>
+              </R>
+            ))}
+          </div>
         </div>
       </div>
     </Frame>
@@ -179,7 +194,7 @@ export function WhyPBI({ s }) {
 
 // ---------- Looker alternative: toggle ----------
 export function LookerAlt({ s }) {
-  const [opt, setOpt] = useState('looker')
+  const [opt, setOpt] = useState('pbi')
   const rows = [
     ['Year-one cost', F.pbiYear1.label, '$0'],
     ['Dashboard speed', 'Faster', 'Slower on large pages'],
