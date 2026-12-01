@@ -53,6 +53,15 @@ python3 scripts/export-pdf.py                           # writes public/deck.pdf
 - Power BI attendance page screenshot (the location slide currently shows a live mock built from ACME averages).
 - Shopify figures are mock data until HHC shares store credentials.
 
-## Deploying
+## Deploying (Cloudflare Pages)
 
-`.github/workflows/pages.yml` builds and deploys to GitHub Pages on every push to `main`. Pages must be enabled under Settings → Pages → Source: GitHub Actions.
+**Live deck:** https://hhc-capstone-final-deck.pages.dev  (PDF: https://hhc-capstone-final-deck.pages.dev/deck.pdf)
+
+The repo stays private. Cloudflare Pages is connected to it with these settings:
+
+- Project: `hhc-capstone-final-deck`; production branch: `main` (other branches get preview links)
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Environment variable: `NODE_VERSION = 22`
+
+Every push to `main` redeploys. To edit, invite teammates as collaborators on the GitHub repo.
