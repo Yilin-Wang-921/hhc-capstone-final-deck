@@ -1,0 +1,833 @@
+{
+  "_about": "Single source of truth for every number on the slides and in the speaker script. Each fact has a display label and a source key (see sources below). Do not edit numbers anywhere else.",
+  "meta": {
+    "title": "Data Warehouse & Reporting Workflow Redesign",
+    "client": "Senator John Heinz History Center",
+    "team": "Carnegie Mellon Heinz College Capstone Team",
+    "date": "December 2026",
+    "timeLimitSec": 1800,
+    "targetSec": 1725
+  },
+  "presenters": {
+    "yilin": {
+      "name": "Yilin Wang",
+      "role": "Project Manager"
+    },
+    "cindy": {
+      "name": "Cindy Jiang",
+      "role": "Data Warehouse Research"
+    },
+    "shentong": {
+      "name": "Shentong Rao",
+      "role": "Cost Research"
+    },
+    "sneha": {
+      "name": "Sneha Saravanan",
+      "role": "Technical Architecture"
+    },
+    "shirley": {
+      "name": "Shirley Leung",
+      "role": "Dashboard Prototype"
+    }
+  },
+  "stakeholders": [
+    {
+      "name": "Andy Masich",
+      "role": "President & CEO"
+    },
+    {
+      "name": "Jiajing Mo",
+      "role": "Digital Solution Manager, IT (primary contact)"
+    },
+    {
+      "name": "Lauren Taiclet",
+      "role": "Director of Technology (sponsor)"
+    }
+  ],
+  "sites": [
+    {
+      "id": "hhc",
+      "name": "History Center",
+      "full": "Heinz History Center",
+      "town": "Pittsburgh, PA",
+      "lat": 40.4467,
+      "lon": -79.9925,
+      "avgDaily": 412
+    },
+    {
+      "id": "fp",
+      "name": "Fort Pitt",
+      "full": "Fort Pitt Museum",
+      "town": "Pittsburgh, PA",
+      "lat": 40.441,
+      "lon": -80.0101,
+      "avgDaily": 109
+    },
+    {
+      "id": "mc",
+      "name": "Meadowcroft",
+      "full": "Meadowcroft Rockshelter & Historic Village",
+      "town": "Avella, PA",
+      "lat": 40.2873,
+      "lon": -80.488,
+      "avgDaily": 88
+    }
+  ],
+  "f": {
+    "systemsTouched": {
+      "value": 6,
+      "label": "6+",
+      "src": "manuals"
+    },
+    "manualPipelines": {
+      "value": 4,
+      "label": "4",
+      "src": "manuals"
+    },
+    "sites": {
+      "value": 3,
+      "label": "3",
+      "src": "manuals"
+    },
+    "lookerPages": {
+      "value": 19,
+      "label": "19",
+      "src": "looker"
+    },
+    "pbiPages": {
+      "value": 5,
+      "label": "5",
+      "src": "pbi"
+    },
+    "platforms": {
+      "value": 5,
+      "label": "5",
+      "src": "research"
+    },
+    "shortlisted": {
+      "value": 2,
+      "label": "2",
+      "src": "research"
+    },
+    "pbiRate": {
+      "value": 50.4,
+      "label": "$50.40",
+      "src": "pbiRate"
+    },
+    "pbiUsers": {
+      "value": 10,
+      "label": "10",
+      "src": "research"
+    },
+    "pbiYear1": {
+      "value": 504,
+      "label": "$504",
+      "src": "research"
+    },
+    "lookerYear1": {
+      "value": 0,
+      "label": "$0",
+      "src": "research"
+    },
+    "azureGrant": {
+      "value": 2000,
+      "label": "$2,000",
+      "src": "azureGrant"
+    },
+    "bqFreeStorage": {
+      "value": 10,
+      "label": "10 GiB",
+      "src": "bqPricing"
+    },
+    "bqFreeQuery": {
+      "value": 1,
+      "label": "1 TiB",
+      "src": "bqPricing"
+    },
+    "bqQueryOver": {
+      "value": 6.25,
+      "label": "$6.25",
+      "src": "bqPricing"
+    },
+    "peersContacted": {
+      "value": 5,
+      "label": "5",
+      "src": "peers"
+    },
+    "peersResponded": {
+      "value": 1,
+      "label": "1",
+      "src": "peers"
+    },
+    "aampTechCost": {
+      "value": 66000,
+      "label": "~$66,000",
+      "src": "aamp"
+    },
+    "aampStaff": {
+      "value": 13,
+      "label": "~13",
+      "src": "aamp"
+    },
+    "acmeCheckins": {
+      "value": 538283,
+      "label": "538,283",
+      "src": "buildLog"
+    },
+    "acmeDays": {
+      "value": 991,
+      "label": "991",
+      "src": "buildLog"
+    },
+    "acmeStart": {
+      "value": "2023-10-02",
+      "label": "Oct 2, 2023",
+      "src": "buildLog"
+    },
+    "acmeEnd": {
+      "value": "2026-07-03",
+      "label": "Jul 3, 2026",
+      "src": "buildLog"
+    },
+    "ga4Rows": {
+      "value": 1037625,
+      "label": "1,037,625",
+      "src": "buildLog"
+    },
+    "ga4End": {
+      "value": "2026-11-12",
+      "label": "Nov 12, 2026",
+      "src": "buildLog"
+    },
+    "calendarDays": {
+      "value": 3106,
+      "label": "3,106",
+      "src": "buildLog"
+    },
+    "closedDays": {
+      "value": 34,
+      "label": "34",
+      "src": "buildLog"
+    },
+    "operatingDays": {
+      "value": 3072,
+      "label": "3,072",
+      "src": "buildLog"
+    },
+    "martTables": {
+      "value": 10,
+      "label": "10",
+      "src": "buildLog"
+    },
+    "layers": {
+      "value": 3,
+      "label": "3",
+      "src": "buildLog"
+    },
+    "refChecks": {
+      "value": 9,
+      "label": "9",
+      "src": "buildLog"
+    },
+    "orphans": {
+      "value": 0,
+      "label": "0",
+      "src": "buildLog"
+    },
+    "matchFY25": {
+      "value": -0.6,
+      "label": "−0.6%",
+      "src": "buildLog"
+    },
+    "matchFY26": {
+      "value": -2.4,
+      "label": "−2.4%",
+      "src": "buildLog"
+    },
+    "adsCampaigns": {
+      "value": 9,
+      "label": "9",
+      "src": "buildLog"
+    },
+    "shopifyProducts": {
+      "value": 29,
+      "label": "29",
+      "src": "buildLog"
+    },
+    "shopifyOrders": {
+      "value": 3059,
+      "label": "3,059",
+      "src": "buildLog"
+    },
+    "weatherDays": {
+      "value": 1132,
+      "label": "1,132",
+      "src": "buildLog"
+    },
+    "radDates": {
+      "value": 127,
+      "label": "127",
+      "src": "buildLog"
+    },
+    "webViews30": {
+      "value": 55000,
+      "label": "55K",
+      "src": "pbi"
+    },
+    "webSessions30": {
+      "value": 6447,
+      "label": "6,447",
+      "src": "pbi"
+    },
+    "hhcRevenue": {
+      "value": 22,
+      "label": "~$22M",
+      "src": "caseStudies"
+    },
+    "hhcOpex": {
+      "value": 14,
+      "label": "~$14M",
+      "src": "caseStudies"
+    },
+    "nhmSavedHours": {
+      "value": 10,
+      "label": "~10 hrs/week",
+      "src": "caseStudies"
+    },
+    "mcDistance": {
+      "value": 28,
+      "label": "about 28 miles",
+      "src": "computed"
+    },
+    "pbi25": {
+      "value": 1260,
+      "label": "$1,260",
+      "src": "pbiRate"
+    }
+  },
+  "platforms": [
+    {
+      "id": "bigquery",
+      "name": "Google BigQuery",
+      "short": "BigQuery",
+      "low": 0,
+      "high": 0,
+      "costLabel": "$0",
+      "note": "Free tier covers HHC's data",
+      "status": "Shortlisted",
+      "reason": "Fits HHC's Google Analytics, Ads and Sheets data"
+    },
+    {
+      "id": "azure",
+      "name": "Microsoft Azure",
+      "short": "Azure",
+      "low": 0,
+      "high": 0,
+      "costLabel": "$0",
+      "note": "Within the $2,000 nonprofit credit",
+      "status": "Shortlisted",
+      "reason": "Fits HHC's Microsoft 365 environment"
+    },
+    {
+      "id": "postgres",
+      "name": "Managed PostgreSQL",
+      "short": "PostgreSQL",
+      "low": 0,
+      "high": 300,
+      "costLabel": "$0–$300",
+      "note": "Free tier or $25/month plan",
+      "status": "Set aside",
+      "reason": "HHC would manage logins, backups and capacity itself"
+    },
+    {
+      "id": "aws",
+      "name": "AWS S3 + Athena",
+      "short": "AWS",
+      "low": 2,
+      "high": 46,
+      "costLabel": "$2–$46",
+      "note": "Storage, queries and crawling",
+      "status": "Set aside",
+      "reason": "Most complex; HHC would run both AWS and Microsoft"
+    },
+    {
+      "id": "snowflake",
+      "name": "Snowflake",
+      "short": "Snowflake",
+      "low": 2040,
+      "high": 2340,
+      "costLabel": "$2,040–$2,340",
+      "note": "Usage plus a ~$1,440/yr managed connector",
+      "status": "Set aside",
+      "reason": "Highest cost floor"
+    }
+  ],
+  "fitMatrix": {
+    "criteria": [
+      "Power BI connector",
+      "Looker Studio connector",
+      "Google data loads natively",
+      "Nonprofit support",
+      "Museum precedent"
+    ],
+    "rows": {
+      "bigquery": [
+        "built-in",
+        "native",
+        "yes",
+        "none",
+        "yes"
+      ],
+      "azure": [
+        "built-in",
+        "generic",
+        "extra",
+        "yes",
+        "yes"
+      ],
+      "postgres": [
+        "built-in",
+        "built-in",
+        "no",
+        "none",
+        "no"
+      ],
+      "aws": [
+        "gateway",
+        "paid",
+        "no",
+        "none",
+        "no"
+      ],
+      "snowflake": [
+        "built-in",
+        "partner",
+        "no",
+        "none",
+        "yes"
+      ]
+    },
+    "score": {
+      "built-in": 2,
+      "native": 2,
+      "yes": 2,
+      "generic": 1,
+      "partner": 1,
+      "extra": 1,
+      "gateway": 1,
+      "paid": 0,
+      "no": 0,
+      "none": 0
+    }
+  },
+  "configs": [
+    {
+      "id": "bq-looker",
+      "label": "BigQuery + Looker Studio",
+      "usage": 0,
+      "connector": 0,
+      "licenses": 0,
+      "total": 0
+    },
+    {
+      "id": "bq-pbi",
+      "label": "BigQuery + Power BI",
+      "usage": 0,
+      "connector": 0,
+      "licenses": 504,
+      "total": 504
+    },
+    {
+      "id": "az-looker",
+      "label": "Azure + Looker Studio",
+      "usage": 0,
+      "connector": 0,
+      "licenses": 0,
+      "total": 0
+    },
+    {
+      "id": "az-pbi",
+      "label": "Azure + Power BI",
+      "usage": 0,
+      "connector": 0,
+      "licenses": 504,
+      "total": 504
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "nhm",
+      "name": "Natural History Museum",
+      "city": "London",
+      "lat": 51.4967,
+      "lon": -0.1764,
+      "budgetM": 130,
+      "platform": "Azure + Power BI",
+      "stack": "azure",
+      "note": "Retail team saved ~10 hrs/week"
+    },
+    {
+      "id": "bm",
+      "name": "British Museum",
+      "city": "London",
+      "lat": 51.5194,
+      "lon": -0.127,
+      "budgetM": null,
+      "platform": "Azure",
+      "stack": "azure",
+      "note": "Published Microsoft case study"
+    },
+    {
+      "id": "va",
+      "name": "Victoria and Albert Museum",
+      "city": "London",
+      "lat": 51.4966,
+      "lon": -0.1722,
+      "budgetM": 19,
+      "platform": "BigQuery + Looker Studio",
+      "stack": "bigquery",
+      "note": "Moved GA4 into BigQuery after dashboards timed out"
+    },
+    {
+      "id": "met",
+      "name": "The Met",
+      "city": "New York",
+      "lat": 40.7794,
+      "lon": -73.9632,
+      "budgetM": null,
+      "platform": "BigQuery (public data)",
+      "stack": "bigquery",
+      "note": "Open Access data on BigQuery"
+    },
+    {
+      "id": "mos",
+      "name": "Museum of Science",
+      "city": "Boston",
+      "lat": 42.3678,
+      "lon": -71.071,
+      "budgetM": 71,
+      "platform": "Snowflake + Power BI",
+      "stack": "other",
+      "note": "Chose its stack through an RFP"
+    }
+  ],
+  "peers": [
+    {
+      "id": "ohc",
+      "name": "Ohio History Connection",
+      "city": "Columbus, OH",
+      "lat": 39.9612,
+      "lon": -82.9988,
+      "group": "Smithsonian Affiliate",
+      "responded": false
+    },
+    {
+      "id": "aamp",
+      "name": "African American Museum in Philadelphia",
+      "city": "Philadelphia, PA",
+      "lat": 39.9531,
+      "lon": -75.1542,
+      "group": "Smithsonian Affiliate",
+      "responded": true
+    },
+    {
+      "id": "sdhc",
+      "name": "San Diego History Center",
+      "city": "San Diego, CA",
+      "lat": 32.7311,
+      "lon": -117.149,
+      "group": "Smithsonian Affiliate",
+      "responded": false
+    },
+    {
+      "id": "frick",
+      "name": "The Frick Pittsburgh",
+      "city": "Pittsburgh, PA",
+      "lat": 40.4466,
+      "lon": -79.9014,
+      "group": "Pittsburgh peer",
+      "responded": false
+    },
+    {
+      "id": "ros",
+      "name": "Rivers of Steel",
+      "city": "Homestead, PA",
+      "lat": 40.4057,
+      "lon": -79.91,
+      "group": "Pittsburgh peer",
+      "responded": false
+    }
+  ],
+  "budgets": [
+    {
+      "id": "nhm",
+      "label": "Natural History Museum",
+      "valueM": 130,
+      "stack": "azure"
+    },
+    {
+      "id": "mos",
+      "label": "Museum of Science",
+      "valueM": 71,
+      "stack": "other"
+    },
+    {
+      "id": "hhc",
+      "label": "Heinz History Center (revenue)",
+      "valueM": 22,
+      "stack": "hhc"
+    },
+    {
+      "id": "va",
+      "label": "Victoria and Albert Museum",
+      "valueM": 19,
+      "stack": "bigquery"
+    }
+  ],
+  "monthlyAttendance": {
+    "_note": "All three sites, from the Looker Studio report 'FY 27 HHC Visitation', All Sites Monthly page, viewed Nov 29, 2026. Fiscal year runs Jul–Jun.",
+    "months": [
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun"
+    ],
+    "FY25": [
+      22996,
+      20070,
+      13212,
+      17358,
+      15140,
+      14380,
+      6519,
+      9787,
+      15704,
+      16744,
+      22806,
+      21468
+    ],
+    "FY26": [
+      22685,
+      20623,
+      14310,
+      19430,
+      17391,
+      13574,
+      9918,
+      8786,
+      15601,
+      17615,
+      22491,
+      22205
+    ]
+  },
+  "projectPhases": [
+    {
+      "n": 1,
+      "name": "Assess",
+      "dates": "Sep 15 – Oct 4",
+      "start": "2026-09-15",
+      "end": "2026-10-04",
+      "out": "Client meetings, dashboard walkthrough, report manuals"
+    },
+    {
+      "n": 2,
+      "name": "Research",
+      "dates": "Sep 21 – Oct 18",
+      "start": "2026-09-21",
+      "end": "2026-10-18",
+      "out": "Five warehouse platforms compared on fit and cost"
+    },
+    {
+      "n": 3,
+      "name": "Benchmark",
+      "dates": "Sep – Nov",
+      "start": "2026-09-21",
+      "end": "2026-11-25",
+      "out": "Museum case studies and peer interviews"
+    },
+    {
+      "n": 4,
+      "name": "Build",
+      "dates": "Oct 19 – Nov 25",
+      "start": "2026-10-19",
+      "end": "2026-11-25",
+      "out": "BigQuery pipeline and Power BI prototype"
+    }
+  ],
+  "buildTimeline": [
+    {
+      "date": "2026-11-05",
+      "label": "Nov 5",
+      "title": "Star schema built and audited",
+      "detail": "Marts layer created; every fact table ties to a date and site with 0 orphan keys."
+    },
+    {
+      "date": "2026-11-09",
+      "label": "Nov 9",
+      "title": "GA4 pulled straight from the API",
+      "detail": "A custom sign-in unblocked the Google Analytics Data API; no CSV exports needed."
+    },
+    {
+      "date": "2026-11-12",
+      "label": "Nov 12",
+      "title": "Live website traffic",
+      "detail": "Web traffic repointed to HHC's live GA4 property: 1,037,625 rows, Oct 2023 – Nov 2026."
+    },
+    {
+      "date": "2026-11-21",
+      "label": "Nov 21",
+      "title": "ACME and Google Ads go live",
+      "detail": "ACME Reporting API returned 538,283 check-ins; Google's transfer service now loads Ads daily."
+    }
+  ],
+  "sources": {
+    "manuals": "HHC Weekly and Monthly Visitation Report manuals",
+    "looker": "Looker Studio report 'FY 27 HHC Visitation', viewed Nov 29, 2026",
+    "pbi": "Team Power BI prototype, Nov 29, 2026",
+    "research": "Team research: HHC Data Warehouse Research deck, Oct 2026",
+    "pbiRate": "Power BI Pro nonprofit rate confirmed by HHC's Microsoft administrator",
+    "azureGrant": "Microsoft: nonprofit Azure grant ($2,000/yr)",
+    "bqPricing": "Google BigQuery pricing page (reviewed Oct 22, 2026)",
+    "peers": "Team peer-museum outreach, Sep–Nov 2026",
+    "aamp": "Interview, African American Museum in Philadelphia, Nov 2026",
+    "buildLog": "HHC Pipeline Build Log, Nov 5–21, 2026",
+    "caseStudies": "Simpson Associates; Microsoft UK Stories; Velir; Torchbox; The Met Open Access",
+    "gantt": "HHC Capstone Gantt chart",
+    "computed": "Straight-line distance from site coordinates",
+    "grants": "PHMC grant pages; Grantable: Eden Hall Foundation (reviewed Oct 2026)"
+  },
+  "references": [
+    [
+      "Google BigQuery pricing",
+      "https://cloud.google.com/bigquery/pricing"
+    ],
+    [
+      "Power Query: Google BigQuery connector",
+      "https://learn.microsoft.com/en-us/power-query/connectors/google-bigquery"
+    ],
+    [
+      "Looker Studio: Connect to Google BigQuery",
+      "https://docs.cloud.google.com/looker/docs/studio/connect-to-google-bigquery"
+    ],
+    [
+      "Microsoft: nonprofit Azure grant",
+      "https://learn.microsoft.com/en-us/industry/nonprofit/microsoft-for-nonprofits/claim-activate-nonprofit-azure-grant"
+    ],
+    [
+      "Microsoft Power BI pricing",
+      "https://www.microsoft.com/power-platform/products/power-bi/pricing"
+    ],
+    [
+      "GA4 BigQuery Export",
+      "https://support.google.com/analytics/answer/9358801"
+    ],
+    [
+      "Google Ads transfer to BigQuery",
+      "https://cloud.google.com/bigquery/docs/google-ads-transfer"
+    ],
+    [
+      "Simpson Associates: Natural History Museum",
+      "https://www.simpson-associates.co.uk/clients/natural-history-museum/"
+    ],
+    [
+      "Microsoft UK Stories: The British Museum",
+      "https://ukstories.microsoft.com/features/the-british-museum-is-using-big-data-to-help-visitors-learn-more-about-history/"
+    ],
+    [
+      "AEA365: small nonprofit team on BigQuery",
+      "https://aea365.org/blog/?p=28058"
+    ],
+    [
+      "PHMC Cultural and Historical Support Grant",
+      "https://www.pa.gov/services/phmc/apply-for-a-cultural-and-historical-support-grant"
+    ],
+    [
+      "Grantable: Eden Hall Foundation",
+      "https://grantable.co/grants/eden-hall-foundation-grant-program-cc14a811fe17"
+    ],
+    [
+      "PHMC: Historical & Archival Records Care Grant",
+      "https://www.pa.gov/services/phmc/apply-for-the-historical---archival-records-care-grant-program"
+    ]
+  ],
+  "grants": [
+    [
+      "Cultural and Historical Support Grant (PHMC)",
+      "State",
+      "$2,500–$65,000",
+      "Annual: early Jul – late Aug",
+      "Strong: general operating support; HHC has received it before"
+    ],
+    [
+      "Historical & Archival Records Care Grant (PHMC)",
+      "State",
+      "Up to $5,000",
+      "Next cycle opens May 1, 2027",
+      "Partial: archival work only, not office data systems"
+    ],
+    [
+      "Eden Hall Foundation",
+      "Foundation",
+      "Not published",
+      "Not published",
+      "Possible: capacity-building, one-time setup and training"
+    ]
+  ],
+  "freeTierTable": [
+    [
+      "BigQuery storage",
+      "First 10 GiB / month",
+      "~$0.02 per GiB-month after"
+    ],
+    [
+      "BigQuery queries",
+      "First 1 TiB / month",
+      "$6.25 per TiB after"
+    ],
+    [
+      "BigQuery loading",
+      "Batch loads free",
+      "Streaming via Storage Write API"
+    ],
+    [
+      "Looker Studio",
+      "Free reports and sharing",
+      "Only with Looker Studio Pro"
+    ],
+    [
+      "Power BI",
+      "Free in Desktop / My Workspace",
+      "Sharing needs Pro ($50.40/user/yr)"
+    ],
+    [
+      "Azure nonprofit grant",
+      "$2,000 credit / year",
+      "Usage above $2,000; not Power BI"
+    ]
+  ],
+  "sourcesShort": {
+    "manuals": "HHC report manuals",
+    "looker": "HHC Looker Studio report (Nov 29, 2026)",
+    "pbi": "Team Power BI prototype",
+    "research": "Team warehouse research (Oct 2026)",
+    "pbiRate": "Power BI nonprofit rate (HHC Microsoft admin)",
+    "azureGrant": "Microsoft nonprofit Azure grant",
+    "bqPricing": "Google BigQuery pricing (Oct 2026)",
+    "peers": "Team peer outreach",
+    "aamp": "AAMP interview (Nov 2026)",
+    "buildLog": "HHC pipeline build log (Nov 2026)",
+    "caseStudies": "Published museum case studies",
+    "gantt": "Team Gantt chart",
+    "computed": "Distance from site coordinates",
+    "grants": "PHMC; Grantable"
+  }
+}

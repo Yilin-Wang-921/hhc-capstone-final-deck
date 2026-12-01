@@ -1,0 +1,225 @@
+import React, { useState } from 'react'
+import { Frame, R, Icon, useStep, fmt } from '../engine/core.jsx'
+import { F, facts, C, ENTITY, P } from '../data/index.js'
+
+// ---------- Looker Studio placeholder ----------
+export function Looker({ s }) {
+  return (
+    <Frame s={s} theme="light" window="Looker Studio connected to the warehouse" sources={['looker']}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 440px', gap: 60, height: '100%' }}>
+        <div style={{ border: `3px dashed ${ENTITY.looker}`, borderRadius: 10, display: 'grid', placeItems: 'center', background: 'rgba(74,107,138,.05)' }}>
+          <div style={{ textAlign: 'center' }}>
+            <Icon name="chart" size={80} color={ENTITY.looker} />
+            <div className="mono" style={{ fontSize: 24, color: ENTITY.looker, marginTop: 20 }}>[placeholder] Looker Studio screenshot</div>
+          </div>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 34 }}>
+          {[['link', 'Reads the same BigQuery tables'], ['users', 'Staff keep a tool they know'], ['check', 'No more pasted numbers']].map(([i, t]) => (
+            <div key={t} style={{ display: 'flex', gap: 20, alignItems: 'center', fontSize: 28 }}><Icon name={i} size={44} color={ENTITY.looker} />{t}</div>
+          ))}
+        </div>
+      </div>
+    </Frame>
+  )
+}
+
+// ---------- tool choice: balance ----------
+export function ToolChoice({ s }) {
+  const side = (name, col, price, pts) => (
+    <div className="card" style={{ borderTop: `8px solid ${col}`, display: 'flex', flexDirection: 'column' }}>
+      <div className="disp" style={{ fontSize: 46, fontWeight: 600 }}>{name}</div>
+      <div style={{ marginTop: 18 }}><span className="hero" style={{ fontSize: 96, color: col }}>{price}</span><span className="mono" style={{ fontSize: 22, opacity: .6, marginLeft: 14 }}>per user / yr</span></div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 30 }}>
+        {pts.map((p) => <div key={p} style={{ display: 'flex', gap: 14, alignItems: 'center', fontSize: 26 }}><Icon name="check" size={30} color={col} />{p}</div>)}
+      </div>
+    </div>
+  )
+  return (
+    <Frame s={s} theme="light" window="Either tool reads the same warehouse" sources={['pbiRate', 'research']}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 220px 1fr', alignItems: 'center', height: '100%', paddingBottom: 30 }}>
+        {side('Power BI', ENTITY.powerbi, F.pbiRate.label, ['Faster dashboards', 'What HHC asked for first', 'Location selector built'])}
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
+          <Icon name="db" size={70} color={ENTITY.bigquery} />
+          <div className="mono" style={{ fontSize: 20, textAlign: 'center', opacity: .7 }}>same<br />BigQuery<br />warehouse</div>
+        </div>
+        {side('Looker Studio', ENTITY.looker, '$0', ['Free at any size', 'Staff already use it', 'One Google account'])}
+      </div>
+    </Frame>
+  )
+}
+
+// ---------- before / after ----------
+export function BeforeAfter({ s }) {
+  const step = useStep()
+  const before = [['sheet', 'Type weather & events into Sheets'], ['table', 'Export ACME to Excel, paste'], ['ticket', 'Copy RAD Staycation sales'], ['refresh', 'Refresh & check 19 pages']]
+  return (
+    <Frame s={s} theme="dark" window="Weekly report workflow" sources={['manuals', 'buildLog']}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 60, height: '100%' }}>
+        <div style={{ opacity: step >= 1 ? .45 : 1, transition: 'opacity .4s' }}>
+          <div className="kicker">Before · Monday morning</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 28 }}>
+            {before.map(([i, t], k) => (
+              <div key={t} className="card" style={{ padding: '22px 28px', display: 'flex', gap: 22, alignItems: 'center' }}>
+                <span className="mono" style={{ fontSize: 20, color: C.accentSoft }}>0{k + 1}</span>
+                <Icon name={i} size={36} /><span style={{ fontSize: 26 }}>{t}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <R at={1}>
+          <div className="kicker">After</div>
+          <div style={{ marginTop: 28, background: C.accent, borderRadius: 6, padding: 50, height: 'calc(100% - 60px)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', gap: 20, alignItems: 'center', fontSize: 26, opacity: .9 }}><Icon name="clock" size={40} /> Data refreshes on a schedule</div>
+            <div>
+              <Icon name="chart" size={90} />
+              <div className="disp" style={{ fontSize: 58, fontWeight: 600, marginTop: 20, lineHeight: 1.08 }}>Open the dashboard.</div>
+              <div style={{ fontSize: 26, marginTop: 14, opacity: .85 }}>Already up to date.</div>
+            </div>
+          </div>
+        </R>
+      </div>
+    </Frame>
+  )
+}
+
+// ---------- recap: four steps with one number each ----------
+export function Recap({ s }) {
+  const it = [
+    ['search', 'Assessed', F.manualPipelines.label, 'manual pipelines'],
+    ['scale', 'Compared', F.platforms.label, 'warehouse platforms'],
+    ['building', 'Benchmarked', F.peersContacted.label, 'peer museums contacted'],
+    ['db', 'Built', F.acmeCheckins.label, 'check-ins in one warehouse'],
+  ]
+  return (
+    <Frame s={s} theme="light" window="Project Sep – Nov 2026" sources={['manuals', 'research', 'peers', 'buildLog']}>
+      <div style={{ position: 'relative', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <div style={{ position: 'absolute', left: 50, right: 50, top: 'calc(50% - 175px)', height: 2, background: 'rgba(0,0,0,.15)' }} />
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 40, position: 'relative' }}>
+          {it.map(([i, v, n, l], k) => (
+            <R at={k + 1} key={v}>
+              <div style={{ width: 100, height: 100, borderRadius: 50, background: k === 3 ? C.accent : C.ink, display: 'grid', placeItems: 'center', color: '#fff' }}><Icon name={i} size={46} /></div>
+              <div className="disp" style={{ fontSize: 36, fontWeight: 600, marginTop: 34 }}>{v}</div>
+              <div className="hero" style={{ fontSize: k === 3 ? 110 : 170, marginTop: 40, color: k === 3 ? C.accent : C.ink }}>{n}</div>
+              <div style={{ fontSize: 25, marginTop: 16, opacity: .72 }}>{l}</div>
+            </R>
+          ))}
+        </div>
+      </div>
+    </Frame>
+  )
+}
+
+// ---------- takeaways: infographic cards ----------
+export function Takeaways({ s }) {
+  return (
+    <Frame s={s} theme="dark" window="Year-one costs · validation FY25–FY26" sources={['research', 'buildLog']}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 36, height: '100%', paddingBottom: 40 }}>
+        <R at={1} className="card" style={{ display: 'flex', flexDirection: 'column' }}>
+          <div className="kicker">01 · Cost</div>
+          <div className="hero" style={{ fontSize: 180, marginTop: 'auto', color: '#8fb0cf' }}>$0</div>
+          <h3 style={{ marginTop: 20 }}>The warehouse can run free in year one</h3>
+        </R>
+        <R at={2} className="card" style={{ display: 'flex', flexDirection: 'column' }}>
+          <div className="kicker">02 · Decision</div>
+          <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'flex-end', gap: 26, height: 200 }}>
+            <div style={{ textAlign: 'center' }}><div className="mono" style={{ fontSize: 22 }}>$0</div><div style={{ width: 90, height: 6, background: ENTITY.looker, marginTop: 8 }} /><div className="mono" style={{ fontSize: 20, opacity: .6, marginTop: 8 }}>Looker</div></div>
+            <div style={{ textAlign: 'center' }}><div className="mono" style={{ fontSize: 22 }}>{F.pbiYear1.label}</div><div style={{ width: 90, height: 150, background: ENTITY.powerbi, marginTop: 8 }} /><div className="mono" style={{ fontSize: 20, opacity: .6, marginTop: 8 }}>Power BI</div></div>
+          </div>
+          <h3 style={{ marginTop: 20 }}>The reporting tool is the real cost decision</h3>
+        </R>
+        <R at={3} className="card" style={{ display: 'flex', flexDirection: 'column' }}>
+          <div className="kicker">03 · Trust</div>
+          <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'baseline', gap: 20 }}>
+            <Icon name="shield" size={80} color={C.accentSoft} /><span className="hero" style={{ fontSize: 120, color: C.accentSoft }}>2.4%</span>
+          </div>
+          <h3 style={{ marginTop: 20 }}>Data validated against HHC's own numbers</h3>
+        </R>
+      </div>
+    </Frame>
+  )
+}
+
+// ---------- limitations: icon cards ----------
+export function Limitations({ s }) {
+  const it = [
+    ['cart', 'Shopify is mock data', 'Live once HHC shares store credentials.'],
+    ['calendar', `ACME ends ${F.acmeEnd.label}`, 'Attendance after this date still needs to load.'],
+    ['map', 'ArcGIS map is manual', 'The monthly zip-code map is still built by hand.'],
+    ['alert', 'Events source unconfirmed', 'Where convention-center events come from is not yet confirmed.'],
+  ]
+  return (
+    <Frame s={s} theme="light" window="Prototype as of Nov 25, 2026" sources={['buildLog']}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 30, height: '100%', paddingBottom: 40 }}>
+        {it.map(([i, t, d], k) => (
+          <R at={k + 1} key={t} className="card" style={{ display: 'flex', gap: 34, alignItems: 'center' }}>
+            <div style={{ width: 110, height: 110, borderRadius: 8, background: 'rgba(166,25,46,.08)', display: 'grid', placeItems: 'center', flex: 'none' }}><Icon name={i} size={54} color={C.accent} /></div>
+            <div><h3>{t}</h3><p>{d}</p></div>
+          </R>
+        ))}
+      </div>
+    </Frame>
+  )
+}
+
+// ---------- recommendations ----------
+export function Recs({ s }) {
+  const it = [
+    ['shield', 'Protect the free tier', 'Keep BigQuery billing on with a budget alert and a daily query limit.'],
+    ['key', 'Move sources to live keys', 'Connect Shopify and the remaining sources with HHC-owned credentials.'],
+    ['scale', 'Choose the dashboard tool', `Power BI at ${F.pbiRate.label} per person per year, or Looker Studio for free.`],
+  ]
+  return (
+    <Frame s={s} theme="dark" window="Recommended next 90 days" sources={['research', 'bqPricing', 'pbiRate']}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 0, height: '100%', justifyContent: 'center' }}>
+        {it.map(([i, t, d], k) => (
+          <R at={k + 1} key={t} style={{ display: 'grid', gridTemplateColumns: '170px 90px 560px 1fr', alignItems: 'center', padding: '34px 0', borderTop: '1px solid rgba(255,255,255,.15)' }}>
+            <span className="hero" style={{ fontSize: 110, color: C.accentSoft }}>{k + 1}</span>
+            <Icon name={i} size={52} />
+            <span className="disp" style={{ fontSize: 42, fontWeight: 600 }}>{t}</span>
+            <span style={{ fontSize: 27, opacity: .78 }}>{d}</span>
+          </R>
+        ))}
+      </div>
+    </Frame>
+  )
+}
+
+// ---------- future work: roadmap ----------
+export function Future({ s }) {
+  const it = [['map', 'Automate the zip-code map', 'BigQuery → ArcGIS, monthly'], ['calendar', 'Automate events feed', 'Confirm the convention-center source'], ['plus', 'Add more systems', 'Humanitru, Constant Contact, through the same model']]
+  return (
+    <Frame s={s} theme="light" window="After the project" sources={['buildLog']}>
+      <svg width="1696" height="140" viewBox="0 0 1696 140" style={{ marginTop: 40 }}>
+        <line x1="0" x2="1640" y1="70" y2="70" stroke={C.ink} strokeWidth="3" />
+        <path d="M1640 52 L1676 70 L1640 88 Z" fill={C.ink} />
+        {it.map((_, k) => <circle key={k} cx={180 + k * 560} cy="70" r="26" fill={C.accent} />)}
+      </svg>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 40, marginTop: 20 }}>
+        {it.map(([i, t, d], k) => (
+          <R at={k + 1} key={t} style={{ paddingLeft: 40 }}>
+            <Icon name={i} size={54} color={C.accent} />
+            <div className="disp" style={{ fontSize: 38, fontWeight: 600, marginTop: 24 }}>{t}</div>
+            <div style={{ fontSize: 26, opacity: .72, marginTop: 12 }}>{d}</div>
+          </R>
+        ))}
+      </div>
+    </Frame>
+  )
+}
+
+// ---------- Q&A ----------
+export function QA({ s }) {
+  return (
+    <div className="slide dark" style={{ padding: 0 }}>
+      <div className="photo" style={{ backgroundImage: 'url(./img/bottles.jpg)' }} />
+      <div className="photo-fade-b" style={{ position: 'absolute', inset: 0 }} />
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(18,18,18,.85), rgba(18,18,18,.2))' }} />
+      <div style={{ position: 'absolute', left: 112, bottom: 120 }}>
+        <div className="mono" style={{ fontSize: 22, color: C.accentSoft, letterSpacing: '.08em', textTransform: 'uppercase' }}>Thank you</div>
+        <h1 className="disp" style={{ fontSize: 180, fontWeight: 600, lineHeight: .95, letterSpacing: '-.04em', marginTop: 20 }}>Questions?</h1>
+        <div style={{ fontSize: 26, marginTop: 40, opacity: .85 }}>{Object.values(P).map((p) => p.name).join('  ·  ')}</div>
+        <div className="mono" style={{ fontSize: 20, marginTop: 14, opacity: .55 }}>{facts.meta.team} · {facts.meta.client}</div>
+      </div>
+    </div>
+  )
+}
