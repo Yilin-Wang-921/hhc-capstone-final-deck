@@ -714,7 +714,9 @@
     "gantt": "HHC Capstone Gantt chart",
     "computed": "Computed from figures in this deck",
     "grants": "PHMC grant pages; Grantable: Eden Hall Foundation (reviewed Oct 2026)",
-    "meetings": "Client meeting notes (Sep–Oct 2026); HHC data pipeline overview"
+    "meetings": "Client meeting notes (Sep–Oct 2026); HHC data pipeline overview",
+    "brief": "HHC capstone project description; Problem Definition and Scope (Sep 2026)",
+    "glossary": "HHC data pipeline overview (team, Nov 2026)"
   },
   "references": [
     [
@@ -840,6 +842,14 @@
     "gantt": "Team Gantt chart",
     "computed": "Computed from deck figures",
     "grants": "PHMC; Grantable",
-    "meetings": "Client meeting notes (Sep–Oct 2026)"
+    "meetings": "Client meeting notes (Sep–Oct 2026)",
+    "brief": "HHC project description & scope (Sep 2026)",
+    "glossary": "Team pipeline overview (Nov 2026)"
+  },
+  "client": {
+    "founded": 1879,
+    "affiliation": "Smithsonian affiliate",
+    "address": "1212 Smallman St, Pittsburgh",
+    "mission": "Engage and inspire people with Western Pennsylvania’s history, in the broader context of American history."
   }
 }

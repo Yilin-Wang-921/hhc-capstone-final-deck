@@ -276,3 +276,104 @@ export function Question({ s }) {
     </div>
   )
 }
+
+// ---------- client: who HHC is ----------
+export function Client({ s }) {
+  const cl = facts.client
+  const st = facts.stakeholders.filter((p) => !/CEO/.test(p.role))
+  return (
+    <Frame s={s} theme="dark" window="Fiscal figures approximate" sources={['brief', 'caseStudies']}
+      bg={<><div className="photo" style={{ backgroundImage: `url(${img('rogers.jpg')})`, left: 1060, backgroundPosition: '30% 50%' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg,#121212 0%,#121212 52%,rgba(18,18,18,.6) 70%,rgba(18,18,18,.25) 100%)' }} /></>}>
+      <div style={{ maxWidth: 1000, display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'center' }}>
+        <div className="disp" style={{ fontSize: 52, fontWeight: 600, lineHeight: 1.1 }}>{facts.meta.client}</div>
+        <div style={{ fontSize: 26, opacity: .78, marginTop: 18, maxWidth: 900 }}>{cl.mission}</div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 28, marginTop: 50 }}>
+          {[[String(cl.founded), 'founded'], ['Smithsonian', 'affiliate'], [F.hhcRevenue.label, 'yearly revenue'], ['3', 'sites']].map(([n, l]) => (
+            <div key={l} style={{ borderTop: `3px solid ${C.accentSoft}`, paddingTop: 16 }}>
+              <div className="hero" style={{ fontSize: n.length > 6 ? 44 : 64, lineHeight: 1.05, height: 68, display: 'flex', alignItems: 'flex-end' }}>{n}</div>
+              <div className="mono" style={{ fontSize: 20, opacity: .6, marginTop: 8 }}>{l}</div>
+            </div>
+          ))}
+        </div>
+        <div className="kicker" style={{ marginTop: 56 }}>Our contacts</div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 30, marginTop: 16, maxWidth: 820 }}>
+          {st.map((p) => (
+            <div key={p.name} style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+              <Icon name="person" size={34} color={C.accentSoft} />
+              <div><div style={{ fontSize: 24, fontWeight: 600, whiteSpace: 'nowrap' }}>{p.name}</div><div style={{ fontSize: 20, opacity: .6 }}>{p.role.replace(', IT (primary contact)', ' · main contact').replace(' (sponsor)', ' · sponsor')}</div></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Frame>
+  )
+}
+
+// ---------- the ask + constraints ----------
+export function Ask({ s }) {
+  const asks = [
+    ['refresh', 'Make reporting less manual', 'Connect the source systems so reports stop being rebuilt by hand.'],
+    ['db', 'Evaluate a data warehouse', 'Research low-cost, low-maintenance cloud options and recommend one.'],
+    ['layers', 'Show it working', 'Build a prototype on HHC’s real data, with documentation.'],
+  ]
+  const lim = [
+    ['dollar', 'Low cost', 'a hard requirement for a nonprofit'],
+    ['lock', 'No personal data', 'aggregate figures only'],
+    ['building', 'Microsoft workplace', 'Windows and Microsoft 365'],
+    ['users', 'Small IT team', 'must be simple to run'],
+  ]
+  return (
+    <Frame s={s} theme="light" window="Project scope, Sep 2026" sources={['brief']}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 600px', gap: 80, height: '100%', alignItems: 'center' }}>
+        <R at={1}>
+          <div className="kicker">The ask</div>
+          {asks.map(([i, t, d], k) => (
+            <div key={t} style={{ display: 'grid', gridTemplateColumns: '80px 1fr', alignItems: 'start', padding: '26px 0', borderTop: '1px solid rgba(0,0,0,.14)', marginTop: k ? 0 : 18 }}>
+              <span className="hero" style={{ fontSize: 56, color: C.accent }}>{k + 1}</span>
+              <div><div className="disp" style={{ fontSize: 36, fontWeight: 600 }}>{t}</div><div style={{ fontSize: 25, opacity: .72, marginTop: 8 }}>{d}</div></div>
+            </div>
+          ))}
+        </R>
+        <R at={2} className="card" style={{ padding: 44 }}>
+          <div className="kicker">Constraints</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 26, marginTop: 26 }}>
+            {lim.map(([i, t, d]) => (
+              <div key={t} style={{ display: 'flex', gap: 22, alignItems: 'center' }}>
+                <div style={{ width: 64, height: 64, borderRadius: 32, background: 'rgba(166,25,46,.09)', display: 'grid', placeItems: 'center', flex: 'none' }}><Icon name={i} size={34} color={C.accent} /></div>
+                <div><div style={{ fontSize: 28, fontWeight: 600 }}>{t}</div><div style={{ fontSize: 22, opacity: .65 }}>{d}</div></div>
+              </div>
+            ))}
+          </div>
+        </R>
+      </div>
+    </Frame>
+  )
+}
+
+// ---------- key terms ----------
+export function Terms({ s }) {
+  const t = [
+    ['db', 'Data warehouse', 'One central database that collects data from every system.'],
+    ['arrow', 'Pipeline', 'The automatic process that moves data into the warehouse.'],
+    ['chart', 'Dashboard', 'Interactive charts and numbers that leadership reads.'],
+    ['refresh', 'Refresh', 'Pulling the newest data in on a schedule, without manual work.'],
+    ['cloud', 'BigQuery', 'Google’s cloud data warehouse. Our pick for storing data.'],
+    ['chart', 'Power BI', 'Microsoft’s dashboard tool. Our pick for reports.'],
+    ['eye', 'Looker Studio', 'Google’s free dashboard tool, used by HHC today.'],
+    ['ticket', 'ACME · GA4', 'HHC’s ticketing system, and Google Analytics for the website.'],
+  ]
+  return (
+    <Frame s={s} theme="light" window="Terms used in the rest of the talk" sources={['glossary']}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 24, height: '100%', alignContent: 'center' }}>
+        {t.map(([i, n, d], k) => (
+          <div key={n} className="card" style={{ padding: 30, minHeight: 250, borderTop: `5px solid ${k < 4 ? C.ink : k === 4 ? ENTITY.bigquery : k === 5 ? ENTITY.powerbi : k === 6 ? ENTITY.looker : C.grey}` }}>
+            <Icon name={i} size={40} color={k === 4 ? ENTITY.bigquery : k === 5 ? ENTITY.powerbi : k === 6 ? ENTITY.looker : C.accent} />
+            <div className="disp" style={{ fontSize: 32, fontWeight: 600, marginTop: 18 }}>{n}</div>
+            <div style={{ fontSize: 23, opacity: .75, marginTop: 10, lineHeight: 1.4 }}>{d}</div>
+          </div>
+        ))}
+      </div>
+    </Frame>
+  )
+}
