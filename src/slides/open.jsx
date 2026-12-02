@@ -106,6 +106,7 @@ export function Sites({ s }) {
     <Frame s={s} theme="dark" window="Average daily check-ins, ACME Oct 2023 – Jul 2026" sources={['buildLog', 'computed']} bodyStyle={{ marginTop: 10 }}>
       <div style={{ display: 'grid', gridTemplateColumns: '640px 1fr', gap: 40, height: '100%' }}>
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 44 }}>
+          <div className="disp" style={{ fontSize: 34, fontWeight: 600, color: C.accentSoft, marginBottom: -8 }}>Average check-ins per day</div>
           {facts.sites.map((x) => (
             <div key={x.id}>
               <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
@@ -118,7 +119,6 @@ export function Sites({ s }) {
               <div className="mono" style={{ fontSize: 20, opacity: .55, marginTop: 10 }}>{x.town}</div>
             </div>
           ))}
-          <div className="mono" style={{ fontSize: 20, opacity: .55 }}>avg. check-ins per day</div>
         </div>
         <div style={{ position: 'relative' }}><SitesMap w={1050} h={640} /></div>
       </div>
@@ -379,15 +379,15 @@ export function Client({ s }) {
 // ---------- the ask + constraints ----------
 export function Ask({ s }) {
   const asks = [
-    ['refresh', 'Make reporting less manual', 'Connect the source systems so reports stop being rebuilt by hand.'],
-    ['db', 'Evaluate a data warehouse', 'Research low-cost, low-maintenance cloud options and recommend one.'],
-    ['layers', 'Show it working', 'Build a prototype on HHC’s real data, with documentation.'],
+    ['refresh', 'Make reporting less manual', 'Connect the source systems so reports stop being built by copy-paste, and speed up slow-loading dashboards.'],
+    ['db', 'Evaluate a data warehouse', 'One central place to clean and calculate every source first, so HHC can choose any BI tool.'],
+    ['layers', 'Build a prototype', 'Find what is feasible and recommend how to automate reporting, using ACME and Shopify test APIs.'],
   ]
   const lim = [
     ['dollar', 'Low cost', 'a hard requirement for a nonprofit'],
-    ['lock', 'No personal data', 'aggregate figures only'],
-    ['building', 'Microsoft workplace', 'Windows and Microsoft 365'],
-    ['users', 'Small IT team', 'must be simple to run'],
+    ['lock', 'Data privacy', 'we signed a data privacy agreement'],
+    ['key', 'No Power BI licence', 'Google access only, so Pro features stayed untested'],
+    ['users', 'Small IT team', 'must be realistic for them to run'],
   ]
   return (
     <Frame s={s} theme="light" window="Project scope, Sep 2026" sources={['brief']}>
