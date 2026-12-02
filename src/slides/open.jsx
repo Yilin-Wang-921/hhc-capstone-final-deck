@@ -519,17 +519,17 @@ export function Issues({ s }) {
         <R at={1}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}><Icon name="clock" size={46} color={C.accent} /><span className="kicker" style={{ color: C.accent, opacity: 1 }}>Latency</span></div>
           <div className="disp" style={{ fontSize: 44, fontWeight: 600, marginTop: 12 }}>Dashboards are slow to load</div>
-          <div style={{ display: 'grid', gridTemplateColumns: '300px 70px 1fr', alignItems: 'center', marginTop: 34 }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '350px 70px 1fr', alignItems: 'center', marginTop: 34 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {[['cart', 'Shopify', true], ['globe', 'Google Analytics'], ['megaphone', 'Google Ads'], ['sheet', 'Google Sheets'], ['sun', 'Pittsburgh History', false, 'weather']].map(([i, n, slow, tag]) => (
-                <div key={n} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '10px 16px', borderRadius: 6, background: '#fbf8f3', border: slow ? `2px solid ${C.accent}` : '1px solid rgba(0,0,0,.1)' }}>
-                  <Icon name={i} size={28} color={slow ? C.accent : C.ink} /><span style={{ fontSize: 23, fontWeight: slow ? 600 : 400 }}>{n}</span>
+                <div key={n} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '8px 16px', borderRadius: 6, background: '#fbf8f3', border: slow ? `2px solid ${C.accent}` : '1px solid rgba(0,0,0,.1)' }}>
+                  <Icon name={i} size={28} color={slow ? C.accent : C.ink} /><span style={{ fontSize: 23, fontWeight: slow ? 600 : 400, whiteSpace: 'nowrap' }}>{n}</span>
                   {slow && <span className="mono" style={{ fontSize: 20, color: C.accent, marginLeft: 'auto' }}>laggy</span>}
                   {tag && <span className="mono" style={{ fontSize: 18, opacity: .55, marginLeft: 'auto' }}>{tag}</span>}
                 </div>
               ))}
             </div>
-            <svg width="70" height="310" viewBox="0 0 70 310">{[30, 92, 154, 216, 278].map((y) => <path key={y} d={`M0 ${y} C 40 ${y}, 30 155, 70 155`} fill="none" stroke={C.accent} strokeWidth="2" strokeDasharray="5 5" />)}</svg>
+            <svg width="70" height="292" viewBox="0 0 70 292">{[26, 86, 146, 206, 266].map((y) => <path key={y} d={`M0 ${y} C 40 ${y}, 30 146, 70 146`} fill="none" stroke={C.accent} strokeWidth="2" strokeDasharray="5 5" />)}</svg>
             <div style={{ border: `3px solid ${ENTITY.looker}`, borderRadius: 10, background: '#fbf8f3', padding: 18, height: 240, position: 'relative' }}>
               <div className="mono" style={{ fontSize: 20, color: ENTITY.looker }}>Looker Studio page</div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 12 }}>
