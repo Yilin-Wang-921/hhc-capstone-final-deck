@@ -68,7 +68,7 @@
       "seconds": 55,
       "steps": 4,
       "headline": "Monday, 9:00 a.m.",
-      "script": "It's Monday morning at the Heinz History Center, and leadership wants to know how many people visited last week. Before anyone can answer, a staff member exports ACME attendance to Excel and checks it by hand, loads the numbers in Looker and copy-pastes them into Excel, looks up the daily high temperature online, and types in last year's attendance for the same weekday. Every week, and every month. That is the problem we set out to fix."
+      "script": "It's Monday morning at the Heinz History Center, and leadership wants to know how many people visited last week. Before anyone can answer, a staff member manually exports ACME attendance to Excel, loads the daily ACME data into the weekly dashboard and records it in a spreadsheet, looks up the daily high temperature online and records it by hand, and types in last year's attendance for the same weekday. Every week, and every month. That is the problem we set out to fix."
     },
     {
       "id": "team",

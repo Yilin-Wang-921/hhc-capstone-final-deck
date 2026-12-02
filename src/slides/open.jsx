@@ -292,9 +292,9 @@ export function Question({ s }) {
 export function Hook({ s }) {
   const steps = [
     // same four manual steps, in the same order, as the "4+ manual steps" card on the issues slide
-    ['table', 'Export ACME attendance to Excel and check it by hand'],
-    ['refresh', 'Load the numbers in Looker, then copy-paste them into Excel'],
-    ['sun', 'Look up the daily high temperature online and type it in'],
+    ['table', 'Manually export ACME attendance to Excel'],
+    ['refresh', 'Load daily ACME data into the weekly dashboard and record it in a spreadsheet'],
+    ['sun', 'Manually record the daily high temperature by looking it up online'],
     ['sheet', 'Type in last year’s attendance for the same weekday'],
   ]
   return (
