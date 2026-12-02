@@ -433,12 +433,6 @@ export function Terms({ s }) {
 
 // ---------- current issues: latency + manual work ----------
 export function Issues({ s }) {
-  const age = [
-    { n: 'Shopify sales', how: 'live link, but slow and laggy to load', d: 0, note: 'live · slow' },
-    { n: 'Attendance', how: 'typed in from ACME each Monday', d: 7, note: 'up to 7 days old' },
-    { n: 'Zip-code map', how: 'rebuilt from a screenshot monthly', d: 30, note: 'up to ~30 days old' },
-  ]
-  const W = 640
   const manual = [
     ['4', 'manual steps', 'every week, before anyone sees the report'],
     ['3', 'copies of one report', 'one per site, each kept up by hand'],
@@ -450,21 +444,32 @@ export function Issues({ s }) {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1px 1fr', gap: 70, height: '100%', alignItems: 'start', paddingTop: 40 }}>
         <R at={1}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}><Icon name="clock" size={46} color={C.accent} /><span className="kicker" style={{ color: C.accent, opacity: 1 }}>Latency</span></div>
-          <div className="disp" style={{ fontSize: 44, fontWeight: 600, marginTop: 12 }}>Slow to load, slow to update</div>
-          <div className="mono" style={{ fontSize: 20, opacity: .55, marginTop: 30 }}>How old the numbers can be</div>
-          {age.map((a) => (
-            <div key={a.n} style={{ marginTop: 26 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                <span style={{ fontSize: 27, fontWeight: 600 }}>{a.n}</span>
-                <span className="mono" style={{ fontSize: 21, color: a.d ? C.accent : C.ink }}>{a.note}</span>
-              </div>
-              <div style={{ height: 18, background: 'rgba(0,0,0,.07)', marginTop: 10, borderRadius: 3, position: 'relative' }}>
-                {a.d ? <div style={{ width: `${(a.d / 30) * 100}%`, height: '100%', background: C.accent, borderRadius: 3, opacity: a.d === 7 ? .7 : 1 }} />
-                  : <div style={{ position: 'absolute', inset: 0, background: 'repeating-linear-gradient(90deg, rgba(166,25,46,.5) 0 10px, transparent 10px 20px)', borderRadius: 3, width: '22%' }} />}
-              </div>
-              <div style={{ fontSize: 22, opacity: .65, marginTop: 8 }}>{a.how}</div>
+          <div className="disp" style={{ fontSize: 44, fontWeight: 600, marginTop: 12 }}>Dashboards are slow to load</div>
+          <div style={{ display: 'grid', gridTemplateColumns: '300px 70px 1fr', alignItems: 'center', marginTop: 34 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {[['cart', 'Shopify', true], ['globe', 'Google Analytics'], ['megaphone', 'Google Ads'], ['sheet', 'Google Sheets']].map(([i, n, slow]) => (
+                <div key={n} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '10px 16px', borderRadius: 6, background: '#fbf8f3', border: slow ? `2px solid ${C.accent}` : '1px solid rgba(0,0,0,.1)' }}>
+                  <Icon name={i} size={28} color={slow ? C.accent : C.ink} /><span style={{ fontSize: 23, fontWeight: slow ? 600 : 400 }}>{n}</span>
+                  {slow && <span className="mono" style={{ fontSize: 20, color: C.accent, marginLeft: 'auto' }}>laggy</span>}
+                </div>
+              ))}
             </div>
-          ))}
+            <svg width="70" height="250" viewBox="0 0 70 250">{[30, 92, 154, 216].map((y) => <path key={y} d={`M0 ${y} C 40 ${y}, 30 125, 70 125`} fill="none" stroke={C.accent} strokeWidth="2" strokeDasharray="5 5" />)}</svg>
+            <div style={{ border: `3px solid ${ENTITY.looker}`, borderRadius: 10, background: '#fbf8f3', padding: 18, height: 240, position: 'relative' }}>
+              <div className="mono" style={{ fontSize: 20, color: ENTITY.looker }}>Looker Studio page</div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 12 }}>
+                {[0, 1, 2, 3].map((k) => <div key={k} style={{ height: 66, borderRadius: 4, background: 'rgba(0,0,0,.07)' }} />)}
+              </div>
+              <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center' }}>
+                <div style={{ width: 74, height: 74, borderRadius: 37, border: '7px solid rgba(74,107,138,.2)', borderTopColor: ENTITY.looker }} />
+              </div>
+            </div>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 30 }}>
+            {[['Pages pull straight from each source, not from one prepared store.'], ['Staff call the Shopify connection the slowest and laggiest.'], ['Speed was the reporting priority HHC named first.']].map(([d]) => (
+              <div key={d} style={{ display: 'flex', gap: 14, alignItems: 'baseline', fontSize: 24 }}><span style={{ color: C.accent }}>—</span><span style={{ opacity: .8 }}>{d}</span></div>
+            ))}
+          </div>
         </R>
         <div style={{ width: 1, height: 620, background: 'rgba(0,0,0,.15)' }} />
         <R at={2}>

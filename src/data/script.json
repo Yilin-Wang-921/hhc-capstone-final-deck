@@ -113,7 +113,7 @@
       "seconds": 30,
       "steps": 2,
       "headline": "Today’s reporting is slow and manual.",
-      "script": "That workflow creates two problems. First, latency: Shopify data loads slowly in Looker Studio, attendance numbers can be up to a week old because they are updated by hand each Monday, and the zip-code map is only refreshed once a month. Second, manual work: four hand steps every week, one copy of the report per site, a map rebuilt from a screenshot, and no working ACME connection since the last one was abandoned."
+      "script": "That workflow creates two problems. First, latency: the Looker Studio dashboards are slow to load, because each page pulls straight from Shopify, Google Analytics, Google Ads and the Google Sheets instead of one prepared store, and staff told us the Shopify connection is the slowest. Second, manual work: four hand steps every week, one copy of the report per site, a map rebuilt from a screenshot, and no working ACME connection since the last one was abandoned."
     },
     {
       "id": "problem",
