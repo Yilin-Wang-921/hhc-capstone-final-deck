@@ -156,10 +156,10 @@
       "id": "approach",
       "section": "research",
       "presenter": "cindy",
-      "seconds": 40,
+      "seconds": 45,
       "steps": 4,
       "headline": "Our approach",
-      "script": "We started by assessing the current workflow through client meetings and HHC's report manuals. We then researched five warehouse platforms, benchmarked against other museums, and from mid-October built a working prototype."
+      "script": "We worked in four steps. We assessed how reports are built today through client meetings and HHC's report manuals. We researched five warehouse platforms, benchmarked against other museums, and from mid-October built a working prototype. I'll cover the research and benchmarking; my teammates will cover the decision and the build."
     },
     {
       "id": "platforms",
@@ -168,16 +168,7 @@
       "seconds": 55,
       "steps": 1,
       "headline": "Two of five platforms cost nothing in year one.",
-      "script": "We compared five platforms on year-one platform cost. BigQuery comes to $0 because its free tier covers HHC's data, and Azure comes to $0 inside the {{azureGrant}} nonprofit grant. PostgreSQL costs up to $300, AWS $2 to $46, and Snowflake about $2,040 to $2,340, mostly for a paid connector."
-    },
-    {
-      "id": "fit",
-      "section": "research",
-      "presenter": "cindy",
-      "seconds": 45,
-      "steps": 0,
-      "headline": "BigQuery and Azure fit HHC's tools best.",
-      "script": "Cost alone was not enough, so we scored fit. BigQuery and Azure both have built-in Power BI connectors and museum precedents. BigQuery is the only one that loads Google Analytics and Google Ads natively, and Azure is the only one with a nonprofit credit."
+      "script": "We researched five warehouse platforms, starting with year-one cost, because low cost was HHC's hard requirement. BigQuery comes to $0 because its free tier covers HHC's data, and Azure comes to $0 inside the {{azureGrant}} nonprofit grant. PostgreSQL costs up to $300, AWS $2 to $46, and Snowflake about $2,040 to $2,340, mostly for a paid connector."
     },
     {
       "id": "setaside",
@@ -186,43 +177,43 @@
       "seconds": 40,
       "steps": 3,
       "headline": "Why we set aside three platforms",
-      "script": "PostgreSQL would leave HHC managing logins, backups and capacity itself. AWS is the most complex and would mean running AWS alongside Microsoft. Snowflake has the highest cost floor, with a connector of about $1,440 a year."
+      "script": "Looking at cost and how each would run at HHC, we set aside three. PostgreSQL would leave HHC managing logins, backups and capacity itself. AWS is the most complex and would mean running AWS alongside Microsoft. And Snowflake has the highest cost floor, with a connector of about $1,440 a year. That left BigQuery and Azure."
+    },
+    {
+      "id": "fit",
+      "section": "research",
+      "presenter": "cindy",
+      "seconds": 50,
+      "steps": 0,
+      "headline": "BigQuery and Azure fit HHC's tools best.",
+      "script": "Both remaining platforms fit HHC's tools, and both score 8 out of 10, well ahead of the other three. They both have built-in Power BI connectors and museum precedents. BigQuery is the only one that loads Google Analytics and Google Ads natively, and Azure is the only one with a nonprofit credit. So fit alone did not separate them either."
     },
     {
       "id": "museums",
       "section": "research",
       "presenter": "cindy",
-      "seconds": 50,
+      "seconds": 60,
       "steps": 0,
       "headline": "Museums succeed on both Azure and BigQuery.",
-      "script": "The Natural History Museum and the British Museum in London run their reporting on Azure, and the Natural History Museum's retail team saves about 10 hours a week. The Met and the Victoria and Albert Museum use BigQuery."
-    },
-    {
-      "id": "budgets",
-      "section": "research",
-      "presenter": "cindy",
-      "seconds": 35,
-      "steps": 0,
-      "headline": "The museum closest to HHC's size runs on BigQuery.",
-      "script": "Most of these museums are much larger than HHC. The Natural History Museum's budget is about $130 million, against HHC's revenue of about $22 million. The closest in size is the Victoria and Albert Museum at about $19 million, and it runs on BigQuery."
+      "script": "To compare the two, we researched online how other museums use them. The Natural History Museum and the British Museum in London run their reporting on Azure, and the Natural History Museum's retail team saves about 10 hours a week. The Victoria and Albert Museum moved its Google Analytics data into BigQuery after its dashboards timed out, and The Met publishes its open-access collection data on BigQuery. So both are proven, though mostly at museums much larger than HHC."
     },
     {
       "id": "peers",
       "section": "research",
       "presenter": "cindy",
-      "seconds": 50,
+      "seconds": 60,
       "steps": 1,
       "headline": "A peer museum our size still compiles reports by hand.",
-      "script": "We contacted {{peersContacted}} peer museums of similar size, and {{peersResponded}} has replied so far: the African American Museum in Philadelphia. It has about 13 staff, no IT department and no data warehouse, spends about $66,000 a year on its systems, and still builds reports by hand."
+      "script": "Because those cases are so much larger than HHC, we also benchmarked against {{peersContacted}} peer museums of HHC's size. {{peersResponded}} replied in time. It has about 13 staff, no IT department and no data warehouse, spends about $66,000 a year on its systems, and still compiles its reports by hand. So HHC is not behind its peers; an automated pipeline would put it ahead."
     },
     {
       "id": "nobest",
       "section": "research",
       "presenter": "cindy",
-      "seconds": 35,
+      "seconds": 40,
       "steps": 3,
       "headline": "No single best platform: it comes down to fit.",
-      "script": "Both shortlisted platforms work in museums, both cost $0 in year one, and many peers still report by hand. So the deciding factor is fit with HHC's tools and team. What tips it for HHC? Shentong will show how HHC's tools and data point to BigQuery."
+      "script": "Putting it together: both platforms fit, both work in museums, both cost $0 in year one, and a peer our size still reports by hand. So there is no single best choice; it comes down to fit with HHC's tools and team. What tips it for HHC? Shentong will show how HHC's tools and data point to BigQuery."
     },
     {
       "id": "div-choice",

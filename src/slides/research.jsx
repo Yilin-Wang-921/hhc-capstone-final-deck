@@ -67,7 +67,6 @@ export function Platforms({ s }) {
                   <circle cx={x(p.low)} cy={y + 22} r="14" fill={col} />
                   {w > 0 && <circle cx={x(p.high)} cy={y + 22} r="14" fill={col} />}
                   <text x={x(p.high) + 30} y={y + 32} fontSize="28" className="t-mono" fontWeight="500">{p.costLabel}</text>
-                  {sl && <text x={x(p.high) + 30 + p.costLabel.length * 18 + 22} y={y + 31} fontSize="22" fill={C.accent} className="t-mono">{step >= 1 ? '● SHORTLISTED' : ''}</text>}
                 </g>
               )
             })}
@@ -97,7 +96,7 @@ export function Fit({ s }) {
   const cols = facts.platforms
   return (
     <Frame s={s} theme="light" window="Team assessment, Oct 2026 · hover a column" sources={['research']}>
-      <div style={{ display: 'grid', gridTemplateColumns: `440px repeat(${cols.length}, 1fr)`, alignItems: 'center', fontSize: 25 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: `440px repeat(${cols.length}, 1fr)`, alignItems: 'stretch', fontSize: 25 }}>
         <div />
         {cols.map((p) => (
           <div key={p.id} onMouseEnter={() => setHl(p.id)} onMouseLeave={() => setHl(null)} className="hit"
@@ -107,22 +106,22 @@ export function Fit({ s }) {
         ))}
         {m.criteria.map((c, r) => (
           <React.Fragment key={c}>
-            <div style={{ padding: '20px 0', borderTop: '1px solid rgba(0,0,0,.12)', fontSize: 27 }}>{c}</div>
+            <div style={{ padding: '20px 0', borderTop: '1px solid rgba(0,0,0,.12)', fontSize: 27, display: 'flex', alignItems: 'center' }}>{c}</div>
             {cols.map((p) => {
               const v = m.rows[p.id][r]
               return (
-                <div key={p.id} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '12px 0', borderTop: '1px solid rgba(0,0,0,.12)', background: hl === p.id ? 'rgba(0,0,0,.05)' : p.status === 'Shortlisted' ? 'rgba(0,0,0,.025)' : 'none', transition: 'background .2s' }}>
+                <div key={p.id} style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '12px 0', borderTop: '1px solid rgba(0,0,0,.12)', background: hl === p.id ? 'rgba(0,0,0,.05)' : p.status === 'Shortlisted' ? 'rgba(0,0,0,.025)' : 'none', transition: 'background .2s' }}>
                   <Dot v={v} />
-                  <span className="mono" style={{ fontSize: 20, opacity: hl === p.id ? .8 : 0, transition: 'opacity .2s', height: 26 }}>{v}</span>
+                  <span className="mono" style={{ position: 'absolute', bottom: 0, fontSize: 20, opacity: hl === p.id ? .8 : 0, transition: 'opacity .2s' }}>{v}</span>
                 </div>
               )
             })}
           </React.Fragment>
         ))}
-        <div style={{ padding: '20px 0', borderTop: `2px solid ${C.ink}`, fontWeight: 600 }}>Fit score <span className="mono" style={{ fontSize: 20, opacity: .55, fontWeight: 400 }}>/ 10</span></div>
+        <div style={{ padding: '20px 0', borderTop: `2px solid ${C.ink}`, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 8 }}>Fit score <span className="mono" style={{ fontSize: 20, opacity: .55, fontWeight: 400 }}>/ 10</span></div>
         {cols.map((p) => {
           const sc = m.rows[p.id].reduce((a, v) => a + lvl(v), 0)
-          return <div key={p.id} className="hero" style={{ textAlign: 'center', fontSize: 64, padding: '14px 0', borderTop: `2px solid ${C.ink}`, color: p.status === 'Shortlisted' ? ENTITY[p.id] : C.grey }}>{sc}</div>
+          return <div key={p.id} className="hero" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 64, padding: '14px 0', borderTop: `2px solid ${C.ink}`, color: p.status === 'Shortlisted' ? ENTITY[p.id] : C.grey }}>{sc}</div>
         })}
       </div>
       <div className="mono" style={{ display: 'flex', gap: 34, fontSize: 20, opacity: .65, marginTop: 18, alignItems: 'center' }}>
@@ -209,7 +208,7 @@ export function Budgets({ s }) {
   )
 }
 
-// ---------- peers: dot grid + AAMP interview ----------
+// ---------- peers: dot grid + peer interview (respondent kept anonymous) ----------
 export function Peers({ s }) {
   const ps = facts.peers
   return (
@@ -229,7 +228,7 @@ export function Peers({ s }) {
           <div style={{ marginTop: 34, fontSize: 26 }}><span className="hero" style={{ fontSize: 60, color: C.accentSoft }}>{F.peersResponded.label}</span> <span className="muted">of {F.peersContacted.label} replied in time</span></div>
         </div>
         <R at={1} style={{ display: 'flex', flexDirection: 'column' }}>
-          <div className="kicker">African American Museum in Philadelphia</div>
+          <div className="kicker">The peer museum that replied</div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, marginTop: 30 }}>
             {[[F.aampStaff.label, 'staff'], [F.aampTechCost.label, 'per year on systems'], ['0', 'IT department'], ['0', 'data warehouse']].map(([n, l]) => (
               <div key={l} className="card" style={{ padding: 30 }}>
@@ -250,9 +249,9 @@ export function Peers({ s }) {
 // ---------- no single best ----------
 export function NoBest({ s }) {
   const pts = [
-    { i: 'building', t: 'Both work in museums', d: 'Azure: NHM and British Museum. BigQuery: V&A and The Met.' },
+    { i: 'building', t: 'Both work in museums', d: 'Azure: NHM and British Museum. BigQuery: V&A, plus The Met’s open data.' },
     { i: 'dollar', t: 'Both cost $0 in year one', d: 'BigQuery free tier; Azure within the nonprofit credit.' },
-    { i: 'sheet', t: 'Many peers still report by hand', d: 'So any automated pipeline is a step ahead.' },
+    { i: 'sheet', t: 'A peer our size still reports by hand', d: 'So an automated pipeline puts HHC ahead.' },
   ]
   return (
     <Frame s={s} theme="light" window="Research summary" sources={['research', 'caseStudies', 'peers']}>

@@ -503,7 +503,7 @@
       "city": "London",
       "lat": 51.4966,
       "lon": -0.1722,
-      "budgetM": 19,
+      "budgetM": null,
       "platform": "BigQuery + Looker Studio",
       "stack": "bigquery",
       "note": "Moved GA4 into BigQuery after dashboards timed out"
@@ -517,7 +517,7 @@
       "budgetM": null,
       "platform": "BigQuery (public data)",
       "stack": "bigquery",
-      "note": "Open Access data on BigQuery"
+      "note": "Publishes its open-access collection data on BigQuery"
     },
     {
       "id": "mos",
@@ -718,7 +718,7 @@
     "azureGrant": "Microsoft: nonprofit Azure grant ($2,000/yr)",
     "bqPricing": "Google BigQuery pricing page (reviewed Oct 22, 2026)",
     "peers": "Team peer-museum outreach, Sep–Nov 2026",
-    "aamp": "Interview, African American Museum in Philadelphia, Nov 2026",
+    "aamp": "Interview, peer museum, Nov 2026",
     "buildLog": "HHC Pipeline Build Log, Nov 5–21, 2026",
     "caseStudies": "Simpson Associates; Microsoft UK Stories; Velir; Torchbox; The Met Open Access",
     "gantt": "HHC Capstone Gantt chart",
@@ -846,7 +846,7 @@
     "azureGrant": "Microsoft nonprofit Azure grant",
     "bqPricing": "Google BigQuery pricing (Oct 2026)",
     "peers": "Team peer outreach",
-    "aamp": "AAMP interview (Nov 2026)",
+    "aamp": "Peer museum interview (Nov 2026)",
     "buildLog": "HHC pipeline build log (Nov 2026)",
     "caseStudies": "Published museum case studies",
     "gantt": "Team Gantt chart",
