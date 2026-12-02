@@ -30,7 +30,7 @@ export function Configs({ s }) {
         </svg>
         {el}
         <div className="mono" style={{ display: 'flex', gap: 34, fontSize: 22, marginTop: 6 }}>
-          <span><span style={{ color: ENTITY.powerbi }}>■</span> with Power BI ({F.pbiUsers.label} × {F.pbiRate.label})</span>
+          <span><span style={{ color: ENTITY.powerbi }}>■</span> with Power BI ({F.pbiUsers.label} users × {F.pbiRate.label} a year)</span>
           <span><span style={{ color: ENTITY.looker }}>■</span> with Looker Studio (free)</span>
         </div>
       </div>
@@ -160,8 +160,8 @@ export function WhyPBI({ s }) {
         <div>
           <div className="kicker">The price</div>
           <div className="hero" style={{ fontSize: 190, color: ENTITY.powerbi, marginTop: 16 }}>{F.pbiYear1.label}</div>
-          <div style={{ fontSize: 28, marginTop: 14 }}>a year · about <b>{F.pbiMonthly.label}</b></div>
-          <div className="mono" style={{ fontSize: 20, opacity: .6, marginTop: 8 }}>{F.pbiUsers.label} users × {F.pbiRate.label}</div>
+          <div style={{ fontSize: 28, marginTop: 14 }}>a year for <b>{F.pbiUsers.label} users</b></div>
+          <div className="mono" style={{ fontSize: 20, opacity: .6, marginTop: 8 }}>{F.pbiRate.label} per user a year ($4.20 a month)</div>
           <div style={{ marginTop: 56 }}>
             <div style={{ position: 'relative', height: 30, background: 'rgba(255,255,255,.12)', borderRadius: 3 }}>
               <div style={{ position: 'absolute', left: 0, top: -8, bottom: -8, width: 4, background: ENTITY.powerbi }} />

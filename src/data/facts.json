@@ -315,14 +315,19 @@
       "src": "pbiRate"
     },
     "pbiMonthly": {
-      "value": 42,
-      "label": "$42 a month",
+      "value": 4.2,
+      "label": "$4.20 per user a month",
       "src": "pbiRate"
     },
     "pbiShareOpex": {
       "value": 0.004,
       "label": "0.004%",
       "src": "computed"
+    },
+    "pbiPerUserYear": {
+      "value": 50.4,
+      "label": "$50.40 per user a year",
+      "src": "pbiRate"
     }
   },
   "platforms": [
@@ -714,7 +719,7 @@
     "looker": "Looker Studio report 'FY 27 HHC Visitation', viewed Nov 29, 2026",
     "pbi": "Team Power BI prototype, Nov 29, 2026",
     "research": "Team research: HHC Data Warehouse Research deck, Oct 2026",
-    "pbiRate": "Power BI Pro nonprofit rate confirmed by HHC's Microsoft administrator",
+    "pbiRate": "Power BI Pro nonprofit rate ($4.20/user/month = $50.40/user/year), confirmed by HHC's Microsoft administrator and Microsoft's nonprofit pricing update (Jul 2025)",
     "azureGrant": "Microsoft: nonprofit Azure grant ($2,000/yr)",
     "bqPricing": "Google BigQuery pricing page (reviewed Oct 22, 2026)",
     "peers": "Team peer-museum outreach, Sep–Nov 2026",

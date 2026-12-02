@@ -133,7 +133,7 @@ export function Takeaways({ s }) {
             ))}
           </div>
           <h3>The reporting tool is the real cost decision</h3>
-          <p>We recommend Power BI: {F.pbiMonthly.label} for speed and one model.</p>
+          <p>We recommend Power BI: {F.pbiYear1.label} a year for 10 users ({F.pbiRate.label} each).</p>
         </R>
         <R at={3} className="card" style={card}>
           <div className="kicker">03 · Trust</div>
@@ -144,10 +144,10 @@ export function Takeaways({ s }) {
                 <div style={{ height: 10, background: 'rgba(255,255,255,.1)', marginTop: 8, borderRadius: 2 }}><div style={{ width: `${(v / 5) * 100}%`, height: '100%', background: C.accentSoft, borderRadius: 2 }} /></div>
               </div>
             ))}
-            <div className="mono" style={{ fontSize: 20, opacity: .5 }}>gap vs HHC weekly summary (scale 0–5%)</div>
+            <div className="mono" style={{ fontSize: 20, opacity: .5 }}>our total vs HHC’s own count · bar scale 0–5%</div>
           </div>
           <h3>Data validated against HHC’s own numbers</h3>
-          <p>ACME totals match within 2.4% in both years.</p>
+          <p>Our yearly ACME totals are within 2.4% of the totals HHC counts itself.</p>
         </R>
       </div>
     </Frame>

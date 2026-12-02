@@ -196,11 +196,14 @@ export function Validation({ s }) {
           </svg>
           {el}
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 46 }}>
-          <div className="kicker">Warehouse vs HHC weekly summary</div>
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 34 }}>
+          <div>
+            <div className="kicker">Our total vs HHC’s own count</div>
+            <div style={{ fontSize: 22, opacity: .7, marginTop: 10, lineHeight: 1.4 }}>Yearly ACME attendance in our warehouse, compared with HHC’s separate weekly summary. Negative = we count slightly fewer.</div>
+          </div>
           {[['FY25', F.matchFY25.label], ['FY26', F.matchFY26.label]].map(([fy, v]) => (
             <div key={fy} style={{ borderTop: `4px solid ${ENTITY[fy]}`, paddingTop: 18 }}>
-              <div className="mono" style={{ fontSize: 22, opacity: .6 }}>{fy} annual total</div>
+              <div className="mono" style={{ fontSize: 22, opacity: .6 }}>{fy} difference</div>
               <div className="hero" style={{ fontSize: 110, color: fy === 'FY26' ? C.accent : C.ink, marginTop: 8 }}>{v}</div>
             </div>
           ))}

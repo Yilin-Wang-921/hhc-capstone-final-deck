@@ -267,8 +267,8 @@
       "presenter": "shentong",
       "seconds": 65,
       "steps": 4,
-      "headline": "Why Power BI is worth $42 a month",
-      "script": "Looker Studio is free, so why pay for Power BI? Because {{pbiYear1}} a year, about {{pbiMonthly}}, buys four things HHC asked for. HHC requested Power BI at kickoff. Its data model lets one page with a location selector replace three per-site copies, so {{lookerPages}} pages become {{pbiPages}}. It runs inside the Microsoft 365 HHC already pays for, so Power Automate can email reports to leadership. And it addresses the slow, laggy loading staff described in the current setup. That is about {{pbiShareOpex}} of HHC's operating budget."
+      "headline": "Why Power BI is worth $504 a year",
+      "script": "Looker Studio is free, so why pay for Power BI? Because {{pbiYear1}} a year for ten users, which is {{pbiMonthly}}, buys four things HHC asked for. HHC requested Power BI at kickoff. Its data model lets one page with a location selector replace three per-site copies, so {{lookerPages}} pages become {{pbiPages}}. It runs inside the Microsoft 365 HHC already pays for, so Power Automate can email reports to leadership. And it addresses the slow, laggy loading staff described in the current setup. That is about {{pbiShareOpex}} of HHC's operating budget."
     },
     {
       "id": "lookeralt",
@@ -350,7 +350,7 @@
       "seconds": 50,
       "steps": 0,
       "headline": "ACME attendance matches HHC's own weekly summary within 2.4%.",
-      "script": "We checked our ACME totals against HHC's independent weekly summary. Annual attendance matched within 0.6 percent for fiscal 2025 and within 2.4 percent for fiscal 2026."
+      "script": "To check the warehouse, we compared our yearly ACME attendance totals with the totals in HHC's own weekly summary, which is counted separately. Our numbers came out 0.6 percent lower for fiscal 2025 and 2.4 percent lower for fiscal 2026, so the warehouse closely matches what HHC already reports."
     },
     {
       "id": "integrity",
@@ -459,7 +459,7 @@
       "seconds": 35,
       "steps": 3,
       "headline": "Key takeaways",
-      "script": "The warehouse can run at $0 in year one. The reporting tool is the real cost decision, and Power BI is worth about {{pbiMonthly}}. And the data is already validated against HHC's own numbers."
+      "script": "The warehouse can run at $0 in year one. The reporting tool is the real cost decision, and Power BI at {{pbiYear1}} a year for ten users is worth it. And the data is already validated: our ACME totals come within 2.4 percent of HHC's own count."
     },
     {
       "id": "limitations",
