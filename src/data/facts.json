@@ -429,7 +429,7 @@
         "partner",
         "no",
         "none",
-        "yes"
+        "none"
       ]
     },
     "score": {
@@ -523,17 +523,6 @@
       "platform": "BigQuery (public data)",
       "stack": "bigquery",
       "note": "Publishes its open-access collection data on BigQuery"
-    },
-    {
-      "id": "mos",
-      "name": "Museum of Science",
-      "city": "Boston",
-      "lat": 42.3678,
-      "lon": -71.071,
-      "budgetM": 71,
-      "platform": "Snowflake + Power BI",
-      "stack": "other",
-      "note": "Chose its stack through an RFP"
     }
   ],
   "peers": [
@@ -589,12 +578,6 @@
       "label": "Natural History Museum",
       "valueM": 130,
       "stack": "azure"
-    },
-    {
-      "id": "mos",
-      "label": "Museum of Science",
-      "valueM": 71,
-      "stack": "other"
     },
     {
       "id": "hhc",

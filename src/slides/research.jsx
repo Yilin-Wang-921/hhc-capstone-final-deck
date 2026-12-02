@@ -171,7 +171,6 @@ export function Museums({ s }) {
         <div style={{ position: 'absolute', left: 0, top: 10, display: 'flex', gap: 28, fontSize: 22 }} className="mono">
           <span><span style={{ color: ENTITY.azure }}>●</span> Azure</span>
           <span><span style={{ color: ENTITY.bigquery }}>●</span> BigQuery</span>
-          <span><span style={{ color: C.grey }}>●</span> Other</span>
         </div>
         <div className="card" style={{ position: 'absolute', left: 1000, top: 300, width: 540, borderLeft: `6px solid ${sc(c.stack)}`, boxShadow: '0 10px 40px rgba(0,0,0,.08)' }}>
           <div className="kicker">{c.city}</div>

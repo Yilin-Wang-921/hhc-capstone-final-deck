@@ -238,16 +238,15 @@ export function LookerAlt({ s }) {
 // ---------- search: tool × warehouse matrix ----------
 export function Search({ s }) {
   const tools = ['Power BI', 'Looker Studio']
-  const whs = [['Azure / SQL Server', 'azure'], ['BigQuery', 'bigquery'], ['Snowflake', 'snowflake']]
+  const whs = [['Azure / SQL Server', 'azure'], ['BigQuery', 'bigquery']]
   const cell = {
     'Power BI|azure': ['Natural History Museum', 'British Museum'],
-    'Power BI|snowflake': ['Museum of Science'],
     'Looker Studio|bigquery': ['Victoria and Albert Museum'],
     'Power BI|bigquery': null,
   }
   return (
     <Frame s={s} theme="light" window="Published museum, nonprofit and university cases" sources={['caseStudies']}>
-      <div style={{ display: 'grid', gridTemplateColumns: '300px repeat(3, 1fr)', gap: 14, marginTop: 10 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '300px repeat(2, 1fr)', gap: 14, marginTop: 10 }}>
         <div />
         {whs.map(([w, id]) => <div key={id} className="disp" style={{ fontSize: 30, fontWeight: 600, padding: '0 6px 10px', borderBottom: `4px solid ${ENTITY[id]}` }}>{w}</div>)}
         {tools.map((t) => (
@@ -284,7 +283,8 @@ export function Limits({ s }) {
           <text x="170" y="250" textAnchor="middle" fontSize="30" fill="#f1ece4" fontWeight="600" className="t-disp">BigQuery</text>
           <text x="170" y="288" textAnchor="middle" fontSize="20" fill="#f1ece4" opacity=".6" className="t-mono">V&amp;A, The Met</text>
           <text x="630" y="250" textAnchor="middle" fontSize="30" fill="#f1ece4" fontWeight="600" className="t-disp">Power BI</text>
-          <text x="630" y="288" textAnchor="middle" fontSize="20" fill="#f1ece4" opacity=".6" className="t-mono">NHM, MoS</text>
+          <text x="630" y="288" textAnchor="middle" fontSize="20" fill="#f1ece4" opacity=".6" className="t-mono">NHM,</text>
+          <text x="630" y="314" textAnchor="middle" fontSize="20" fill="#f1ece4" opacity=".6" className="t-mono">British Museum</text>
           <RG at={2}><path d="M400 76 A220 220 0 0 1 400 444 A220 220 0 0 1 400 76" fill={C.accent} opacity=".9" />
             <text x="400" y="252" textAnchor="middle" fontSize="24" fill="#fff" fontWeight="600">tested</text>
             <text x="400" y="284" textAnchor="middle" fontSize="24" fill="#fff" fontWeight="600">by us</text></RG>
