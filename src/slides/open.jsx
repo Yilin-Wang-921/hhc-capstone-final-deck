@@ -504,7 +504,7 @@ export function Issues({ s }) {
     'ACME attendance exported to Excel and checked by staff',
     'Numbers loaded in Looker, then copy-pasted into Excel',
     'Daily high temperature looked up online and typed in',
-    'Last year’s attendance for the same weekday typed in by hand',
+    'Last year’s same-weekday attendance typed in',
   ]
   const manual = [
     ['3', 'site copies of each page', 'only the filter differs; a slicer would do'],
