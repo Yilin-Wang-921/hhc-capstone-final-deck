@@ -45,7 +45,7 @@ export function ToolChoice({ s }) {
     <Frame s={s} theme="light" window="Either tool reads the same warehouse" sources={['pbiRate', 'research']}>
       {/* one row as tall as the longer card, centred; both cards stretch to it */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 220px 1fr', alignContent: 'center', alignItems: 'stretch', height: '100%', paddingBottom: 30 }}>
-        {side('Power BI · recommended', ENTITY.powerbi, F.pbiRate.label, ['Faster dashboards', 'A real data model, with table relationships', 'Staff sign in with their Microsoft accounts', 'Scheduled email reports and data alerts'])}
+        {side('Power BI · recommended', ENTITY.powerbi, F.pbiRate.label, ['Faster dashboards', 'A real data model, with table relationships', 'Staff sign in with their Microsoft accounts', 'Scheduled email reports and data alerts', 'Workflows with Power Automate'])}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
           <Icon name="db" size={70} color={ENTITY.bigquery} />
           <div className="mono" style={{ fontSize: 20, textAlign: 'center', opacity: .7 }}>same<br />BigQuery<br />warehouse</div>

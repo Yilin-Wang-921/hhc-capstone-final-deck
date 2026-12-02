@@ -441,7 +441,7 @@
       "seconds": 30,
       "steps": 0,
       "headline": "Power BI earns its cost; Looker Studio stays a free fallback.",
-      "script": "Both tools read the same warehouse, so this is not a lock-in decision. We recommend Power BI at {{pbiRate}} per person per year. Beyond faster dashboards, it builds a real data model that links tables, instead of merging them by hand. Staff sign in with the Microsoft accounts they already have, and reports can be emailed on a schedule. Looker Studio stays the free fallback, but every viewer would need a Google account."
+      "script": "Both tools read the same warehouse, so this is not a lock-in decision. We recommend Power BI at {{pbiRate}} per person per year. Beyond faster dashboards, it builds a real data model that links tables, instead of merging them by hand. Staff sign in with the Microsoft accounts they already have, and reports can be emailed on a schedule or automated with Power Automate. Looker Studio stays the free fallback, but every viewer would need a Google account."
     },
     {
       "id": "beforeafter",
