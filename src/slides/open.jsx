@@ -380,14 +380,14 @@ export function Client({ s }) {
 export function Ask({ s }) {
   const asks = [
     ['refresh', 'Make reporting less manual', 'Connect the source systems so reports stop being built by copy-paste, and speed up slow-loading dashboards.'],
-    ['db', 'Evaluate a data warehouse', 'One central place to clean and calculate every source first, so HHC can choose any BI tool.'],
-    ['layers', 'Build a prototype', 'Find what is feasible and recommend how to automate reporting, using ACME and Shopify test APIs.'],
+    ['db', 'Evaluate a data warehouse', 'One central place to clean and calculate every source first.'],
+    ['layers', 'Build a prototype', 'Find what is feasible and recommend how to automate reporting.'],
   ]
   const lim = [
     ['dollar', 'Low cost', 'a hard requirement for a nonprofit'],
     ['lock', 'Data privacy', 'we signed a data privacy agreement'],
     ['key', 'No Power BI licence', 'Google access only, so Pro features stayed untested'],
-    ['users', 'Small IT team', 'must be realistic for them to run'],
+    ['users', 'Small IT team', 'needs the least maintenance possible'],
   ]
   return (
     <Frame s={s} theme="light" window="Project scope, Sep 2026" sources={['brief']}>

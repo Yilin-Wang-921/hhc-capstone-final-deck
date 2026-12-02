@@ -111,7 +111,7 @@
       "section": "open",
       "presenter": "shirley",
       "steps": 2,
-      "headline": "What the History Center (HHC) asked us to do",
+      "headline": "What HHC asked us to do",
       "script": "HHC asked us for three things. First, make reporting less manual, so reports stop being copy-pasted together and dashboards load faster. Second, evaluate a data warehouse: one place to clean and calculate every source, so HHC can pick any BI tool. Third, build a prototype, on ACME and Shopify test APIs for now. Our limits: a nonprofit budget, a signed data privacy agreement, no Power BI licence to test with, and a small IT team.",
       "seconds": 35
     },
