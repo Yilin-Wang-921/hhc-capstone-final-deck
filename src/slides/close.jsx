@@ -16,9 +16,9 @@ export function Looker({ s }) {
           {/* ring on the Museum drop-down */}
           <div style={{ position: 'absolute', left: '71.4%', top: '4.6%', width: '26.1%', height: '4.6%', border: `4px solid ${C.accent}`, borderRadius: 8, boxShadow: '0 0 0 6px rgba(166,25,46,.18)' }} />
           {/* callout: arrow up to the ring, label, and the open menu */}
-          <div style={{ position: 'absolute', left: '68%', top: '9.6%', width: '31%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <div style={{ position: 'absolute', left: '71.4%', top: '9.6%', width: '26.1%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             <svg width="40" height="46" viewBox="0 0 40 46"><path d="M20 44 V6 M8 18 L20 4 L32 18" stroke={C.accent} strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            <div style={{ background: C.accent, color: '#fff', fontSize: 22, fontWeight: 600, padding: '8px 18px', borderRadius: 6, whiteSpace: 'nowrap', marginTop: 4 }}>Pick a museum: every chart follows</div>
+            <div style={{ background: C.accent, color: '#fff', fontSize: 22, fontWeight: 600, padding: '8px 18px', borderRadius: 6, whiteSpace: 'nowrap', marginTop: 4 }}>Pick a museum</div>
             <img src="./img/looker-dropdown.png" alt="Museum drop-down: All Museums, Heinz History Center, Fort Pitt, Meadowcroft" style={{ width: '100%', display: 'block', marginTop: 12, borderRadius: 6, border: `2px solid ${C.accent}`, boxShadow: '0 14px 40px rgba(0,0,0,.25)' }} />
           </div>
         </div>
