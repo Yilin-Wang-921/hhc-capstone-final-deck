@@ -9,7 +9,7 @@ const timed = slides.filter((s) => !s.appendix && s.id !== 'qa')
 const total = timed.reduce((a, s) => a + s.seconds, 0)
 const mm = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`
 total <= facts.meta.timeLimitSec ? ok(`total ${mm(total)} within ${mm(facts.meta.timeLimitSec)} limit`) : err(`total ${mm(total)} exceeds limit`)
-Math.abs(total - facts.meta.targetSec) <= 60 ? ok(`total within 1:00 of target ${mm(facts.meta.targetSec)}`) : err(`total ${mm(total)} is far from target ${mm(facts.meta.targetSec)}`)
+Math.abs(total - facts.meta.targetSec) <= 60 && total <= facts.meta.timeLimitSec ? ok(`total within 1:00 of target ${mm(facts.meta.targetSec)}`) : err(`total ${mm(total)} is far from target ${mm(facts.meta.targetSec)}`)
 const by = {}
 for (const s of timed) by[s.presenter] = (by[s.presenter] || 0) + s.seconds
 const share = facts.meta.targetSec / Object.keys(by).length

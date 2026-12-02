@@ -77,7 +77,7 @@
       "steps": 0,
       "headline": "Who we worked with",
       "script": "Our client is the Senator John Heinz History Center in Pittsburgh, a Smithsonian affiliate founded in 1879. Its mission is to share Western Pennsylvania's history. It brings in about $22 million a year, and its IT team is small. We worked with Jiajing Mo and Lauren Taiclet from that team.",
-      "seconds": 25
+      "seconds": 30
     },
     {
       "id": "sites",
@@ -128,10 +128,10 @@
       "id": "terms",
       "section": "open",
       "presenter": "yilin",
-      "steps": 0,
-      "headline": "Key terms",
-      "script": "A few terms before we go on. A data warehouse is one central database that collects data from every system. A pipeline moves the data there automatically. A dashboard is the set of charts leadership reads. BigQuery is Google's warehouse; Power BI and Looker Studio are dashboard tools.",
-      "seconds": 25
+      "steps": 3,
+      "headline": "How the pieces fit together",
+      "script": "Here is the vocabulary we will use, as one picture. On the left are the systems HHC already uses, like ACME for tickets and Google Analytics for the website. A pipeline moves that data automatically, on a schedule, into a data warehouse, one central store; ours is Google's BigQuery. Dashboards, in Power BI or Looker Studio, read from the warehouse, and that is what leadership sees.",
+      "seconds": 30
     },
     {
       "id": "value",
@@ -155,7 +155,7 @@
       "id": "findings",
       "section": "open",
       "presenter": "yilin",
-      "seconds": 20,
+      "seconds": 25,
       "steps": 3,
       "headline": "Key findings",
       "script": "First, {{acmeCheckins}} ACME check-ins now load into one warehouse, matching HHC's own weekly summary within 2.4 percent. Second, the warehouse costs $0 in year one; Power BI adds {{pbiYear1}} a year. Third, {{lookerPages}} report pages become {{pbiPages}}. Cindy will now walk through how we got there."
@@ -183,7 +183,7 @@
       "id": "platforms",
       "section": "research",
       "presenter": "cindy",
-      "seconds": 50,
+      "seconds": 55,
       "steps": 1,
       "headline": "Two of five platforms cost nothing in year one.",
       "script": "We compared five platforms on year-one platform cost. BigQuery comes to $0 because its free tier covers HHC's data, and Azure comes to $0 inside the {{azureGrant}} nonprofit grant. PostgreSQL costs up to $300, AWS $2 to $46, and Snowflake about $2,040 to $2,340, mostly for a paid connector."
@@ -210,7 +210,7 @@
       "id": "museums",
       "section": "research",
       "presenter": "cindy",
-      "seconds": 45,
+      "seconds": 50,
       "steps": 0,
       "headline": "Museums succeed on both Azure and BigQuery.",
       "script": "The Natural History Museum and the British Museum in London run their reporting on Azure, and the Natural History Museum's retail team saves about 10 hours a week. The Met and the Victoria and Albert Museum use BigQuery."
@@ -228,7 +228,7 @@
       "id": "peers",
       "section": "research",
       "presenter": "cindy",
-      "seconds": 45,
+      "seconds": 50,
       "steps": 1,
       "headline": "A peer museum our size still compiles reports by hand.",
       "script": "We contacted {{peersContacted}} peer museums of similar size, and {{peersResponded}} has replied so far: the African American Museum in Philadelphia. It has about 13 staff, no IT department and no data warehouse, spends about $66,000 a year on its systems, and still builds reports by hand."
@@ -292,7 +292,7 @@
       "id": "whypbi",
       "section": "choice",
       "presenter": "shentong",
-      "seconds": 60,
+      "seconds": 65,
       "steps": 4,
       "headline": "Why Power BI is worth $42 a month",
       "script": "Looker Studio is free, so why pay for Power BI? Because {{pbiYear1}} a year, about {{pbiMonthly}}, buys four things HHC asked for. HHC requested Power BI at kickoff. Its data model lets one page with a location selector replace three per-site copies, so {{lookerPages}} pages become {{pbiPages}}. It runs inside the Microsoft 365 HHC already pays for, so Power Automate can email reports to leadership. And it addresses the slow, laggy loading staff described in the current setup. That is about {{pbiShareOpex}} of HHC's operating budget."
@@ -301,7 +301,7 @@
       "id": "lookeralt",
       "section": "choice",
       "presenter": "shentong",
-      "seconds": 45,
+      "seconds": 50,
       "steps": 0,
       "headline": "The all-Google alternative",
       "script": "Looker Studio is free, staff already use it, and it keeps the warehouse and reports in one Google account. The trade-off is less of the dashboard speed HHC asked for. You can switch between the two options here."
@@ -310,7 +310,7 @@
       "id": "search",
       "section": "choice",
       "presenter": "shentong",
-      "seconds": 30,
+      "seconds": 35,
       "steps": 0,
       "headline": "No published museum pairs Power BI with BigQuery yet.",
       "script": "We searched museum, nonprofit and university case studies. Every Power BI case we found used Azure or SQL Server, and every BigQuery case used Looker Studio, Tableau or no named tool."
@@ -338,7 +338,7 @@
       "id": "architecture",
       "section": "build",
       "presenter": "sneha",
-      "seconds": 50,
+      "seconds": 55,
       "steps": 3,
       "headline": "Architecture",
       "script": "Data now flows from five sources into one BigQuery warehouse. It moves through three layers: raw data as it arrives, a cleaned staging layer, and report-ready marts. Both Power BI and Looker Studio read only the marts."
@@ -374,7 +374,7 @@
       "id": "validation",
       "section": "build",
       "presenter": "sneha",
-      "seconds": 45,
+      "seconds": 50,
       "steps": 0,
       "headline": "ACME attendance matches HHC's own weekly summary within 2.4%.",
       "script": "We checked our ACME totals against HHC's independent weekly summary. Annual attendance matched within 0.6 percent for fiscal 2025 and within 2.4 percent for fiscal 2026."
@@ -401,7 +401,7 @@
       "id": "status",
       "section": "build",
       "presenter": "sneha",
-      "seconds": 35,
+      "seconds": 40,
       "steps": 0,
       "headline": "Source status",
       "script": "Google Analytics, weather, ACME and Google Ads are live. Shopify still uses mock data until HHC shares its store credentials. Yilin will now show the Power BI dashboard."
@@ -466,7 +466,7 @@
       "id": "looker",
       "section": "close",
       "presenter": "shirley",
-      "seconds": 40,
+      "seconds": 45,
       "steps": 0,
       "headline": "Looker Studio on the same warehouse",
       "script": "HHC's current Looker Studio report can connect to the same BigQuery tables. Staff keep a tool they know, and the numbers no longer have to be pasted in by hand."
@@ -520,7 +520,7 @@
       "id": "recs",
       "section": "close",
       "presenter": "shirley",
-      "seconds": 45,
+      "seconds": 50,
       "steps": 3,
       "headline": "Recommendations",
       "script": "First, keep BigQuery billing on with a budget alert and a daily query limit so costs stay near zero. Second, move the remaining sources to live keys. Third, adopt Power BI at {{pbiRate}} per person per year, and keep Looker Studio as the free fallback on the same warehouse."
@@ -529,7 +529,7 @@
       "id": "future",
       "section": "close",
       "presenter": "shirley",
-      "seconds": 35,
+      "seconds": 40,
       "steps": 3,
       "headline": "Future work",
       "script": "Automate the monthly zip-code map from BigQuery into ArcGIS. Confirm and automate the convention-center events feed. And bring in more systems, like Humanitru and Constant Contact, through the same model. Thank you; we are happy to take questions."

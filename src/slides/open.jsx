@@ -351,28 +351,81 @@ export function Ask({ s }) {
   )
 }
 
-// ---------- key terms ----------
+// ---------- key terms, as one flow: sources → pipeline → warehouse → dashboard → leadership ----------
 export function Terms({ s }) {
-  const t = [
-    ['db', 'Data warehouse', 'One central database that collects data from every system.'],
-    ['arrow', 'Pipeline', 'The automatic process that moves data into the warehouse.'],
-    ['chart', 'Dashboard', 'Interactive charts and numbers that leadership reads.'],
-    ['refresh', 'Refresh', 'Pulling the newest data in on a schedule, without manual work.'],
-    ['cloud', 'BigQuery', 'Google’s cloud data warehouse. Our pick for storing data.'],
-    ['chart', 'Power BI', 'Microsoft’s dashboard tool. Our pick for reports.'],
-    ['eye', 'Looker Studio', 'Google’s free dashboard tool, used by HHC today.'],
-    ['ticket', 'ACME · GA4', 'HHC’s ticketing system, and Google Analytics for the website.'],
-  ]
+  const srcs = [['ticket', 'ACME', 'ticketing'], ['globe', 'Google Analytics', 'website'], ['megaphone', 'Google Ads', 'marketing'], ['cart', 'Shopify', 'online shop']]
+  const Term = ({ n, d, c = C.accent }) => (
+    <div style={{ marginTop: 26 }}>
+      <div className="mono" style={{ fontSize: 22, color: c, letterSpacing: '.06em', textTransform: 'uppercase' }}>{n}</div>
+      <div style={{ fontSize: 24, opacity: .75, marginTop: 6, lineHeight: 1.35 }}>{d}</div>
+    </div>
+  )
+  const col = { display: 'flex', flexDirection: 'column', alignItems: 'stretch' }
   return (
     <Frame s={s} theme="light" window="Terms used in the rest of the talk" sources={['glossary']}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 24, height: '100%', alignContent: 'center' }}>
-        {t.map(([i, n, d], k) => (
-          <div key={n} className="card" style={{ padding: 30, minHeight: 250, borderTop: `5px solid ${k < 4 ? C.ink : k === 4 ? ENTITY.bigquery : k === 5 ? ENTITY.powerbi : k === 6 ? ENTITY.looker : C.grey}` }}>
-            <Icon name={i} size={40} color={k === 4 ? ENTITY.bigquery : k === 5 ? ENTITY.powerbi : k === 6 ? ENTITY.looker : C.accent} />
-            <div className="disp" style={{ fontSize: 32, fontWeight: 600, marginTop: 18 }}>{n}</div>
-            <div style={{ fontSize: 23, opacity: .75, marginTop: 10, lineHeight: 1.4 }}>{d}</div>
+      <div style={{ display: 'grid', gridTemplateColumns: '340px 1fr 300px 1fr 340px 1fr 220px', alignItems: 'start', height: '100%', paddingTop: 30 }}>
+        {/* 1 sources */}
+        <div style={col}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12, height: 360, justifyContent: 'center' }}>
+            {srcs.map(([i, n, d]) => (
+              <div key={n} className="card" style={{ padding: '14px 18px', display: 'flex', gap: 14, alignItems: 'center' }}>
+                <Icon name={i} size={30} color={C.ink} /><div><div style={{ fontSize: 23, fontWeight: 600 }}>{n}</div><div className="mono" style={{ fontSize: 20, opacity: .55 }}>{d}</div></div>
+              </div>
+            ))}
           </div>
-        ))}
+          <Term n="Source systems" d="The tools HHC already uses day to day." c={C.ink} />
+        </div>
+        {/* pipeline arrow */}
+        <R at={1} style={{ ...col, gridColumn: 'span 1' }}>
+          <div style={{ height: 360, display: 'grid', placeItems: 'center', position: 'relative' }}>
+            <svg width="110" height="120" viewBox="0 0 110 120"><path d="M6 60 H92 M74 40 L96 60 L74 80" stroke={C.accent} strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <div style={{ position: 'absolute', top: 70, display: 'grid', placeItems: 'center', width: 64, height: 64, borderRadius: 32, background: C.paper, border: `2px solid ${C.accent}` }}><Icon name="refresh" size={32} color={C.accent} /></div>
+          </div>
+        </R>
+        {/* 2 warehouse */}
+        <R at={1} style={col}>
+          <div style={{ height: 360, display: 'grid', placeItems: 'center' }}>
+            <div style={{ width: 260, height: 300, borderRadius: 14, background: ENTITY.bigquery, color: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
+              <Icon name="db" size={96} stroke={1.3} />
+              <div className="disp" style={{ fontSize: 34, fontWeight: 600 }}>BigQuery</div>
+              <div className="mono" style={{ fontSize: 20, opacity: .8 }}>by Google</div>
+            </div>
+          </div>
+          <Term n="Pipeline & refresh" d="Moves the data in automatically, on a schedule." />
+          <Term n="Data warehouse" d="One central store for every source." c={ENTITY.bigquery} />
+        </R>
+        <R at={2} style={col}>
+          <div style={{ height: 360, display: 'grid', placeItems: 'center' }}>
+            <svg width="110" height="120" viewBox="0 0 110 120"><path d="M6 60 H92 M74 40 L96 60 L74 80" stroke={C.ink} strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </div>
+        </R>
+        {/* 3 dashboards */}
+        <R at={2} style={col}>
+          <div style={{ height: 360, display: 'flex', flexDirection: 'column', gap: 18, justifyContent: 'center' }}>
+            {[['Power BI', 'Microsoft · our pick', ENTITY.powerbi], ['Looker Studio', 'Google · free · in use', ENTITY.looker]].map(([n, d, c]) => (
+              <div key={n} style={{ borderRadius: 10, border: `3px solid ${c}`, background: '#fbf8f3', padding: '18px 22px' }}>
+                <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 44 }}>
+                  {[18, 30, 24, 40, 34].map((h, k) => <div key={k} style={{ width: 16, height: h, background: c, opacity: .85, borderRadius: 2 }} />)}
+                </div>
+                <div className="disp" style={{ fontSize: 28, fontWeight: 600, marginTop: 10 }}>{n}</div>
+                <div className="mono" style={{ fontSize: 20, opacity: .6 }}>{d}</div>
+              </div>
+            ))}
+          </div>
+          <Term n="Dashboard" d="Interactive charts built on the warehouse." c={ENTITY.powerbi} />
+        </R>
+        <R at={3} style={col}>
+          <div style={{ height: 360, display: 'grid', placeItems: 'center' }}>
+            <svg width="110" height="120" viewBox="0 0 110 120"><path d="M6 60 H92 M74 40 L96 60 L74 80" stroke={C.ink} strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </div>
+        </R>
+        {/* 4 people */}
+        <R at={3} style={col}>
+          <div style={{ height: 360, display: 'grid', placeItems: 'center' }}>
+            <div style={{ width: 180, height: 180, borderRadius: 90, background: C.ink, color: '#fff', display: 'grid', placeItems: 'center' }}><Icon name="users" size={84} stroke={1.4} /></div>
+          </div>
+          <Term n="Leadership" d="Reads the numbers and decides." c={C.ink} />
+        </R>
       </div>
     </Frame>
   )
