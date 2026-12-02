@@ -419,7 +419,8 @@ export function Ask({ s }) {
 
 // ---------- key terms, as one flow: sources → pipeline → warehouse → dashboard → leadership ----------
 export function Terms({ s }) {
-  const srcs = [['ticket', 'ACME', 'ticketing'], ['globe', 'Google Analytics', 'website'], ['megaphone', 'Google Ads', 'marketing'], ['cart', 'Shopify', 'online shop'], ['sun', 'Weather', 'daily high'], ['calendar', 'Convention center', 'events']]
+  // same five sources, names and icons as the architecture slide
+  const srcs = [['ticket', 'ACME'], ['globe', 'Google Analytics'], ['megaphone', 'Google Ads'], ['cart', 'Shopify'], ['sun', 'Weather & events']]
   const Term = ({ n, d, c = C.accent }) => (
     <div style={{ marginTop: 26 }}>
       <div className="mono" style={{ fontSize: 22, color: c, letterSpacing: '.06em', textTransform: 'uppercase' }}>{n}</div>
@@ -429,15 +430,13 @@ export function Terms({ s }) {
   const col = { display: 'flex', flexDirection: 'column', alignItems: 'stretch' }
   return (
     <Frame s={s} theme="light" window="Terms used in the rest of the talk" sources={['glossary']}>
-      <div style={{ display: 'grid', gridTemplateColumns: '390px 1fr 300px 1fr 340px 1fr 220px', alignItems: 'start', height: '100%', paddingTop: 30 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '340px 1fr 300px 1fr 340px 1fr 220px', alignItems: 'start', height: '100%', paddingTop: 30 }}>
         {/* 1 sources */}
         <div style={col}>
-          {/* six sources: one line each (name left, type right) so they fit the 360px band */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, height: 360, justifyContent: 'center' }}>
-            {srcs.map(([i, n, d]) => (
-              <div key={n} className="card" style={{ padding: '9px 16px', display: 'flex', gap: 12, alignItems: 'center' }}>
-                <Icon name={i} size={26} color={C.ink} /><span style={{ fontSize: 21, fontWeight: 600, whiteSpace: 'nowrap' }}>{n}</span>
-                <span className="mono" style={{ fontSize: 17, opacity: .55, marginLeft: 'auto', whiteSpace: 'nowrap' }}>{d}</span>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12, height: 360, justifyContent: 'center' }}>
+            {srcs.map(([i, n]) => (
+              <div key={n} className="card" style={{ padding: '12px 18px', display: 'flex', gap: 14, alignItems: 'center' }}>
+                <Icon name={i} size={30} color={C.ink} /><span style={{ fontSize: 23, fontWeight: 600, whiteSpace: 'nowrap' }}>{n}</span>
               </div>
             ))}
           </div>
@@ -519,17 +518,16 @@ export function Issues({ s }) {
         <R at={1}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}><Icon name="clock" size={46} color={C.accent} /><span className="kicker" style={{ color: C.accent, opacity: 1 }}>Latency</span></div>
           <div className="disp" style={{ fontSize: 44, fontWeight: 600, marginTop: 12 }}>Dashboards are slow to load</div>
-          <div style={{ display: 'grid', gridTemplateColumns: '350px 70px 1fr', alignItems: 'center', marginTop: 34 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '320px 70px 1fr', alignItems: 'center', marginTop: 34 }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {[['cart', 'Shopify', true], ['globe', 'Google Analytics'], ['megaphone', 'Google Ads'], ['sheet', 'Google Sheets'], ['sun', 'Pittsburgh History', false, 'weather']].map(([i, n, slow, tag]) => (
+              {[['globe', 'Google Analytics'], ['megaphone', 'Google Ads'], ['cart', 'Shopify', true], ['sun', 'Weather & events']].map(([i, n, slow]) => (
                 <div key={n} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '8px 16px', borderRadius: 6, background: '#fbf8f3', border: slow ? `2px solid ${C.accent}` : '1px solid rgba(0,0,0,.1)' }}>
                   <Icon name={i} size={28} color={slow ? C.accent : C.ink} /><span style={{ fontSize: 23, fontWeight: slow ? 600 : 400, whiteSpace: 'nowrap' }}>{n}</span>
                   {slow && <span className="mono" style={{ fontSize: 20, color: C.accent, marginLeft: 'auto' }}>laggy</span>}
-                  {tag && <span className="mono" style={{ fontSize: 18, opacity: .55, marginLeft: 'auto' }}>{tag}</span>}
                 </div>
               ))}
             </div>
-            <svg width="70" height="292" viewBox="0 0 70 292">{[26, 86, 146, 206, 266].map((y) => <path key={y} d={`M0 ${y} C 40 ${y}, 30 146, 70 146`} fill="none" stroke={C.accent} strokeWidth="2" strokeDasharray="5 5" />)}</svg>
+            <svg width="70" height="232" viewBox="0 0 70 232">{[26, 86, 146, 206].map((y) => <path key={y} d={`M0 ${y} C 40 ${y}, 30 116, 70 116`} fill="none" stroke={C.accent} strokeWidth="2" strokeDasharray="5 5" />)}</svg>
             <div style={{ border: `3px solid ${ENTITY.looker}`, borderRadius: 10, background: '#fbf8f3', padding: 18, height: 240, position: 'relative' }}>
               <div className="mono" style={{ fontSize: 20, color: ENTITY.looker }}>Looker Studio page</div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 12 }}>
