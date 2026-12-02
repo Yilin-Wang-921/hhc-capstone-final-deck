@@ -1,27 +1,35 @@
-import React, { useState, useContext } from 'react'
-import { Frame, R, Icon, useStep, fmt, StepCtx } from '../engine/core.jsx'
+import React, { useState } from 'react'
+import { Frame, R, Icon, useStep, fmt } from '../engine/core.jsx'
 import { F, facts, C, ENTITY, P } from '../data/index.js'
 
 // ---------- Looker Studio demo ----------
-// The recording is 1920×1080 with black bars either side of the report; the box uses the report's
-// own aspect ratio and object-fit: cover trims the bars. The video mounts only while this slide is
-// on screen, so it starts from the beginning each time the slide is reached. Print and grid views
-// (print = true) show a still of the first frame instead.
+// Screenshot of the one-page museum report (1800×1347). The red ring sits on the Museum drop-down,
+// positioned in % of the screenshot so it stays on target at any size; the callout below it shows
+// the open menu. The link opens the live report (viewers need access to it in Looker Studio).
+const LOOKER_URL = 'https://datastudio.google.com/reporting/fafa2d36-70ba-4e15-9ca9-76ddbe07f4fa'
 export function Looker({ s }) {
-  const { print } = useContext(StepCtx)
-  const media = { width: '100%', height: '100%', objectFit: 'cover', display: 'block' }
   return (
     <Frame s={s} theme="light" window="Looker Studio connected to the warehouse" sources={['looker']}>
       <div style={{ display: 'flex', gap: 60, height: '100%', alignItems: 'center' }}>
-        <div style={{ height: '100%', aspectRatio: '1390 / 1080', flex: 'none', borderRadius: 8, overflow: 'hidden', boxShadow: '0 20px 60px rgba(0,0,0,.18)', border: '1px solid rgba(0,0,0,.1)', background: '#fff' }}>
-          {print
-            ? <img src="./img/looker-poster.jpg" alt="Looker Studio museum attendance page" style={media} />
-            : <video src="./video/looker-demo.mp4" poster="./img/looker-poster.jpg" autoPlay muted loop playsInline preload="auto" aria-label="Looker Studio museum attendance page, switching between museums" style={media} />}
+        <div style={{ height: '100%', aspectRatio: '1800 / 1347', flex: 'none', position: 'relative' }}>
+          <img src="./img/looker-report.png" alt="Looker Studio page: Museums Last Week Attendance" style={{ width: '100%', height: '100%', display: 'block', borderRadius: 8, boxShadow: '0 20px 60px rgba(0,0,0,.18)', border: '1px solid rgba(0,0,0,.1)' }} />
+          {/* ring on the Museum drop-down */}
+          <div style={{ position: 'absolute', left: '71.4%', top: '4.6%', width: '26.1%', height: '4.6%', border: `4px solid ${C.accent}`, borderRadius: 8, boxShadow: '0 0 0 6px rgba(166,25,46,.18)' }} />
+          {/* callout: arrow up to the ring, label, and the open menu */}
+          <div style={{ position: 'absolute', left: '68%', top: '9.6%', width: '31%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <svg width="40" height="46" viewBox="0 0 40 46"><path d="M20 44 V6 M8 18 L20 4 L32 18" stroke={C.accent} strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <div style={{ background: C.accent, color: '#fff', fontSize: 22, fontWeight: 600, padding: '8px 18px', borderRadius: 6, whiteSpace: 'nowrap', marginTop: 4 }}>Pick a museum: every chart follows</div>
+            <img src="./img/looker-dropdown.png" alt="Museum drop-down: All Museums, Heinz History Center, Fort Pitt, Meadowcroft" style={{ width: '100%', display: 'block', marginTop: 12, borderRadius: 6, border: `2px solid ${C.accent}`, boxShadow: '0 14px 40px rgba(0,0,0,.25)' }} />
+          </div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 34, flex: 1 }}>
           {[['link', 'Reads the same BigQuery tables'], ['users', 'Staff keep a tool they know'], ['check', 'No more pasted numbers']].map(([i, t]) => (
             <div key={t} style={{ display: 'flex', gap: 20, alignItems: 'center', fontSize: 28 }}><Icon name={i} size={44} color={ENTITY.looker} />{t}</div>
           ))}
+          <a href={LOOKER_URL} target="_blank" rel="noreferrer" style={{ marginTop: 16, display: 'block', padding: '20px 24px', borderRadius: 8, border: `2px solid ${ENTITY.looker}`, background: '#fbf8f3', color: C.ink, textDecoration: 'none' }}>
+            <div style={{ fontSize: 26, fontWeight: 600, color: ENTITY.looker }}>Open the live report ↗</div>
+            <div style={{ fontSize: 21, opacity: .7, marginTop: 4 }}>For more detail, try the drop-down yourself.</div>
+          </a>
         </div>
       </div>
     </Frame>
