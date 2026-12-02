@@ -30,24 +30,27 @@ export function Looker({ s }) {
 
 // ---------- tool choice: balance ----------
 export function ToolChoice({ s }) {
-  const side = (name, col, price, pts) => (
+  // pros get a check in the tool's colour; cons get a dash and slightly muted text
+  const side = (name, col, price, pros, cons = []) => (
     <div className="card" style={{ borderTop: `8px solid ${col}`, display: 'flex', flexDirection: 'column' }}>
       <div className="disp" style={{ fontSize: 46, fontWeight: 600 }}>{name}</div>
       <div style={{ marginTop: 18 }}><span className="hero" style={{ fontSize: 96, color: col }}>{price}</span><span className="mono" style={{ fontSize: 22, opacity: .6, marginLeft: 14 }}>per user / yr</span></div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 30 }}>
-        {pts.map((p) => <div key={p} style={{ display: 'flex', gap: 14, alignItems: 'center', fontSize: 26 }}><Icon name="check" size={30} color={col} />{p}</div>)}
+        {pros.map((p) => <div key={p} style={{ display: 'flex', gap: 14, alignItems: 'center', fontSize: 26 }}><Icon name="check" size={30} color={col} />{p}</div>)}
+        {cons.map((p) => <div key={p} style={{ display: 'flex', gap: 14, alignItems: 'center', fontSize: 26, opacity: .75 }}><Icon name="minus" size={30} color={C.accent} />{p}</div>)}
       </div>
     </div>
   )
   return (
     <Frame s={s} theme="light" window="Either tool reads the same warehouse" sources={['pbiRate', 'research']}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 220px 1fr', alignItems: 'center', height: '100%', paddingBottom: 30 }}>
-        {side('Power BI · recommended', ENTITY.powerbi, F.pbiRate.label, ['Faster dashboards', 'One model for all three sites', 'Fits Microsoft 365 + Power Automate'])}
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
+      {/* one row as tall as the longer card, centred; both cards stretch to it */}
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 220px 1fr', alignContent: 'center', alignItems: 'stretch', height: '100%', paddingBottom: 30 }}>
+        {side('Power BI · recommended', ENTITY.powerbi, F.pbiRate.label, ['Faster dashboards', 'A real data model, with table relationships', 'Staff sign in with their Microsoft accounts', 'Scheduled email reports and data alerts'])}
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
           <Icon name="db" size={70} color={ENTITY.bigquery} />
           <div className="mono" style={{ fontSize: 20, textAlign: 'center', opacity: .7 }}>same<br />BigQuery<br />warehouse</div>
         </div>
-        {side('Looker Studio · fallback', ENTITY.looker, '$0', ['Free at any size', 'Staff already use it', 'Reads the same warehouse'])}
+        {side('Looker Studio · fallback', ENTITY.looker, '$0', ['Free at any size', 'Staff already use it'], ['Tables merged in blends, no data model', 'Viewers need a Google account', 'Scheduled PDF emails only, no alerts'])}
       </div>
     </Frame>
   )
