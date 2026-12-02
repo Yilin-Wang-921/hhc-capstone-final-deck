@@ -11,7 +11,7 @@ const div = (photo, pos, tint) => ({ s }) => <O.Divider s={s} photo={photo} pos=
 
 // slide id (script.json) → component
 export default {
-  cover: O.Cover, agenda: O.Agenda, client: O.Client, ask: O.Ask, terms: O.Terms, findings: O.Findings, sites: O.Sites, monday: O.Monday, cost: O.Cost, problem: O.Problem, value: O.Value, question: O.Question,
+  cover: O.Cover, agenda: O.Agenda, client: O.Client, ask: O.Ask, terms: O.Terms, issues: O.Issues, findings: O.Findings, sites: O.Sites, monday: O.Monday, cost: O.Cost, problem: O.Problem, value: O.Value, question: O.Question,
   'div-research': div('collections.jpg', '60% 50%'),
   approach: Rs.Approach, platforms: Rs.Platforms, fit: Rs.Fit, setaside: Rs.SetAside, museums: Rs.Museums, budgets: Rs.Budgets, peers: Rs.Peers, nobest: Rs.NoBest,
   'div-choice': div('bottle.jpg', '70% 50%'),

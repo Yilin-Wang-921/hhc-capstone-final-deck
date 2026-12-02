@@ -83,7 +83,7 @@
       "id": "sites",
       "section": "open",
       "presenter": "yilin",
-      "seconds": 20,
+      "seconds": 15,
       "steps": 0,
       "headline": "HHC’s three sites",
       "script": "HHC runs three sites. The History Center and the Fort Pitt Museum are in downtown Pittsburgh, and Meadowcroft is in Avella, {{mcDistance}} away. The History Center averages about 412 check-ins a day, Fort Pitt about 109, and Meadowcroft about 88, and every report covers all three."
@@ -107,19 +107,19 @@
       "script": "Before leadership sees last week's numbers, a staff member types weather and convention events into Google Sheets. Then they export ACME into Excel and paste it in, pull RAD Staycation sales from a separate report, and refresh and check every Looker Studio page."
     },
     {
-      "id": "cost",
+      "id": "issues",
       "section": "open",
       "presenter": "yilin",
-      "seconds": 15,
-      "steps": 0,
-      "headline": "The cost of one weekly report",
-      "script": "That one report touches {{systemsTouched}} systems through {{manualPipelines}} manual pipelines, covers {{sites}} sites, and ends in a Looker Studio report with {{lookerPages}} pages to check. Most of it is handled by one person."
+      "seconds": 30,
+      "steps": 2,
+      "headline": "Today’s reporting is slow and manual.",
+      "script": "That workflow creates two problems. First, latency: Shopify data loads slowly in Looker Studio, attendance numbers can be up to a week old because they are updated by hand each Monday, and the zip-code map is only refreshed once a month. Second, manual work: four hand steps every week, one copy of the report per site, a map rebuilt from a screenshot, and no working ACME connection since the last one was abandoned."
     },
     {
       "id": "problem",
       "section": "open",
       "presenter": "yilin",
-      "seconds": 18,
+      "seconds": 13,
       "steps": 3,
       "headline": "The problem",
       "script": "Every number passes through a manual copy step between the source systems and the dashboards. That makes reports slow, makes them depend on one person, and lets copy errors slip in."
@@ -131,7 +131,7 @@
       "steps": 3,
       "headline": "How the pieces fit together",
       "script": "Here is the vocabulary we will use, as one picture. On the left are the systems HHC already uses, like ACME for tickets and Google Analytics for the website. A pipeline moves that data automatically, on a schedule, into a data warehouse, one central store; ours is Google's BigQuery. Dashboards, in Power BI or Looker Studio, read from the warehouse, and that is what leadership sees.",
-      "seconds": 30
+      "seconds": 25
     },
     {
       "id": "value",

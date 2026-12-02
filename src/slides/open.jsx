@@ -430,3 +430,57 @@ export function Terms({ s }) {
     </Frame>
   )
 }
+
+// ---------- current issues: latency + manual work ----------
+export function Issues({ s }) {
+  const age = [
+    { n: 'Shopify sales', how: 'live link, but slow and laggy to load', d: 0, note: 'live · slow' },
+    { n: 'Attendance', how: 'typed in from ACME each Monday', d: 7, note: 'up to 7 days old' },
+    { n: 'Zip-code map', how: 'rebuilt from a screenshot monthly', d: 30, note: 'up to ~30 days old' },
+  ]
+  const W = 640
+  const manual = [
+    ['4', 'manual steps', 'every week, before anyone sees the report'],
+    ['3', 'copies of one report', 'one per site, each kept up by hand'],
+    ['1', 'map rebuilt by screenshot', 'the ArcGIS zip-code map, monthly'],
+    ['0', 'working ACME connections', 'a past custom connector was abandoned'],
+  ]
+  return (
+    <Frame s={s} theme="light" window="Current workflow, autumn 2026" sources={['meetings', 'brief', 'manuals']}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1px 1fr', gap: 70, height: '100%', alignItems: 'start', paddingTop: 40 }}>
+        <R at={1}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}><Icon name="clock" size={46} color={C.accent} /><span className="kicker" style={{ color: C.accent, opacity: 1 }}>Latency</span></div>
+          <div className="disp" style={{ fontSize: 44, fontWeight: 600, marginTop: 12 }}>Slow to load, slow to update</div>
+          <div className="mono" style={{ fontSize: 20, opacity: .55, marginTop: 30 }}>How old the numbers can be</div>
+          {age.map((a) => (
+            <div key={a.n} style={{ marginTop: 26 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+                <span style={{ fontSize: 27, fontWeight: 600 }}>{a.n}</span>
+                <span className="mono" style={{ fontSize: 21, color: a.d ? C.accent : C.ink }}>{a.note}</span>
+              </div>
+              <div style={{ height: 18, background: 'rgba(0,0,0,.07)', marginTop: 10, borderRadius: 3, position: 'relative' }}>
+                {a.d ? <div style={{ width: `${(a.d / 30) * 100}%`, height: '100%', background: C.accent, borderRadius: 3, opacity: a.d === 7 ? .7 : 1 }} />
+                  : <div style={{ position: 'absolute', inset: 0, background: 'repeating-linear-gradient(90deg, rgba(166,25,46,.5) 0 10px, transparent 10px 20px)', borderRadius: 3, width: '22%' }} />}
+              </div>
+              <div style={{ fontSize: 22, opacity: .65, marginTop: 8 }}>{a.how}</div>
+            </div>
+          ))}
+        </R>
+        <div style={{ width: 1, height: 620, background: 'rgba(0,0,0,.15)' }} />
+        <R at={2}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}><Icon name="person" size={46} color={C.accent} /><span className="kicker" style={{ color: C.accent, opacity: 1 }}>Manual work</span></div>
+          <div className="disp" style={{ fontSize: 44, fontWeight: 600, marginTop: 12 }}>Data moved by hand</div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px 40px', marginTop: 34 }}>
+            {manual.map(([n, t, d]) => (
+              <div key={t} style={{ borderTop: `3px solid ${C.ink}`, paddingTop: 14 }}>
+                <div className="hero" style={{ fontSize: 96, color: n === '0' ? C.accent : C.ink }}>{n}</div>
+                <div style={{ fontSize: 26, fontWeight: 600, marginTop: 6 }}>{t}</div>
+                <div style={{ fontSize: 21, opacity: .65, marginTop: 4 }}>{d}</div>
+              </div>
+            ))}
+          </div>
+        </R>
+      </div>
+    </Frame>
+  )
+}
