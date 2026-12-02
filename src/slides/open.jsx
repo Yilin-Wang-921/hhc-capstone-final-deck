@@ -293,7 +293,7 @@ export function Hook({ s }) {
   const steps = [
     // same four manual steps, in the same order, as the "4+ manual steps" card on the issues slide
     ['table', 'Manually export ACME attendance to Excel'],
-    ['refresh', 'Load daily ACME data into the weekly dashboard and record it in a spreadsheet'],
+    ['refresh', 'Load daily ACME data into the weekly dashboard and a spreadsheet'],
     ['sun', 'Manually record the daily high temperature by looking it up online'],
     ['sheet', 'Type in last year’s attendance for the same weekday'],
   ]
