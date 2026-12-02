@@ -240,7 +240,7 @@
       "seconds": 35,
       "steps": 3,
       "headline": "No single best platform: it comes down to fit.",
-      "script": "Both shortlisted platforms work in museums, both cost $0 in year one, and many peers still report by hand. So the deciding factor is fit with HHC's tools and team. Shentong will explain how we chose."
+      "script": "Both shortlisted platforms work in museums, both cost $0 in year one, and many peers still report by hand. So the deciding factor is fit with HHC's tools and team. What tips it for HHC? Shentong will show how HHC's tools and data point to BigQuery."
     },
     {
       "id": "div-choice",
@@ -253,13 +253,31 @@
       "script": "Thanks, Cindy. I will explain why we lean toward BigQuery with Power BI, and when Looker Studio makes sense instead."
     },
     {
+      "id": "native",
+      "section": "choice",
+      "presenter": "shentong",
+      "seconds": 45,
+      "steps": 0,
+      "headline": "BigQuery fits because HHC's data already lives in Google.",
+      "script": "So what tips it toward BigQuery? First, HHC's data already lives in Google. Google Analytics and Google Ads load into BigQuery through Google's own tools. On Azure, Google Ads needs Data Factory, and Google Analytics needs Databricks, an extra service to run and pay for."
+    },
+    {
+      "id": "freetier",
+      "section": "choice",
+      "presenter": "shentong",
+      "seconds": 40,
+      "steps": 0,
+      "headline": "BigQuery's free tier covers HHC's data, with no grant to renew.",
+      "script": "BigQuery's free tier includes {{bqFreeStorage}} of storage and {{bqFreeQuery}} of queries every month. Beyond that, queries cost {{bqQueryOver}} per terabyte. HHC's current data fits inside both limits, so the warehouse itself costs nothing. Azure is also $0, but only while HHC renews its {{azureGrant}} nonprofit grant every year; if it lapses, usage moves to pay-as-you-go. BigQuery's free tier has no such condition."
+    },
+    {
       "id": "configs",
       "section": "choice",
       "presenter": "shentong",
       "seconds": 45,
       "steps": 0,
       "headline": "The reporting tool, not the warehouse, decides the cost.",
-      "script": "With both warehouses at $0, any setup with Looker Studio costs $0 in year one. Any setup with Power BI costs {{pbiYear1}}, which is {{pbiUsers}} Pro licences at the nonprofit rate of {{pbiRate}} each."
+      "script": "With the warehouse free either way, the real cost question is the reporting tool. Any setup with Looker Studio costs $0 in year one. Any setup with Power BI costs {{pbiYear1}}, which is {{pbiUsers}} Pro licences at the nonprofit rate of {{pbiRate}} each."
     },
     {
       "id": "slider",
@@ -269,24 +287,6 @@
       "steps": 0,
       "headline": "Power BI's cost grows with every person who builds or views reports.",
       "script": "Every person who builds or views Power BI reports needs a Pro licence. At {{pbiUsers}} users that is {{pbiYear1}} a year, and at 25 users it would be {{pbi25}}. Looker Studio stays at $0 at any size."
-    },
-    {
-      "id": "native",
-      "section": "choice",
-      "presenter": "shentong",
-      "seconds": 45,
-      "steps": 0,
-      "headline": "HHC's Google data flows into BigQuery without extra services.",
-      "script": "Google Analytics and Google Ads load into BigQuery through Google's own tools. On Azure, Google Ads needs Data Factory, and Google Analytics needs Databricks, an extra service to run and pay for."
-    },
-    {
-      "id": "freetier",
-      "section": "choice",
-      "presenter": "shentong",
-      "seconds": 40,
-      "steps": 0,
-      "headline": "BigQuery's free tier covers HHC's current data.",
-      "script": "BigQuery's free tier includes {{bqFreeStorage}} of storage and {{bqFreeQuery}} of queries every month. Beyond that, queries cost {{bqQueryOver}} per terabyte. HHC's current data fits inside both limits, so the warehouse itself costs nothing."
     },
     {
       "id": "whypbi",
