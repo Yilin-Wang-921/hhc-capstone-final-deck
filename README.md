@@ -35,7 +35,8 @@ npm run build      # static site in dist/
 - **`src/data/script.json`**: slide order, presenter, seconds, number of clicks, headline and speaker script. `{{key}}` in a script pulls `facts.f.key`.
 - **`src/slides/*.jsx`**: one file per section; `src/slides/index.jsx` maps slide ids to components.
 - **`src/engine/`**: the stage scaling, reveal steps, navigation, presenter sync (BroadcastChannel), grid and print views.
-- **`public/img/`**: HHC photos (graded) and the Power BI screenshot.
+- **`public/img/`**: HHC photos (graded), the Power BI screenshot and the still of the Looker demo (`looker-poster.jpg`, used in the grid and PDF).
+- **`public/video/looker-demo.mp4`**: Looker Studio recording. It plays muted and on a loop as soon as its slide opens.
 - **`public/deck.pdf`**: PDF export of every slide with all clicks shown.
 
 ## Checks and exports
@@ -49,7 +50,6 @@ python3 scripts/export-pdf.py                           # writes public/deck.pdf
 
 ## Placeholders still open
 
-- Looker Studio screenshot (slide 43).
 - Power BI attendance page screenshot (the location slide currently shows a live mock built from ACME averages).
 - Shopify figures are mock data until HHC shares store credentials.
 

@@ -1,19 +1,24 @@
-import React, { useState } from 'react'
-import { Frame, R, Icon, useStep, fmt } from '../engine/core.jsx'
+import React, { useState, useContext } from 'react'
+import { Frame, R, Icon, useStep, fmt, StepCtx } from '../engine/core.jsx'
 import { F, facts, C, ENTITY, P } from '../data/index.js'
 
-// ---------- Looker Studio placeholder ----------
+// ---------- Looker Studio demo ----------
+// The recording is 1920×1080 with black bars either side of the report; the box uses the report's
+// own aspect ratio and object-fit: cover trims the bars. The video mounts only while this slide is
+// on screen, so it starts from the beginning each time the slide is reached. Print and grid views
+// (print = true) show a still of the first frame instead.
 export function Looker({ s }) {
+  const { print } = useContext(StepCtx)
+  const media = { width: '100%', height: '100%', objectFit: 'cover', display: 'block' }
   return (
     <Frame s={s} theme="light" window="Looker Studio connected to the warehouse" sources={['looker']}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 440px', gap: 60, height: '100%' }}>
-        <div style={{ border: `3px dashed ${ENTITY.looker}`, borderRadius: 10, display: 'grid', placeItems: 'center', background: 'rgba(74,107,138,.05)' }}>
-          <div style={{ textAlign: 'center' }}>
-            <Icon name="chart" size={80} color={ENTITY.looker} />
-            <div className="mono" style={{ fontSize: 24, color: ENTITY.looker, marginTop: 20 }}>[placeholder] Looker Studio screenshot</div>
-          </div>
+      <div style={{ display: 'flex', gap: 60, height: '100%', alignItems: 'center' }}>
+        <div style={{ height: '100%', aspectRatio: '1390 / 1080', flex: 'none', borderRadius: 8, overflow: 'hidden', boxShadow: '0 20px 60px rgba(0,0,0,.18)', border: '1px solid rgba(0,0,0,.1)', background: '#fff' }}>
+          {print
+            ? <img src="./img/looker-poster.jpg" alt="Looker Studio museum attendance page" style={media} />
+            : <video src="./video/looker-demo.mp4" poster="./img/looker-poster.jpg" autoPlay muted loop playsInline preload="auto" aria-label="Looker Studio museum attendance page, switching between museums" style={media} />}
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 34 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 34, flex: 1 }}>
           {[['link', 'Reads the same BigQuery tables'], ['users', 'Staff keep a tool they know'], ['check', 'No more pasted numbers']].map(([i, t]) => (
             <div key={t} style={{ display: 'flex', gap: 20, alignItems: 'center', fontSize: 28 }}><Icon name={i} size={44} color={ENTITY.looker} />{t}</div>
           ))}
