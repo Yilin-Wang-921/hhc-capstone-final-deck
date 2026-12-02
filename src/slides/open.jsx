@@ -506,7 +506,7 @@ export function Issues({ s }) {
     'Fiscal-year totals added up by hand, with no date table to calculate them',
   ]
   const manual = [
-    ['3', 'site copies of each page', 'identical but for the filter, where one slicer would do'],
+    ['3', 'site copies of each page', 'only the filter differs; a slicer would do'],
     ['1', 'map rebuilt by screenshot', 'the ArcGIS zip-code map, monthly'],
     ['0', 'working ACME connections', 'a past custom connector was abandoned'],
   ]
