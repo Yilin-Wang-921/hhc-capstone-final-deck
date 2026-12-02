@@ -263,7 +263,7 @@ export function Question({ s }) {
   const beats = [
     ['clock', '9:00 a.m.', 'The report is already there, refreshed on a schedule.'],
     ['shield', 'One set of numbers', 'Leadership trusts the same figures across all three sites.'],
-    ['users', 'Time back', 'Staff spend Monday using the data, not copying it.'],
+    ['users', 'Time back', 'No more maintaining and updating data by hand: calculations and refreshes run straight from the sources.'],
   ]
   return (
     <div className="slide crimson" style={{ padding: 0 }}>
@@ -499,9 +499,14 @@ export function Terms({ s }) {
 
 // ---------- current issues: latency + manual work ----------
 export function Issues({ s }) {
+  // the manual steps, spelled out under the "4+" card
+  const steps = [
+    'Numbers loaded in Looker Studio, then copy-pasted into Excel',
+    'Six-week page dates are hard-coded, so they are changed by hand',
+    'Fiscal-year totals added up by hand, with no date table to calculate them',
+  ]
   const manual = [
-    ['4', 'manual steps', 'every week, before anyone sees the report'],
-    ['3', 'copies of one report', 'one per site, each kept up by hand'],
+    ['3', 'site copies of each page', 'identical but for the filter, where one slicer would do'],
     ['1', 'map rebuilt by screenshot', 'the ArcGIS zip-code map, monthly'],
     ['0', 'working ACME connections', 'a past custom connector was abandoned'],
   ]
@@ -532,7 +537,7 @@ export function Issues({ s }) {
             </div>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 30 }}>
-            {[['Pages pull straight from each source, not from one prepared store.'], ['Staff call the Shopify connection the slowest and laggiest.'], ['Speed was the reporting priority HHC named first.']].map(([d]) => (
+            {[['Pages pull straight from each source, not from one prepared store.'], ['Staff call the Shopify connection the slowest and laggiest.'], ['Speed is one of HHC’s major concerns.']].map(([d]) => (
               <div key={d} style={{ display: 'flex', gap: 14, alignItems: 'baseline', fontSize: 24 }}><span style={{ color: C.accent }}>—</span><span style={{ opacity: .8 }}>{d}</span></div>
             ))}
           </div>
@@ -541,12 +546,21 @@ export function Issues({ s }) {
         <R at={2}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}><Icon name="person" size={46} color={C.accent} /><span className="kicker" style={{ color: C.accent, opacity: 1 }}>Manual work</span></div>
           <div className="disp" style={{ fontSize: 44, fontWeight: 600, marginTop: 12 }}>Data moved by hand</div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px 40px', marginTop: 34 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '170px 1fr', borderTop: `3px solid ${C.ink}`, paddingTop: 14, marginTop: 34 }}>
+            <div className="hero" style={{ fontSize: 96 }}>4+</div>
+            <div>
+              <div style={{ fontSize: 26, fontWeight: 600 }}>manual steps, every week and month</div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 8 }}>
+                {steps.map((d) => <div key={d} style={{ display: 'flex', gap: 10, fontSize: 21, opacity: .7 }}><span style={{ color: C.accent }}>—</span><span>{d}</span></div>)}
+              </div>
+            </div>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 30, marginTop: 30 }}>
             {manual.map(([n, t, d]) => (
               <div key={t} style={{ borderTop: `3px solid ${C.ink}`, paddingTop: 14 }}>
-                <div className="hero" style={{ fontSize: 96, color: n === '0' ? C.accent : C.ink }}>{n}</div>
-                <div style={{ fontSize: 26, fontWeight: 600, marginTop: 6 }}>{t}</div>
-                <div style={{ fontSize: 21, opacity: .65, marginTop: 4 }}>{d}</div>
+                <div className="hero" style={{ fontSize: 72, color: n === '0' ? C.accent : C.ink }}>{n}</div>
+                <div style={{ fontSize: 24, fontWeight: 600, marginTop: 6, lineHeight: 1.25 }}>{t}</div>
+                <div style={{ fontSize: 20, opacity: .65, marginTop: 6 }}>{d}</div>
               </div>
             ))}
           </div>
