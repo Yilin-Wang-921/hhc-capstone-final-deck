@@ -4,31 +4,35 @@ import { F, facts, C, ENTITY, P } from '../data/index.js'
 
 // ---------- Looker Studio demo ----------
 // Screenshot of the one-page museum report (1800×1347). The red ring sits on the Museum drop-down,
-// positioned in % of the screenshot so it stays on target at any size; the callout below it shows
-// the open menu. The link opens the live report (viewers need access to it in Looker Studio).
+// positioned in % of the screenshot so it stays on target at any size. In the right column, a
+// left-pointing arrow sits level with the ring (ring centre = 6.9% of the height) and reaches back
+// across the 60px gap to it; the open menu sits below. The link opens the live report (viewers need
+// access to it in Looker Studio).
 const LOOKER_URL = 'https://datastudio.google.com/reporting/fafa2d36-70ba-4e15-9ca9-76ddbe07f4fa'
 export function Looker({ s }) {
   return (
     <Frame s={s} theme="light" window="Looker Studio connected to the warehouse" sources={['looker']}>
-      <div style={{ display: 'flex', gap: 60, height: '100%', alignItems: 'center' }}>
+      <div style={{ display: 'flex', gap: 60, height: '100%' }}>
         <div style={{ height: '100%', aspectRatio: '1800 / 1347', flex: 'none', position: 'relative' }}>
           <img src="./img/looker-report.png" alt="Looker Studio page: Museums Last Week Attendance" style={{ width: '100%', height: '100%', display: 'block', borderRadius: 8, boxShadow: '0 20px 60px rgba(0,0,0,.18)', border: '1px solid rgba(0,0,0,.1)' }} />
           {/* ring on the Museum drop-down */}
-          <div style={{ position: 'absolute', left: '71.4%', top: '4.6%', width: '26.1%', height: '4.6%', border: `4px solid ${C.accent}`, borderRadius: 8, boxShadow: '0 0 0 6px rgba(166,25,46,.18)' }} />
-          {/* callout: arrow up to the ring, label, and the open menu */}
-          <div style={{ position: 'absolute', left: '71.4%', top: '9.6%', width: '26.1%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <svg width="40" height="46" viewBox="0 0 40 46"><path d="M20 44 V6 M8 18 L20 4 L32 18" stroke={C.accent} strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            <div style={{ background: C.accent, color: '#fff', fontSize: 22, fontWeight: 600, padding: '8px 18px', borderRadius: 6, whiteSpace: 'nowrap', marginTop: 4 }}>Pick a museum</div>
-            <img src="./img/looker-dropdown.png" alt="Museum drop-down: All Museums, Heinz History Center, Fort Pitt, Meadowcroft" style={{ width: '100%', display: 'block', marginTop: 12, borderRadius: 6, border: `2px solid ${C.accent}`, boxShadow: '0 14px 40px rgba(0,0,0,.25)' }} />
-          </div>
+          <div style={{ position: 'absolute', left: '71.2%', top: '4.4%', width: '26.5%', height: '5%', border: `6px solid ${C.accent}`, borderRadius: 8, boxShadow: '0 0 0 6px rgba(166,25,46,.18)' }} />
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 34, flex: 1 }}>
-          {[['link', 'Reads the same BigQuery tables'], ['users', 'Staff keep a tool they know'], ['check', 'No more pasted numbers']].map(([i, t]) => (
-            <div key={t} style={{ display: 'flex', gap: 20, alignItems: 'center', fontSize: 28 }}><Icon name={i} size={44} color={ENTITY.looker} />{t}</div>
-          ))}
-          <a href={LOOKER_URL} target="_blank" rel="noreferrer" style={{ marginTop: 16, display: 'block', padding: '20px 24px', borderRadius: 8, border: `2px solid ${ENTITY.looker}`, background: '#fbf8f3', color: C.ink, textDecoration: 'none' }}>
+        <div style={{ flex: 1, position: 'relative', height: '100%', display: 'flex', flexDirection: 'column' }}>
+          {/* arrow back to the ring, with its label */}
+          <div style={{ position: 'absolute', top: '6.9%', left: -88, transform: 'translateY(-50%)', display: 'flex', alignItems: 'center', gap: 14 }}>
+            <svg width="120" height="44" viewBox="0 0 120 44"><path d="M116 22 H8 M24 6 L6 22 L24 38" stroke={C.accent} strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <div style={{ background: C.accent, color: '#fff', fontSize: 24, fontWeight: 600, padding: '8px 20px', borderRadius: 6, whiteSpace: 'nowrap' }}>Pick a museum</div>
+          </div>
+          <img src="./img/looker-dropdown.png" alt="Museum drop-down: All Museums, Heinz History Center, Fort Pitt, Meadowcroft" style={{ width: 360, display: 'block', marginTop: 100, borderRadius: 8, border: `6px solid ${C.accent}`, boxShadow: '0 14px 40px rgba(0,0,0,.2)' }} />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 36 }}>
+            {[['link', 'Reads the same BigQuery tables'], ['users', 'Staff keep a tool they know'], ['check', 'No more pasted numbers']].map(([i, t]) => (
+              <div key={t} style={{ display: 'flex', gap: 18, alignItems: 'center', fontSize: 26 }}><Icon name={i} size={38} color={ENTITY.looker} />{t}</div>
+            ))}
+          </div>
+          <a href={LOOKER_URL} target="_blank" rel="noreferrer" style={{ marginTop: 'auto', display: 'block', padding: '16px 22px', borderRadius: 8, border: `2px solid ${ENTITY.looker}`, background: '#fbf8f3', color: C.ink, textDecoration: 'none' }}>
             <div style={{ fontSize: 26, fontWeight: 600, color: ENTITY.looker }}>Open the live report ↗</div>
-            <div style={{ fontSize: 21, opacity: .7, marginTop: 4 }}>For more detail, try the drop-down yourself.</div>
+            <div className="mono" style={{ fontSize: 15, opacity: .7, marginTop: 6, wordBreak: 'break-all' }}>{LOOKER_URL}</div>
           </a>
         </div>
       </div>
