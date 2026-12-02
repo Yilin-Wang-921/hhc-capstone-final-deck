@@ -5,8 +5,8 @@
       "id": "open",
       "n": "00",
       "title": "The Challenge",
-      "subtitle": "Why Monday's report takes a morning to build",
-      "presenter": "yilin"
+      "subtitle": "Who HHC is, and why its reporting is slow and manual",
+      "presenter": "shirley"
     },
     {
       "id": "research",
@@ -41,7 +41,7 @@
       "n": "05",
       "title": "Recommendations",
       "subtitle": "Looker Studio, next steps, and what HHC receives",
-      "presenter": "shirley"
+      "presenter": "yilin"
     },
     {
       "id": "appendix",
@@ -55,35 +55,53 @@
     {
       "id": "cover",
       "section": "open",
-      "presenter": "yilin",
-      "seconds": 12,
+      "presenter": "shirley",
+      "seconds": 10,
       "steps": 0,
       "headline": "Data Warehouse & Reporting Workflow Redesign",
       "script": "Good afternoon. We are the Carnegie Mellon Heinz capstone team, and this semester we worked with the Heinz History Center on how it builds its reports. Today we will show what we built and what we recommend."
     },
     {
+      "id": "hook",
+      "section": "open",
+      "presenter": "shirley",
+      "seconds": 55,
+      "steps": 4,
+      "headline": "Monday, 9:00 a.m.",
+      "script": "It's Monday morning at the Heinz History Center, and leadership wants to know how many people visited last week. Before anyone can answer, a staff member types weather and convention events into Google Sheets, exports ACME attendance into Excel, copies RAD Staycation sales from a separate report, and then refreshes and checks every Looker Studio page, waiting for each to load. Every week. That is the problem we set out to fix."
+    },
+    {
+      "id": "team",
+      "section": "open",
+      "presenter": "shirley",
+      "steps": 0,
+      "headline": "Our team",
+      "script": "We are five Carnegie Mellon Heinz College students. Yilin built the Power BI dashboard and kept our meetings and timeline on track, Sneha built the data warehouse, Cindy researched the platforms, I investigated HHC's data and workflow, and Shentong ran the cost analysis.",
+      "seconds": 30
+    },
+    {
       "id": "agenda",
       "section": "open",
-      "presenter": "yilin",
-      "seconds": 13,
+      "presenter": "shirley",
+      "seconds": 15,
       "steps": 0,
       "headline": "Agenda",
-      "script": "I will give you the background and the problem. Cindy covers our research, Shentong explains the platform choice, Sneha walks through the warehouse, I come back for the dashboard, and Shirley closes with our recommendations."
+      "script": "I will give you the background and the problem. Cindy covers our research, Shentong explains the platform choice, Sneha walks through the warehouse, and Yilin closes with the dashboard and our recommendations."
     },
     {
       "id": "client",
       "section": "open",
-      "presenter": "yilin",
+      "presenter": "shirley",
       "steps": 0,
       "headline": "Who we worked with",
       "script": "Our client is the Senator John Heinz History Center in Pittsburgh, a Smithsonian affiliate founded in 1879. Its mission is to share Western Pennsylvania's history. It brings in about $22 million a year, and its IT team is small. We worked with Jiajing Mo and Lauren Taiclet from that team.",
-      "seconds": 30
+      "seconds": 35
     },
     {
       "id": "sites",
       "section": "open",
-      "presenter": "yilin",
-      "seconds": 15,
+      "presenter": "shirley",
+      "seconds": 25,
       "steps": 0,
       "headline": "HHC’s three sites",
       "script": "HHC runs three sites. The History Center and the Fort Pitt Museum are in downtown Pittsburgh, and Meadowcroft is in Avella, {{mcDistance}} away. The History Center averages about 412 check-ins a day, Fort Pitt about 109, and Meadowcroft about 88, and every report covers all three."
@@ -91,74 +109,38 @@
     {
       "id": "ask",
       "section": "open",
-      "presenter": "yilin",
+      "presenter": "shirley",
       "steps": 2,
       "headline": "What HHC asked us to do",
       "script": "HHC asked us to make its reporting less manual, to research whether a data warehouse made sense, and to show it working. There were firm limits: cost had to stay low, no personal data could be shared, and whatever we built had to be something a small team could run.",
-      "seconds": 25
-    },
-    {
-      "id": "monday",
-      "section": "open",
-      "presenter": "yilin",
-      "seconds": 25,
-      "steps": 4,
-      "headline": "How a weekly report gets built today",
-      "script": "Before leadership sees last week's numbers, a staff member types weather and convention events into Google Sheets. Then they export ACME into Excel and paste it in, pull RAD Staycation sales from a separate report, and refresh and check every Looker Studio page."
+      "seconds": 35
     },
     {
       "id": "issues",
       "section": "open",
-      "presenter": "yilin",
-      "seconds": 30,
+      "presenter": "shirley",
+      "seconds": 50,
       "steps": 2,
       "headline": "Today’s reporting is slow and manual.",
       "script": "That workflow creates two problems. First, latency: the Looker Studio dashboards are slow to load, because each page pulls straight from Shopify, Google Analytics, Google Ads and the Google Sheets instead of one prepared store, and staff told us the Shopify connection is the slowest. Second, manual work: four hand steps every week, one copy of the report per site, a map rebuilt from a screenshot, and no working ACME connection since the last one was abandoned."
     },
     {
-      "id": "problem",
-      "section": "open",
-      "presenter": "yilin",
-      "seconds": 13,
-      "steps": 3,
-      "headline": "The problem",
-      "script": "Every number passes through a manual copy step between the source systems and the dashboards. That makes reports slow, makes them depend on one person, and lets copy errors slip in."
-    },
-    {
       "id": "terms",
       "section": "open",
-      "presenter": "yilin",
+      "presenter": "shirley",
       "steps": 3,
       "headline": "How the pieces fit together",
       "script": "Here is the vocabulary we will use, as one picture. On the left are the systems HHC already uses, like ACME for tickets and Google Analytics for the website. A pipeline moves that data automatically, on a schedule, into a data warehouse, one central store; ours is Google's BigQuery. Dashboards, in Power BI or Looker Studio, read from the warehouse, and that is what leadership sees.",
-      "seconds": 25
-    },
-    {
-      "id": "value",
-      "section": "open",
-      "presenter": "yilin",
-      "seconds": 15,
-      "steps": 3,
-      "headline": "Why it matters",
-      "script": "Leadership gets one trusted set of numbers. Staff stop copying data and spend that time using it. The organization gets a system without a single point of failure that can take on new sources."
+      "seconds": 45
     },
     {
       "id": "question",
       "section": "open",
-      "presenter": "yilin",
-      "seconds": 12,
-      "steps": 0,
-      "headline": "Can HHC get from source systems to dashboards automatically, at low cost, with a small team?",
-      "script": "So our main question was: can HHC get from its source systems to the dashboards leadership reads automatically, at low cost, and in a way a small team can run? Before the details, here is what we found."
-    },
-    {
-      "id": "findings",
-      "section": "open",
-      "presenter": "yilin",
-      "seconds": 25,
-      "steps": 3,
-      "headline": "Key findings",
-      "script": "First, {{acmeCheckins}} ACME check-ins now load into one warehouse, matching HHC's own weekly summary within 2.4 percent. Second, the warehouse costs $0 in year one; Power BI adds {{pbiYear1}} a year. Third, {{lookerPages}} report pages become {{pbiPages}}. Cindy will now walk through how we got there."
+      "presenter": "shirley",
+      "seconds": 60,
+      "steps": 4,
+      "headline": "Why it matters",
+      "script": "Imagine the same Monday with this fixed. At nine o'clock the report is already there, refreshed on a schedule. Leadership trusts one set of numbers across all three sites. And the time spent copying data goes to using it. So our question was: can HHC get there automatically, at low cost, with a small team? Cindy will walk through how we answered it."
     },
     {
       "id": "div-research",
@@ -168,7 +150,7 @@
       "steps": 0,
       "divider": true,
       "headline": "Approach & Research",
-      "script": "Thanks, Yilin. I will cover how we approached the problem and what the research showed."
+      "script": "Thanks, Shirley. I will cover how we approached the problem and what the research showed."
     },
     {
       "id": "approach",
@@ -450,32 +432,22 @@
       "seconds": 25,
       "steps": 0,
       "headline": "Period selector",
-      "script": "The date window moves forward after each data refresh, and the header shows exactly which dates you are looking at. Shirley will cover Looker Studio and our recommendations."
-    },
-    {
-      "id": "div-close",
-      "section": "close",
-      "presenter": "shirley",
-      "seconds": 10,
-      "steps": 0,
-      "divider": true,
-      "headline": "Recommendations",
-      "script": "Thanks, Yilin. I will cover Looker Studio, what we recommend, and what comes next."
+      "script": "The date window moves forward after each data refresh, and the header shows exactly which dates you are looking at. Now, what we recommend."
     },
     {
       "id": "looker",
       "section": "close",
-      "presenter": "shirley",
-      "seconds": 45,
+      "presenter": "yilin",
+      "seconds": 30,
       "steps": 0,
       "headline": "Looker Studio on the same warehouse",
-      "script": "HHC's current Looker Studio report can connect to the same BigQuery tables. Staff keep a tool they know, and the numbers no longer have to be pasted in by hand."
+      "script": "If HHC keeps Looker Studio, its current report can connect to the same BigQuery tables, so staff keep a tool they know and stop pasting numbers in by hand."
     },
     {
       "id": "toolchoice",
       "section": "close",
-      "presenter": "shirley",
-      "seconds": 45,
+      "presenter": "yilin",
+      "seconds": 30,
       "steps": 0,
       "headline": "Power BI earns its cost; Looker Studio stays a free fallback.",
       "script": "Both tools read the same warehouse, so this is not a lock-in decision. We recommend Power BI at {{pbiRate}} per person per year for the faster dashboards HHC asked for and one model across all sites. Looker Studio stays free and familiar, and HHC can fall back to it at any time."
@@ -483,26 +455,17 @@
     {
       "id": "beforeafter",
       "section": "close",
-      "presenter": "shirley",
-      "seconds": 45,
+      "presenter": "yilin",
+      "seconds": 30,
       "steps": 1,
       "headline": "Before and after",
       "script": "Before, Monday meant four manual steps across Sheets, Excel, ACME and Looker Studio. After, the data refreshes on a schedule, and staff open a dashboard that is already up to date."
     },
     {
-      "id": "recap",
-      "section": "close",
-      "presenter": "shirley",
-      "seconds": 40,
-      "steps": 4,
-      "headline": "Recap",
-      "script": "We assessed {{manualPipelines}} manual pipelines, compared {{platforms}} platforms, benchmarked against museums and {{peersContacted}} peers, and built a warehouse holding {{acmeCheckins}} check-ins."
-    },
-    {
       "id": "takeaways",
       "section": "close",
-      "presenter": "shirley",
-      "seconds": 40,
+      "presenter": "yilin",
+      "seconds": 35,
       "steps": 3,
       "headline": "Key takeaways",
       "script": "The warehouse can run at $0 in year one. The reporting tool is the real cost decision, and Power BI is worth about {{pbiMonthly}}. And the data is already validated against HHC's own numbers."
@@ -510,8 +473,8 @@
     {
       "id": "limitations",
       "section": "close",
-      "presenter": "shirley",
-      "seconds": 45,
+      "presenter": "yilin",
+      "seconds": 35,
       "steps": 4,
       "headline": "Limitations",
       "script": "Shopify uses mock data. ACME attendance currently ends on {{acmeEnd}}. The ArcGIS zip-code map is still built by hand. And the source of the convention-center events is not yet confirmed."
@@ -519,8 +482,8 @@
     {
       "id": "recs",
       "section": "close",
-      "presenter": "shirley",
-      "seconds": 50,
+      "presenter": "yilin",
+      "seconds": 40,
       "steps": 3,
       "headline": "Recommendations",
       "script": "First, keep BigQuery billing on with a budget alert and a daily query limit so costs stay near zero. Second, move the remaining sources to live keys. Third, adopt Power BI at {{pbiRate}} per person per year, and keep Looker Studio as the free fallback on the same warehouse."
@@ -528,16 +491,25 @@
     {
       "id": "future",
       "section": "close",
-      "presenter": "shirley",
-      "seconds": 40,
+      "presenter": "yilin",
+      "seconds": 15,
       "steps": 3,
       "headline": "Future work",
-      "script": "Automate the monthly zip-code map from BigQuery into ArcGIS. Confirm and automate the convention-center events feed. And bring in more systems, like Humanitru and Constant Contact, through the same model. Thank you; we are happy to take questions."
+      "script": "Next, HHC can automate the monthly zip-code map, confirm and automate the convention-center events feed, and bring in more systems like Humanitru and Constant Contact through the same model."
+    },
+    {
+      "id": "deliverables",
+      "section": "close",
+      "presenter": "yilin",
+      "steps": 0,
+      "headline": "What HHC receives",
+      "script": "To close, here is everything HHC receives: a working BigQuery warehouse, the Power BI dashboard, documentation so a small team can run the warehouse, our platform and pricing research, and a list of grants that could fund the next steps. Thank you; we are happy to take questions.",
+      "seconds": 25
     },
     {
       "id": "qa",
       "section": "close",
-      "presenter": "shirley",
+      "presenter": "yilin",
       "seconds": 0,
       "steps": 0,
       "headline": "Thank you. Questions?",

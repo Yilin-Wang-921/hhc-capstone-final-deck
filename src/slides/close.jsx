@@ -238,3 +238,28 @@ export function QA({ s }) {
     </div>
   )
 }
+
+// ---------- final deliverables ----------
+export function Deliverables({ s }) {
+  const d = [
+    ['db', 'BigQuery data warehouse', `${F.martTables.label} report-ready tables in ${F.layers.label} layers; 4 of 5 sources live`, ENTITY.bigquery],
+    ['chart', 'Power BI dashboard', `${F.pbiPages.label} pages replacing ${F.lookerPages.label}, with location and period selectors`, ENTITY.powerbi],
+    ['sheet', 'Warehouse documentation', 'Architecture, table guide and build log so a small team can run it', C.ink],
+    ['scale', 'Platform & pricing research', `${F.platforms.label} platforms compared, with year-one costs for every setup`, C.ink],
+    ['dollar', 'Grant options', `${facts.grants.length} grants HHC could apply for to fund next steps`, C.accent],
+  ]
+  return (
+    <Frame s={s} theme="dark" window="Handed over December 2026" sources={['buildLog', 'research', 'grants']}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 24, height: '100%', alignItems: 'center' }}>
+        {d.map(([i, t, x, c], k) => (
+          <div key={t} className="card" style={{ minHeight: 460, display: 'flex', flexDirection: 'column', borderTop: `6px solid ${c === C.ink ? '#f1ece4' : c}`, padding: 34 }}>
+            <span className="mono" style={{ fontSize: 22, color: C.accentSoft }}>0{k + 1}</span>
+            <Icon name={i} size={60} color={c === C.ink ? '#f1ece4' : c} style={{ marginTop: 40 }} />
+            <div className="disp" style={{ fontSize: 34, fontWeight: 600, marginTop: 'auto', lineHeight: 1.12 }}>{t}</div>
+            <div style={{ fontSize: 22, opacity: .72, marginTop: 14, lineHeight: 1.4 }}>{x}</div>
+          </div>
+        ))}
+      </div>
+    </Frame>
+  )
+}

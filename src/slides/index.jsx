@@ -11,7 +11,7 @@ const div = (photo, pos, tint) => ({ s }) => <O.Divider s={s} photo={photo} pos=
 
 // slide id (script.json) → component
 export default {
-  cover: O.Cover, agenda: O.Agenda, client: O.Client, ask: O.Ask, terms: O.Terms, issues: O.Issues, findings: O.Findings, sites: O.Sites, monday: O.Monday, cost: O.Cost, problem: O.Problem, value: O.Value, question: O.Question,
+  cover: O.Cover, agenda: O.Agenda, client: O.Client, ask: O.Ask, terms: O.Terms, issues: O.Issues, findings: O.Findings, sites: O.Sites, hook: O.Hook, team: O.Team, cost: O.Cost, problem: O.Problem, value: O.Value, question: O.Question,
   'div-research': div('collections.jpg', '60% 50%'),
   approach: Rs.Approach, platforms: Rs.Platforms, fit: Rs.Fit, setaside: Rs.SetAside, museums: Rs.Museums, budgets: Rs.Budgets, peers: Rs.Peers, nobest: Rs.NoBest,
   'div-choice': div('bottle.jpg', '70% 50%'),
@@ -21,6 +21,6 @@ export default {
   'div-dash': div('rogers.jpg', '40% 50%'),
   consolidate: D.Consolidate, location: D.Location, webpage: D.WebPage, period: D.Period,
   'div-close': div('bottles.jpg', '50% 50%'),
-  looker: Cl.Looker, toolchoice: Cl.ToolChoice, beforeafter: Cl.BeforeAfter, recap: Cl.Recap, takeaways: Cl.Takeaways, limitations: Cl.Limitations, recs: Cl.Recs, future: Cl.Future, qa: Cl.QA,
+  looker: Cl.Looker, toolchoice: Cl.ToolChoice, beforeafter: Cl.BeforeAfter, recap: Cl.Recap, takeaways: Cl.Takeaways, limitations: Cl.Limitations, recs: Cl.Recs, future: Cl.Future, qa: Cl.QA, deliverables: Cl.Deliverables,
   'app-costs': A.AppCosts, 'app-free': A.AppFree, 'app-tables': A.AppTables, 'app-grants': A.AppGrants, 'app-method': A.AppMethod, 'app-refs': A.AppRefs,
 }

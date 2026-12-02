@@ -258,22 +258,88 @@ export function Value({ s }) {
   )
 }
 
-// ---------- 9 main question ----------
+// ---------- why it matters: the fixed Monday, ending on the main question ----------
 export function Question({ s }) {
+  const beats = [
+    ['clock', '9:00 a.m.', 'The report is already there, refreshed on a schedule.'],
+    ['shield', 'One set of numbers', 'Leadership trusts the same figures across all three sites.'],
+    ['users', 'Time back', 'Staff spend Monday using the data, not copying it.'],
+  ]
   return (
     <div className="slide crimson" style={{ padding: 0 }}>
-      <div style={{ position: 'absolute', inset: 0, opacity: .18 }} className="duo-wrap"><div className="photo duo" style={{ backgroundImage: `url(${img('collections.jpg')})` }} /></div>
-      <div style={{ position: 'absolute', left: 112, top: 76 }} className="label"><span className="num">{String(slideNo(s.id)).padStart(2, '0')}</span><span className="bar" /><span>00 · The Challenge · Main question</span></div>
-      <div style={{ position: 'absolute', left: 112, right: 112, top: 250 }}>
-        <div className="hero" style={{ fontSize: 200, opacity: .35, lineHeight: .6 }}>“</div>
-        <h1 className="disp" style={{ fontSize: 86, fontWeight: 600, lineHeight: 1.08, letterSpacing: '-.02em', maxWidth: 1600, textWrap: 'balance' }}>Can HHC get from source systems to dashboards automatically, at low cost, with a small team?</h1>
-        <div style={{ display: 'flex', gap: 56, marginTop: 70, fontSize: 28 }}>
-          {[['zap', 'Automatic'], ['dollar', 'Low cost'], ['users', 'Runnable by a small team']].map(([i, t]) => (
-            <span key={t} style={{ display: 'flex', gap: 14, alignItems: 'center' }}><Icon name={i} size={36} />{t}</span>
+      <div style={{ position: 'absolute', inset: 0, opacity: .16 }} className="duo-wrap"><div className="photo duo" style={{ backgroundImage: `url(${img('collections.jpg')})` }} /></div>
+      <div style={{ position: 'absolute', left: 112, top: 76 }} className="label"><span className="num">{String(slideNo(s.id)).padStart(2, '0')}</span><span className="bar" /><span>00 · The Challenge</span><span className="bar" /><span>Shirley</span></div>
+      <h1 className="disp" style={{ position: 'absolute', left: 112, top: 130, fontSize: 68, fontWeight: 600 }}>Why it matters</h1>
+      <div style={{ position: 'absolute', left: 112, top: 250, right: 112, display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 50 }}>
+        <div className="kicker" style={{ gridColumn: '1 / -1', opacity: .85 }}>Imagine the same Monday, fixed</div>
+        {beats.map(([i, h, d], k) => (
+          <R at={k + 1} key={h} style={{ borderTop: '2px solid rgba(255,255,255,.5)', paddingTop: 24 }}>
+            <Icon name={i} size={48} />
+            <div className="disp" style={{ fontSize: 42, fontWeight: 600, marginTop: 18 }}>{h}</div>
+            <div style={{ fontSize: 26, opacity: .9, marginTop: 10, lineHeight: 1.4 }}>{d}</div>
+          </R>
+        ))}
+      </div>
+      <R at={4} style={{ position: 'absolute', left: 112, right: 112, bottom: 90, background: 'rgba(0,0,0,.22)', borderRadius: 8, padding: '40px 50px' }}>
+        <div className="kicker" style={{ opacity: .85 }}>Our main question</div>
+        <div className="disp" style={{ fontSize: 50, fontWeight: 600, lineHeight: 1.15, marginTop: 14, textWrap: 'balance' }}>Can HHC get from source systems to dashboards automatically, at low cost, with a small team?</div>
+      </R>
+    </div>
+  )
+}
+
+// ---------- hook: Monday, 9:00 a.m. ----------
+export function Hook({ s }) {
+  const steps = [
+    ['sheet', 'Type weather and convention events into Google Sheets'],
+    ['table', 'Export ACME attendance to Excel and paste it in'],
+    ['ticket', 'Copy RAD Staycation sales from a separate report'],
+    ['refresh', 'Refresh every Looker Studio page, and wait for each to load'],
+  ]
+  return (
+    <div className="slide dark" style={{ padding: 0 }}>
+      <div className="photo" style={{ backgroundImage: `url(${img('collections2.jpg')})`, left: 900, backgroundPosition: '40% 50%' }} />
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg,#121212 0%,#121212 46%,rgba(18,18,18,.82) 62%,rgba(18,18,18,.45) 100%)' }} />
+      <div style={{ position: 'absolute', left: 112, top: 76 }} className="label"><span className="num">{String(slideNo(s.id)).padStart(2, '0')}</span><span className="bar" /><span>Shirley</span></div>
+      <div style={{ position: 'absolute', left: 112, top: 190, width: 1300 }}>
+        <div className="hero" style={{ fontSize: 140, color: C.accentSoft, whiteSpace: 'nowrap' }}>Monday, 9:00 a.m.</div>
+        <div className="disp" style={{ fontSize: 52, fontWeight: 600, marginTop: 34, lineHeight: 1.2 }}>Leadership asks: “How many people visited last week?”</div>
+        <div style={{ fontSize: 30, opacity: .75, marginTop: 50 }}>Before anyone can answer, a staff member has to:</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, marginTop: 28 }}>
+          {steps.map(([i, t], k) => (
+            <R at={k + 1} key={t} style={{ display: 'flex', gap: 22, alignItems: 'center', fontSize: 34 }}>
+              <span className="mono" style={{ fontSize: 22, color: C.accentSoft, width: 40 }}>0{k + 1}</span>
+              <Icon name={i} size={38} color="#f1ece4" /><span>{t}</span>
+            </R>
           ))}
         </div>
+        <R at={4} className="disp" style={{ fontSize: 48, fontWeight: 600, marginTop: 50, color: C.accentSoft }}>Every single week.</R>
       </div>
     </div>
+  )
+}
+
+// ---------- team bios ----------
+export function Team({ s }) {
+  const order = ['yilin', 'sneha', 'cindy', 'shirley', 'shentong']
+  return (
+    <Frame s={s} theme="light" window={facts.meta.team} sources={[]}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 34, height: '100%', alignItems: 'start', alignContent: 'center' }}>
+        {order.map((k) => {
+          const p = P[k]
+          return (
+            <div key={k}>
+              <div style={{ aspectRatio: '4 / 5', borderRadius: 6, overflow: 'hidden', background: C.paper2 }}>
+                <img src={p.photo} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+              </div>
+              <div className="disp" style={{ fontSize: 34, fontWeight: 600, marginTop: 24 }}>{p.name}</div>
+              <div className="mono" style={{ fontSize: 20, color: C.accent, marginTop: 6, textTransform: 'uppercase', letterSpacing: '.05em' }}>{p.role}</div>
+              <div style={{ fontSize: 23, opacity: .72, marginTop: 10, lineHeight: 1.4 }}>{p.did}</div>
+            </div>
+          )
+        })}
+      </div>
+    </Frame>
   )
 }
 

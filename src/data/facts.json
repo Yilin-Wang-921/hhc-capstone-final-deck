@@ -11,23 +11,33 @@
   "presenters": {
     "yilin": {
       "name": "Yilin Wang",
-      "role": "Project Manager"
+      "role": "Dashboard & Coordination",
+      "did": "Built the Power BI dashboard; ran meetings and the project timeline",
+      "photo": "./img/team/yilin.jpg"
     },
     "cindy": {
       "name": "Cindy Jiang",
-      "role": "Data Warehouse Research"
+      "role": "Platform Research",
+      "did": "Compared warehouse platforms and museum cases",
+      "photo": "./img/team/cindy.jpg"
     },
     "shentong": {
       "name": "Shentong Rao",
-      "role": "Cost Research"
+      "role": "Cost Analysis",
+      "did": "Priced every configuration and grant",
+      "photo": "./img/team/shentong.jpg"
     },
     "sneha": {
       "name": "Sneha Saravanan",
-      "role": "Technical Architecture"
+      "role": "Technical Architecture",
+      "did": "Built the BigQuery warehouse",
+      "photo": "./img/team/sneha.jpg"
     },
     "shirley": {
       "name": "Shirley Leung",
-      "role": "Dashboard Prototype"
+      "role": "Data Investigation",
+      "did": "Mapped HHC’s sources and reporting workflow",
+      "photo": "./img/team/shirley.jpg"
     }
   },
   "stakeholders": [
