@@ -68,7 +68,7 @@
       "seconds": 55,
       "steps": 4,
       "headline": "Monday, 9:00 a.m.",
-      "script": "It's Monday morning at the Heinz History Center, and leadership wants to know how many people visited last week. Before anyone can answer, a staff member types weather and convention events into Google Sheets, exports ACME attendance into Excel, copies RAD Staycation sales from a separate report, and then refreshes and checks every Looker Studio page, waiting for each to load. Every week. That is the problem we set out to fix."
+      "script": "It's Monday morning at the Heinz History Center, and leadership wants to know how many people visited last week. Before anyone can answer, a staff member exports ACME attendance to Excel and checks it by hand, loads the numbers in Looker and copy-pastes them into Excel, looks up the daily high temperature online, and types in last year's attendance for the same weekday. Every week, and every month. That is the problem we set out to fix."
     },
     {
       "id": "team",
@@ -122,7 +122,7 @@
       "seconds": 50,
       "steps": 2,
       "headline": "Today’s reporting is slow and manual.",
-      "script": "That workflow creates two problems. First, latency: the Looker Studio dashboards are slow to load, because each page pulls straight from ACME, Google Analytics, Google Ads, Shopify and the weather and events Google Sheet, which HHC calls Pittsburgh History, instead of one prepared store, and staff told us the Shopify connection is the slowest. Speed is one of HHC's major concerns. Second, manual work: at least four manual steps every week and month. ACME attendance is exported to Excel and checked by staff, numbers from Looker are copy-pasted into Excel, the daily high temperature is looked up online, and last year's attendance for the same weekday is typed in by hand. A warehouse can pull or calculate all of these automatically. Each site has its own copy of every page, identical except for the filter, so there are three pages to maintain where one slicer would do. A map is rebuilt from a screenshot, and there is no working ACME connection."
+      "script": "That workflow creates two problems. First, latency: the Looker Studio dashboards are slow to load, because each page pulls from ACME, Google Analytics, Google Ads, Shopify and the weather and events Google Sheet, which HHC calls Pittsburgh History, instead of one prepared store, and staff told us the Shopify connection is the slowest. Speed is one of HHC's major concerns. Second, manual work: at least four manual steps every week and month. ACME attendance is exported to Excel and checked by staff, numbers from Looker are copy-pasted into Excel, the daily high temperature is looked up online, and last year's attendance for the same weekday is typed in by hand. A warehouse can pull or calculate all of these automatically. Each site has its own copy of every page, identical except for the filter, so there are three pages to maintain where one slicer would do. A map is rebuilt from a screenshot, and there is no working ACME connection."
     },
     {
       "id": "terms",

@@ -291,10 +291,11 @@ export function Question({ s }) {
 // ---------- hook: Monday, 9:00 a.m. ----------
 export function Hook({ s }) {
   const steps = [
-    ['sheet', 'Type weather and convention events into Google Sheets'],
-    ['table', 'Export ACME attendance to Excel and paste it in'],
-    ['ticket', 'Copy RAD Staycation sales from a separate report'],
-    ['refresh', 'Refresh every Looker Studio page, and wait for each to load'],
+    // same four manual steps, in the same order, as the "4+ manual steps" card on the issues slide
+    ['table', 'Export ACME attendance to Excel and check it by hand'],
+    ['refresh', 'Load the numbers in Looker, then copy-paste them into Excel'],
+    ['sun', 'Look up the daily high temperature online and type it in'],
+    ['sheet', 'Type in last year’s attendance for the same weekday'],
   ]
   return (
     <div className="slide dark" style={{ padding: 0 }}>
@@ -313,7 +314,7 @@ export function Hook({ s }) {
             </R>
           ))}
         </div>
-        <R at={4} className="disp" style={{ fontSize: 48, fontWeight: 600, marginTop: 50, color: C.accentSoft }}>Every single week.</R>
+        <R at={4} className="disp" style={{ fontSize: 48, fontWeight: 600, marginTop: 50, color: C.accentSoft }}>Every week, and every month.</R>
       </div>
     </div>
   )
@@ -546,7 +547,7 @@ export function Issues({ s }) {
             </div>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 30 }}>
-            {[['Pages pull straight from each source, not from one prepared store.'], ['Staff call the Shopify connection the slowest and laggiest.'], ['Speed is one of HHC’s major concerns.']].map(([d]) => (
+            {[['Pages pull from each source, not from one prepared store.'], ['Staff call the Shopify connection the slowest and laggiest.'], ['Speed is one of HHC’s major concerns.']].map(([d]) => (
               <div key={d} style={{ display: 'flex', gap: 14, alignItems: 'baseline', fontSize: 24 }}><span style={{ color: C.accent }}>—</span><span style={{ opacity: .8 }}>{d}</span></div>
             ))}
           </div>
