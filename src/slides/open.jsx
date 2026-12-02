@@ -419,7 +419,7 @@ export function Ask({ s }) {
 
 // ---------- key terms, as one flow: sources → pipeline → warehouse → dashboard → leadership ----------
 export function Terms({ s }) {
-  const srcs = [['ticket', 'ACME', 'ticketing'], ['globe', 'Google Analytics', 'website'], ['megaphone', 'Google Ads', 'marketing'], ['cart', 'Shopify', 'online shop']]
+  const srcs = [['ticket', 'ACME', 'ticketing'], ['globe', 'Google Analytics', 'website'], ['megaphone', 'Google Ads', 'marketing'], ['cart', 'Shopify', 'online shop'], ['sun', 'Weather', 'daily high'], ['calendar', 'Convention center', 'events']]
   const Term = ({ n, d, c = C.accent }) => (
     <div style={{ marginTop: 26 }}>
       <div className="mono" style={{ fontSize: 22, color: c, letterSpacing: '.06em', textTransform: 'uppercase' }}>{n}</div>
@@ -429,17 +429,19 @@ export function Terms({ s }) {
   const col = { display: 'flex', flexDirection: 'column', alignItems: 'stretch' }
   return (
     <Frame s={s} theme="light" window="Terms used in the rest of the talk" sources={['glossary']}>
-      <div style={{ display: 'grid', gridTemplateColumns: '340px 1fr 300px 1fr 340px 1fr 220px', alignItems: 'start', height: '100%', paddingTop: 30 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '390px 1fr 300px 1fr 340px 1fr 220px', alignItems: 'start', height: '100%', paddingTop: 30 }}>
         {/* 1 sources */}
         <div style={col}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12, height: 360, justifyContent: 'center' }}>
+          {/* six sources: one line each (name left, type right) so they fit the 360px band */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, height: 360, justifyContent: 'center' }}>
             {srcs.map(([i, n, d]) => (
-              <div key={n} className="card" style={{ padding: '14px 18px', display: 'flex', gap: 14, alignItems: 'center' }}>
-                <Icon name={i} size={30} color={C.ink} /><div><div style={{ fontSize: 23, fontWeight: 600 }}>{n}</div><div className="mono" style={{ fontSize: 20, opacity: .55 }}>{d}</div></div>
+              <div key={n} className="card" style={{ padding: '9px 16px', display: 'flex', gap: 12, alignItems: 'center' }}>
+                <Icon name={i} size={26} color={C.ink} /><span style={{ fontSize: 21, fontWeight: 600, whiteSpace: 'nowrap' }}>{n}</span>
+                <span className="mono" style={{ fontSize: 17, opacity: .55, marginLeft: 'auto', whiteSpace: 'nowrap' }}>{d}</span>
               </div>
             ))}
           </div>
-          <Term n="Source systems" d="The tools HHC already uses day to day." c={C.ink} />
+          <Term n="Source systems" d="The tools and outside data HHC relies on." c={C.ink} />
         </div>
         {/* pipeline arrow */}
         <R at={1} style={{ ...col, gridColumn: 'span 1' }}>
