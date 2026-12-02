@@ -501,9 +501,10 @@ export function Terms({ s }) {
 export function Issues({ s }) {
   // the manual steps, spelled out under the "4+" card
   const steps = [
-    'Numbers loaded in Looker Studio, then copy-pasted into Excel',
-    'Six-week page dates are hard-coded, so they are changed by hand',
-    'Fiscal-year totals added up by hand, with no date table to calculate them',
+    'ACME attendance exported to Excel and checked by staff',
+    'Numbers loaded in Looker, then copy-pasted into Excel',
+    'Daily high temperature looked up online and typed in',
+    'Last year’s attendance for the same weekday typed in by hand',
   ]
   const manual = [
     ['3', 'site copies of each page', 'only the filter differs; a slicer would do'],
