@@ -500,6 +500,9 @@ export function Terms({ s }) {
 
 // ---------- current issues: latency + manual work ----------
 export function Issues({ s }) {
+  // sources feeding today's Looker pages; red = slow live connector, ochre = data added by hand
+  const TAG = { slow: ['laggy', C.accent], manual: ['manual', C.ochre] }
+  const lat = [['ticket', 'ACME', 'manual'], ['globe', 'Google Analytics'], ['megaphone', 'Google Ads'], ['cart', 'Shopify', 'slow'], ['sun', 'Weather & events', 'manual']]
   // the manual steps, spelled out under the "4+" card
   const steps = [
     'ACME attendance exported to Excel and checked by staff',
@@ -520,14 +523,18 @@ export function Issues({ s }) {
           <div className="disp" style={{ fontSize: 44, fontWeight: 600, marginTop: 12 }}>Dashboards are slow to load</div>
           <div style={{ display: 'grid', gridTemplateColumns: '320px 70px 1fr', alignItems: 'center', marginTop: 34 }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {[['ticket', 'ACME'], ['globe', 'Google Analytics'], ['megaphone', 'Google Ads'], ['cart', 'Shopify', true], ['sun', 'Weather & events']].map(([i, n, slow]) => (
-                <div key={n} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '8px 16px', borderRadius: 6, background: '#fbf8f3', border: slow ? `2px solid ${C.accent}` : '1px solid rgba(0,0,0,.1)' }}>
-                  <Icon name={i} size={28} color={slow ? C.accent : C.ink} /><span style={{ fontSize: 23, fontWeight: slow ? 600 : 400, whiteSpace: 'nowrap' }}>{n}</span>
-                  {slow && <span className="mono" style={{ fontSize: 20, color: C.accent, marginLeft: 'auto' }}>laggy</span>}
-                </div>
-              ))}
+              {lat.map(([i, n, kind]) => {
+                const col = TAG[kind]?.[1]
+                return (
+                  <div key={n} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '8px 16px', borderRadius: 6, background: '#fbf8f3', border: col ? `2px solid ${col}` : '1px solid rgba(0,0,0,.1)' }}>
+                    <Icon name={i} size={28} color={col || C.ink} /><span style={{ fontSize: 23, fontWeight: col ? 600 : 400, whiteSpace: 'nowrap' }}>{n}</span>
+                    {col && <span className="mono" style={{ fontSize: 20, color: col, marginLeft: 'auto' }}>{TAG[kind][0]}</span>}
+                  </div>
+                )
+              })}
             </div>
-            <svg width="70" height="292" viewBox="0 0 70 292">{[26, 86, 146, 206, 266].map((y) => <path key={y} d={`M0 ${y} C 40 ${y}, 30 146, 70 146`} fill="none" stroke={C.accent} strokeWidth="2" strokeDasharray="5 5" />)}</svg>
+            {/* one dashed line per source card (cards ~50px tall on a 60px pitch), coloured like its card */}
+            <svg width="70" height="292" viewBox="0 0 70 292">{lat.map(([, n, kind], k) => <path key={n} d={`M0 ${26 + k * 60} C 40 ${26 + k * 60}, 30 146, 70 146`} fill="none" stroke={TAG[kind]?.[1] || C.accent} strokeWidth="2" strokeDasharray="5 5" />)}</svg>
             <div style={{ border: `3px solid ${ENTITY.looker}`, borderRadius: 10, background: '#fbf8f3', padding: 18, height: 240, position: 'relative' }}>
               <div className="mono" style={{ fontSize: 20, color: ENTITY.looker }}>Looker Studio page</div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 12 }}>
