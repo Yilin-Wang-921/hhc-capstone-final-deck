@@ -521,7 +521,7 @@ export function Issues({ s }) {
         <R at={1}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}><Icon name="clock" size={46} color={C.accent} /><span className="kicker" style={{ color: C.accent, opacity: 1 }}>Latency</span></div>
           <div className="disp" style={{ fontSize: 44, fontWeight: 600, marginTop: 12 }}>Dashboards are slow to load</div>
-          <div style={{ display: 'grid', gridTemplateColumns: '320px 70px 1fr', alignItems: 'center', marginTop: 34 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '380px 70px 1fr', alignItems: 'center', marginTop: 34 }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {lat.map(([i, n, kind]) => {
                 const col = TAG[kind]?.[1]
