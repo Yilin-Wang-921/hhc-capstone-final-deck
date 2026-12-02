@@ -520,14 +520,14 @@ export function Issues({ s }) {
           <div className="disp" style={{ fontSize: 44, fontWeight: 600, marginTop: 12 }}>Dashboards are slow to load</div>
           <div style={{ display: 'grid', gridTemplateColumns: '320px 70px 1fr', alignItems: 'center', marginTop: 34 }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {[['globe', 'Google Analytics'], ['megaphone', 'Google Ads'], ['cart', 'Shopify', true], ['sun', 'Weather & events']].map(([i, n, slow]) => (
+              {[['ticket', 'ACME'], ['globe', 'Google Analytics'], ['megaphone', 'Google Ads'], ['cart', 'Shopify', true], ['sun', 'Weather & events']].map(([i, n, slow]) => (
                 <div key={n} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '8px 16px', borderRadius: 6, background: '#fbf8f3', border: slow ? `2px solid ${C.accent}` : '1px solid rgba(0,0,0,.1)' }}>
                   <Icon name={i} size={28} color={slow ? C.accent : C.ink} /><span style={{ fontSize: 23, fontWeight: slow ? 600 : 400, whiteSpace: 'nowrap' }}>{n}</span>
                   {slow && <span className="mono" style={{ fontSize: 20, color: C.accent, marginLeft: 'auto' }}>laggy</span>}
                 </div>
               ))}
             </div>
-            <svg width="70" height="232" viewBox="0 0 70 232">{[26, 86, 146, 206].map((y) => <path key={y} d={`M0 ${y} C 40 ${y}, 30 116, 70 116`} fill="none" stroke={C.accent} strokeWidth="2" strokeDasharray="5 5" />)}</svg>
+            <svg width="70" height="292" viewBox="0 0 70 292">{[26, 86, 146, 206, 266].map((y) => <path key={y} d={`M0 ${y} C 40 ${y}, 30 146, 70 146`} fill="none" stroke={C.accent} strokeWidth="2" strokeDasharray="5 5" />)}</svg>
             <div style={{ border: `3px solid ${ENTITY.looker}`, borderRadius: 10, background: '#fbf8f3', padding: 18, height: 240, position: 'relative' }}>
               <div className="mono" style={{ fontSize: 20, color: ENTITY.looker }}>Looker Studio page</div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 12 }}>
