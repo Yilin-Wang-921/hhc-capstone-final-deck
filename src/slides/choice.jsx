@@ -114,13 +114,13 @@ export function Native({ s }) {
 export function FreeTier({ s }) {
   const used = F.hhcStorage.value, free = F.bqFreeStorage.value, over = F.bqQueryOver.value
   const MW = 720, mx = (v) => (v / free) * MW
-  const W = 660, H = 330, maxT = 4, maxC = 20
+  const W = 660, H = 250, maxT = 4, maxC = 20
   const x = (v) => (v / maxT) * W, y = (v) => H - (v / maxC) * H
   const cost = (t) => Math.max(0, t - 1) * over
   const reads = Math.floor(1000 / used / 100) * 100
   const panel = { display: 'flex', flexDirection: 'column', height: '100%' }
   const big = (n, l, col) => (
-    <div><div className="hero" style={{ fontSize: 84, color: col }}>{n}</div><div style={{ fontSize: 23, opacity: .7, marginTop: 4 }}>{l}</div></div>
+    <div><div className="hero" style={{ fontSize: 76, color: col }}>{n}</div><div style={{ fontSize: 23, opacity: .7, marginTop: 4 }}>{l}</div></div>
   )
   return (
     <Frame s={s} theme="light" window="Per month · Google states limits in binary units (10 GiB ≈ 10.7 GB, 1 TiB ≈ 1.1 TB)" sources={['bqPricing', 'bqConsole']}>
@@ -131,14 +131,14 @@ export function FreeTier({ s }) {
             {big(F.hhcStorage.label, 'HHC stores today', ENTITY.bigquery)}
             {big(F.bqFreeStorage.label, 'free every month', C.ink)}
           </div>
-          <svg width={MW + 40} height="190" viewBox={`-10 -70 ${MW + 40} 190`} style={{ marginTop: 40, overflow: 'visible' }}>
+          <svg width={MW + 40} height="190" viewBox={`-10 -70 ${MW + 40} 190`} style={{ marginTop: 50, overflow: 'visible' }}>
             <rect x="0" y="0" width={MW} height="56" rx="6" fill="none" stroke={ENTITY.bigquery} strokeWidth="2.5" />
             <rect x="0" y="0" width={Math.max(mx(used), 8)} height="56" rx="6" fill={ENTITY.bigquery} />
             <path d={`M${Math.max(mx(used), 8) / 2} -8 L${Math.max(mx(used), 8) / 2} -40 L40 -40`} fill="none" stroke={C.ink} strokeWidth="2" />
             <text x="52" y="-32" fontSize="23" fontWeight="600">HHC: {F.hhcStorage.label} = {(used / free * 100).toFixed(1)}% of the free allowance</text>
             {[0, 2, 4, 6, 8, 10].map((t) => <text key={t} x={mx(t)} y="92" textAnchor="middle" fontSize="20" className="t-mono" opacity=".55">{t} GB</text>)}
           </svg>
-          <div style={{ marginTop: 'auto', fontSize: 25, lineHeight: 1.35, borderTop: '1px solid rgba(0,0,0,.15)', paddingTop: 22 }}>
+          <div style={{ marginTop: 22, fontSize: 24, lineHeight: 1.35, borderTop: '1px solid rgba(0,0,0,.15)', paddingTop: 18 }}>
             HHC could store about <b>{Math.floor(free / used)}×</b> today’s data and still pay $0. Beyond {F.bqFreeStorage.label}, storage costs about {F.bqStorageOver.label} per GB a month.
           </div>
         </div>
@@ -148,7 +148,7 @@ export function FreeTier({ s }) {
             {big(F.bqFreeQuery.label, 'free every month', C.ink)}
             {big(F.bqQueryOver.label, 'per extra TB after that', C.accent)}
           </div>
-          <svg width={W + 120} height={H + 110} viewBox={`-80 -30 ${W + 120} ${H + 110}`} style={{ marginTop: 26, overflow: 'visible' }}>
+          <svg width={W + 120} height={H + 100} viewBox={`-80 -30 ${W + 120} ${H + 100}`} style={{ marginTop: 18, overflow: 'visible' }}>
             {[0, 10, 20].map((t) => <g key={t}><line x1="0" x2={W} y1={y(t)} y2={y(t)} stroke={C.ink} strokeOpacity=".1" /><text x="-14" y={y(t) + 7} textAnchor="end" fontSize="19" className="t-mono" opacity=".5">${t}</text></g>)}
             <text x="-14" y="-14" textAnchor="end" fontSize="18" className="t-mono" opacity=".5">bill</text>
             {[0, 1, 2, 3, 4].map((t) => <text key={t} x={x(t)} y={H + 32} textAnchor="middle" fontSize="19" className="t-mono" opacity=".5">{t} TB</text>)}
@@ -158,7 +158,7 @@ export function FreeTier({ s }) {
             <line x1={x(1)} y1={y(0)} x2={x(4)} y2={y(cost(4))} stroke={C.accent} strokeWidth="4" />
             {[2, 3, 4].map((t) => <g key={t}><circle cx={x(t)} cy={y(cost(t))} r="8" fill={C.accent} /><text x={x(t) - 14} y={y(cost(t)) - 16} textAnchor="end" fontSize="22" fontWeight="600" fill={C.accent}>{money(cost(t))}</text></g>)}
           </svg>
-          <div style={{ marginTop: 'auto', fontSize: 25, lineHeight: 1.35, borderTop: '1px solid rgba(0,0,0,.15)', paddingTop: 22 }}>
+          <div style={{ marginTop: 22, fontSize: 24, lineHeight: 1.35, borderTop: '1px solid rgba(0,0,0,.15)', paddingTop: 18 }}>
             Reading all of HHC’s data once scans {F.hhcStorage.label}, so passing {F.bqFreeQuery.label} would take over <b>{fmt(reads)}</b> full reads a month.
           </div>
         </div>
@@ -221,7 +221,7 @@ const VS_ROWS = [
   ['eye', 'Readability', [true, `${F.pbiPages.value} pages with site and period selectors`], [false, `${F.lookerPages.value} pages, many repeated per site`]],
   ['users', 'Familiarity', [true, 'New, but looks and calculates like Excel'], [true, 'Staff already view today’s report']],
   ['bulb', 'Training', [true, 'Builds on Excel and Microsoft skills'], [false, 'Training for a new Google environment']],
-  ['mail', 'Automation', [true, 'Scheduled email subscriptions, Power Automate'], [false, 'Scheduled PDF emails only, no alerts']],
+  ['mail', 'Automation', [true, 'Scheduled email subscriptions'], [false, 'Scheduled PDF emails only, no alerts']],
   ['layers', 'Long-term flexibility', [true, 'Data model, DAX measures, room to grow'], [false, 'No data model; tables blended by hand']],
   ['dollar', 'Year-one cost', [false, `${F.pbiYear1.label} for ${F.pbiUsers.label} users`], [true, '$0']],
 ]

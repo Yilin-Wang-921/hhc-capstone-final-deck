@@ -245,7 +245,7 @@ export function Future({ s }) {
 // ---------- behind the scenes: how the deck was built ----------
 export function Behind({ s }) {
   const st = [
-    ['users', 'The team brings the content', 'Research, figures, requirements, design preferences and feedback.'],
+    ['users', 'Team supplies content', 'Research, figures, requirements, design preferences and feedback.'],
     ['refresh', 'Iterate with Claude', 'Built section by section in conversation, then refined after every review.'],
     ['layers', 'Slides written as code', 'React components draw each layout, chart, animation and click-through.'],
     ['link', 'GitHub workflow', 'Every change on its own branch with a preview link; checks on timing and facts before it joins main.'],
@@ -259,7 +259,7 @@ export function Behind({ s }) {
             <div key={t} className="card" style={{ minHeight: 400, display: 'flex', flexDirection: 'column', padding: 32, borderTop: `6px solid ${k === 1 ? C.accentSoft : '#f1ece4'}` }}>
               <span className="mono" style={{ fontSize: 22, color: C.accentSoft }}>0{k + 1}</span>
               <Icon name={i} size={56} color={k === 1 ? C.accentSoft : '#f1ece4'} style={{ marginTop: 30 }} />
-              <div className="disp" style={{ fontSize: 32, fontWeight: 600, marginTop: 'auto', lineHeight: 1.12 }}>{t}</div>
+              <div className="disp" style={{ fontSize: 32, fontWeight: 600, marginTop: 34, lineHeight: 1.12, minHeight: 72 }}>{t}</div>
               <div style={{ fontSize: 22, opacity: .72, marginTop: 14, lineHeight: 1.4 }}>{d}</div>
             </div>
           ))}
