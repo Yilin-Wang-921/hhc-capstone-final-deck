@@ -277,7 +277,7 @@
       "seconds": 50,
       "steps": 1,
       "headline": "Power BI vs. Looker Studio",
-      "script": "Both options sit on BigQuery; here they are from a staff member's point of view. Power BI meets seven of eight criteria: the Microsoft sign-in staff already have, quick pages, and just {{pbiPages}} of them. It is new, but it works like Excel, and it emails reports on a schedule. The trade-off is {{pbiYear1}} a year, and subscriptions reach only Pro users. (Click.) Looker Studio is free and familiar, but every viewer needs a Google sign-in, pages load slowly, and without a data model the report repeats for each site. It only emails PDFs, and staff would need training for Google. So it stays our free fallback."
+      "script": "Both options sit on BigQuery; here they are from a staff member's point of view. Power BI offers the Microsoft sign-in staff already have, quick pages, and just {{pbiPages}} of them. It is new, but it works like Excel, and it emails reports on a schedule. The trade-offs: it costs {{pbiYear1}} a year, low but not free, and subscriptions reach only Pro users. (Click.) Looker Studio is free and familiar, but every viewer needs a Google sign-in, pages load slowly, and without a data model the report repeats for each site. It only emails PDFs, and staff would need training for Google. So it stays our free fallback."
     },
     {
       "id": "search",

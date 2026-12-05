@@ -260,19 +260,17 @@ const VS_ROWS = [
   ['bulb', 'Training', [true, 'Builds on Excel and Microsoft skills'], [false, 'Training for a new Google environment']],
   ['mail', 'Automation', [true, 'Scheduled email subscriptions'], [false, 'Scheduled PDF emails only, no alerts']],
   ['layers', 'Long-term flexibility', [true, 'Data model, DAX measures, room to grow'], [false, 'No data model; tables blended by hand']],
-  ['dollar', 'Year-one cost', [false, `${F.pbiYear1.label} for ${F.pbiUsers.label} users`], [true, '$0']],
+  ['dollar', 'Cost · trade-off, not a criterion', [null, `${F.pbiYear1.label} a year for ${F.pbiUsers.label} users: low, not free`], [null, '$0, free']],
 ]
 function vsPanel(tool) {
   const pbi = tool === 'pbi'
   const col = pbi ? ENTITY.powerbi : ENTITY.looker
   const rows = VS_ROWS.map(([i, k, a, b]) => [i, k, ...(pbi ? a : b)])
-  const met = rows.filter((r) => r[2]).length
   return (
     <div style={{ width: 1696, flex: 'none' }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 28 }}>
         <span className="disp" style={{ fontSize: 40, fontWeight: 600, color: col }}>{pbi ? 'Power BI' : 'Looker Studio'}</span>
         <span className="mono" style={{ fontSize: 22, opacity: .6 }}>{pbi ? 'recommended' : 'free fallback'}</span>
-        <span style={{ marginLeft: 'auto', fontSize: 26 }}><b className="disp" style={{ fontSize: 40, color: col }}>{met} of {rows.length}</b> <span style={{ opacity: .7 }}>criteria met</span></span>
       </div>
       <div style={{ marginTop: 16, display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 70 }}>
         {rows.map(([i, k, ok, v]) => (
@@ -280,9 +278,9 @@ function vsPanel(tool) {
             <Icon name={i} size={36} color={C.ink} style={{ opacity: .55 }} />
             <div>
               <div className="mono" style={{ fontSize: 19, opacity: .6, textTransform: 'uppercase', letterSpacing: '.04em' }}>{k}</div>
-              <div className="disp" style={{ fontSize: 29, fontWeight: 600, marginTop: 4, color: ok ? C.ink : C.accent }}>{v}</div>
+              <div className="disp" style={{ fontSize: 29, fontWeight: ok === null ? 400 : 600, marginTop: 4, color: ok === false ? C.accent : C.ink }}>{v}</div>
             </div>
-            <Icon name={ok ? 'check' : 'alert'} size={36} stroke={2.2} color={ok ? col : C.accent} />
+            {ok === null ? <span /> : <Icon name={ok ? 'check' : 'alert'} size={36} stroke={2.2} color={ok ? col : C.accent} />}
           </div>
         ))}
       </div>
