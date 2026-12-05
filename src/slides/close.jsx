@@ -177,8 +177,8 @@ export function Takeaways({ s }) {
 // ---------- limitations: icon cards ----------
 export function Limitations({ s }) {
   const it = [
-    ['cart', 'Shopify is mock data', 'Live once HHC shares store credentials.'],
-    ['calendar', `ACME ends ${F.acmeEnd.label}`, 'Attendance after this date still needs to load.'],
+    ['cart', 'Shopify is mock data', 'Online and in-store sales are simulated until a live store connection is set up.'],
+    ['ticket', 'ACME uses a sandbox API', 'Check-ins come from ACME’s test environment, not live production data.'],
     ['map', 'ArcGIS map is manual', 'The monthly zip-code map is still built by hand.'],
     ['alert', 'Events source unconfirmed', 'Where convention-center events come from is not yet confirmed.'],
   ]
@@ -200,7 +200,7 @@ export function Limitations({ s }) {
 export function Recs({ s }) {
   const it = [
     ['shield', 'Protect the free tier', 'Keep BigQuery billing on with a budget alert and a daily query limit.'],
-    ['key', 'Move sources to live keys', 'Connect Shopify and the remaining sources with HHC-owned credentials.'],
+    ['key', 'Move sources to live keys', 'Connect ACME and Shopify with HHC-owned production credentials.'],
     ['chart', 'Adopt Power BI', `${F.pbiRate.label} per person per year; Looker Studio stays a free fallback on the same warehouse.`],
   ]
   return (
@@ -221,15 +221,15 @@ export function Recs({ s }) {
 
 // ---------- future work: roadmap ----------
 export function Future({ s }) {
-  const it = [['map', 'Automate the zip-code map', 'BigQuery → ArcGIS, monthly'], ['calendar', 'Automate events feed', 'Confirm the convention-center source'], ['plus', 'Add more systems', 'Humanitru, Constant Contact, through the same model']]
+  const it = [['ticket', 'Go live with ACME and Shopify', 'Production connections, a handoff for the next capstone team'], ['map', 'Automate the zip-code map', 'BigQuery → ArcGIS, monthly'], ['calendar', 'Automate events feed', 'Confirm the convention-center source'], ['plus', 'Add more systems', 'Humanitru, Constant Contact, through the same model']]
   return (
     <Frame s={s} theme="light" window="After the project" sources={['buildLog']}>
       <svg width="1696" height="140" viewBox="0 0 1696 140" style={{ marginTop: 40 }}>
         <line x1="0" x2="1640" y1="70" y2="70" stroke={C.ink} strokeWidth="3" />
         <path d="M1640 52 L1676 70 L1640 88 Z" fill={C.ink} />
-        {it.map((_, k) => <circle key={k} cx={180 + k * 560} cy="70" r="26" fill={C.accent} />)}
+        {it.map((_, k) => <circle key={k} cx={67 + k * 434} cy="70" r="26" fill={C.accent} />)}
       </svg>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 40, marginTop: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 40, marginTop: 20 }}>
         {it.map(([i, t, d], k) => (
           <R at={k + 1} key={t} style={{ paddingLeft: 40 }}>
             <Icon name={i} size={54} color={C.accent} />
@@ -237,6 +237,38 @@ export function Future({ s }) {
             <div style={{ fontSize: 26, opacity: .72, marginTop: 12 }}>{d}</div>
           </R>
         ))}
+      </div>
+    </Frame>
+  )
+}
+
+// ---------- behind the scenes: how the deck was built ----------
+export function Behind({ s }) {
+  const st = [
+    ['users', 'The team brings the content', 'Research, figures, requirements, design preferences and feedback.'],
+    ['refresh', 'Iterate with Claude', 'Built section by section in conversation, then refined after every review.'],
+    ['layers', 'Slides written as code', 'React components draw each layout, chart, animation and click-through.'],
+    ['link', 'GitHub workflow', 'Every change on its own branch with a preview link; checks on timing and facts before it joins main.'],
+    ['globe', 'Shared as a link', 'A web page that opens in any browser, not a PowerPoint file.'],
+  ]
+  return (
+    <Frame s={s} theme="dark" window="Claude (Anthropic) · GitHub · Cloudflare Pages" sources={['repo']}>
+      <div style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'center' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 24 }}>
+          {st.map(([i, t, d], k) => (
+            <div key={t} className="card" style={{ minHeight: 400, display: 'flex', flexDirection: 'column', padding: 32, borderTop: `6px solid ${k === 1 ? C.accentSoft : '#f1ece4'}` }}>
+              <span className="mono" style={{ fontSize: 22, color: C.accentSoft }}>0{k + 1}</span>
+              <Icon name={i} size={56} color={k === 1 ? C.accentSoft : '#f1ece4'} style={{ marginTop: 30 }} />
+              <div className="disp" style={{ fontSize: 32, fontWeight: 600, marginTop: 'auto', lineHeight: 1.12 }}>{t}</div>
+              <div style={{ fontSize: 22, opacity: .72, marginTop: 14, lineHeight: 1.4 }}>{d}</div>
+            </div>
+          ))}
+        </div>
+        <div style={{ display: 'flex', gap: 16, alignItems: 'center', marginTop: 34, fontSize: 25 }}>
+          <Icon name="refresh" size={32} color={C.accentSoft} />
+          <span style={{ opacity: .85 }}>Steps 2 to 4 repeated for every section and every round of feedback.</span>
+          <span className="mono" style={{ marginLeft: 'auto', fontSize: 22, opacity: .6 }}>hhc-capstone-final-deck.pages.dev</span>
+        </div>
       </div>
     </Frame>
   )
@@ -262,7 +294,7 @@ export function QA({ s }) {
 // ---------- final deliverables ----------
 export function Deliverables({ s }) {
   const d = [
-    ['db', 'BigQuery data warehouse', `${F.martTables.label} report-ready tables in ${F.layers.label} layers; 4 of 5 sources live`, ENTITY.bigquery],
+    ['db', 'BigQuery data warehouse', `${F.martTables.label} report-ready tables in ${F.layers.label} layers; ACME on a sandbox API, Shopify on mock data`, ENTITY.bigquery],
     ['chart', 'Power BI dashboard', `${F.pbiPages.label} pages replacing ${F.lookerPages.label}, with location and period selectors`, ENTITY.powerbi],
     ['sheet', 'Warehouse documentation', 'Architecture, table guide and build log so a small team can run it', C.ink],
     ['scale', 'Platform & pricing research', `${F.platforms.label} platforms compared, with year-one costs for every setup`, C.ink],

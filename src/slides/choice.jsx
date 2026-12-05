@@ -110,36 +110,57 @@ export function Native({ s }) {
   )
 }
 
-// ---------- free tier: step price chart ----------
+// ---------- free tier: storage meter + query price chart ----------
 export function FreeTier({ s }) {
-  const { on, off, el } = useTip()
-  const W = 940, H = 500, maxT = 4, maxC = 20
+  const used = F.hhcStorage.value, free = F.bqFreeStorage.value, over = F.bqQueryOver.value
+  const MW = 720, mx = (v) => (v / free) * MW
+  const W = 660, H = 330, maxT = 4, maxC = 20
   const x = (v) => (v / maxT) * W, y = (v) => H - (v / maxC) * H
-  const cost = (t) => Math.max(0, t - 1) * F.bqQueryOver.value
+  const cost = (t) => Math.max(0, t - 1) * over
+  const reads = Math.floor(1000 / used / 100) * 100
+  const panel = { display: 'flex', flexDirection: 'column', height: '100%' }
+  const big = (n, l, col) => (
+    <div><div className="hero" style={{ fontSize: 84, color: col }}>{n}</div><div style={{ fontSize: 23, opacity: .7, marginTop: 4 }}>{l}</div></div>
+  )
   return (
-    <Frame s={s} theme="light" window="BigQuery on-demand pricing, monthly · Google states limits in binary units (10 GiB ≈ 10.7 GB, 1 TiB ≈ 1.1 TB)" sources={['bqPricing']}>
-      <div style={{ display: 'grid', gridTemplateColumns: '520px 1fr', gap: 80, height: '100%', alignItems: 'center' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 48, justifyContent: 'center' }}>
-          {[[F.bqFreeStorage.label, 'of storage free each month', 'db'], [F.bqFreeQuery.label, 'of queries free each month', 'search'], [F.bqQueryOver.label, 'per TB of queries beyond that', 'dollar']].map(([n, l, i], k) => (
-            <div key={k} style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
-              <Icon name={i} size={48} color={k === 2 ? C.accent : ENTITY.bigquery} />
-              <div><div className="hero" style={{ fontSize: 100, color: k === 2 ? C.accent : C.ink }}>{n}</div><div style={{ fontSize: 24, opacity: .7, marginTop: 6 }}>{l}</div></div>
-            </div>
-          ))}
-        </div>
-        <div style={{ position: 'relative' }}>
-          <svg width="1060" height="640" viewBox="-90 -30 1060 640" style={{ overflow: 'visible' }}>
-            <rect x="0" y="0" width={x(1)} height={H} fill={ENTITY.bigquery} opacity=".1" />
-            <text x={x(.5)} y="40" textAnchor="middle" fontSize="22" fill={ENTITY.bigquery} fontWeight="600">FREE</text>
-            <text x={x(.5)} y="70" textAnchor="middle" fontSize="20" fill={ENTITY.bigquery} className="t-mono">HHC today</text>
-            {[0, 5, 10, 15, 20].map((t) => <g key={t}><line x1="0" x2={W} y1={y(t)} y2={y(t)} stroke={C.ink} strokeOpacity=".08" /><text x="-16" y={y(t) + 7} textAnchor="end" fontSize="20" className="t-mono" opacity=".5">${t}</text></g>)}
-            {[0, 1, 2, 3, 4].map((t) => <text key={t} x={x(t)} y={H + 36} textAnchor="middle" fontSize="20" className="t-mono" opacity=".5">{t} TB</text>)}
-            <polyline points={`0,${y(0)} ${x(1)},${y(0)} ${x(4)},${y(cost(4))}`} fill="none" stroke={C.accent} strokeWidth="4" />
-            {[1, 2, 3, 4].map((t) => <circle key={t} cx={x(t)} cy={y(cost(t))} r="9" fill={C.accent} className="hit" onMouseEnter={on(x(t) + 90, y(cost(t)) + 30, <span><b>{t} TB</b> queried / month → <b>{money(cost(t))}</b></span>)} onMouseLeave={off} />)}
-            <text x={W} y={H + 74} textAnchor="end" fontSize="20" className="t-mono" opacity=".5">data queried per month →</text>
-            <text x={x(2.6)} y={y(cost(2.6)) + 56} textAnchor="start" fontSize="22" fill={C.accent}>+$6.25 per extra TB</text>
+    <Frame s={s} theme="light" window="Per month · Google states limits in binary units (10 GiB ≈ 10.7 GB, 1 TiB ≈ 1.1 TB)" sources={['bqPricing', 'bqConsole']}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 100, height: '100%' }}>
+        <div style={panel}>
+          <div className="kicker" style={{ display: 'flex', gap: 14, alignItems: 'center' }}><Icon name="db" size={34} color={ENTITY.bigquery} />Storage · data kept in BigQuery</div>
+          <div style={{ display: 'flex', gap: 70, marginTop: 30 }}>
+            {big(F.hhcStorage.label, 'HHC stores today', ENTITY.bigquery)}
+            {big(F.bqFreeStorage.label, 'free every month', C.ink)}
+          </div>
+          <svg width={MW + 40} height="190" viewBox={`-10 -70 ${MW + 40} 190`} style={{ marginTop: 40, overflow: 'visible' }}>
+            <rect x="0" y="0" width={MW} height="56" rx="6" fill="none" stroke={ENTITY.bigquery} strokeWidth="2.5" />
+            <rect x="0" y="0" width={Math.max(mx(used), 8)} height="56" rx="6" fill={ENTITY.bigquery} />
+            <path d={`M${Math.max(mx(used), 8) / 2} -8 L${Math.max(mx(used), 8) / 2} -40 L40 -40`} fill="none" stroke={C.ink} strokeWidth="2" />
+            <text x="52" y="-32" fontSize="23" fontWeight="600">HHC: {F.hhcStorage.label} = {(used / free * 100).toFixed(1)}% of the free allowance</text>
+            {[0, 2, 4, 6, 8, 10].map((t) => <text key={t} x={mx(t)} y="92" textAnchor="middle" fontSize="20" className="t-mono" opacity=".55">{t} GB</text>)}
           </svg>
-          {el}
+          <div style={{ marginTop: 'auto', fontSize: 25, lineHeight: 1.35, borderTop: '1px solid rgba(0,0,0,.15)', paddingTop: 22 }}>
+            HHC could store about <b>{Math.floor(free / used)}×</b> today’s data and still pay $0. Beyond {F.bqFreeStorage.label}, storage costs about {F.bqStorageOver.label} per GB a month.
+          </div>
+        </div>
+        <div style={panel}>
+          <div className="kicker" style={{ display: 'flex', gap: 14, alignItems: 'center' }}><Icon name="search" size={34} color={C.accent} />Queries · data read each month</div>
+          <div style={{ display: 'flex', gap: 70, marginTop: 30 }}>
+            {big(F.bqFreeQuery.label, 'free every month', C.ink)}
+            {big(F.bqQueryOver.label, 'per extra TB after that', C.accent)}
+          </div>
+          <svg width={W + 120} height={H + 110} viewBox={`-80 -30 ${W + 120} ${H + 110}`} style={{ marginTop: 26, overflow: 'visible' }}>
+            {[0, 10, 20].map((t) => <g key={t}><line x1="0" x2={W} y1={y(t)} y2={y(t)} stroke={C.ink} strokeOpacity=".1" /><text x="-14" y={y(t) + 7} textAnchor="end" fontSize="19" className="t-mono" opacity=".5">${t}</text></g>)}
+            <text x="-14" y="-14" textAnchor="end" fontSize="18" className="t-mono" opacity=".5">bill</text>
+            {[0, 1, 2, 3, 4].map((t) => <text key={t} x={x(t)} y={H + 32} textAnchor="middle" fontSize="19" className="t-mono" opacity=".5">{t} TB</text>)}
+            <text x={W} y={H + 66} textAnchor="end" fontSize="19" className="t-mono" opacity=".5">data read by queries per month →</text>
+            <line x1="0" y1={y(0)} x2={x(1)} y2={y(0)} stroke={ENTITY.bigquery} strokeWidth="9" strokeLinecap="round" />
+            <text x={x(.5)} y={y(0) - 20} textAnchor="middle" fontSize="22" fontWeight="600" fill={ENTITY.bigquery}>free</text>
+            <line x1={x(1)} y1={y(0)} x2={x(4)} y2={y(cost(4))} stroke={C.accent} strokeWidth="4" />
+            {[2, 3, 4].map((t) => <g key={t}><circle cx={x(t)} cy={y(cost(t))} r="8" fill={C.accent} /><text x={x(t) - 14} y={y(cost(t)) - 16} textAnchor="end" fontSize="22" fontWeight="600" fill={C.accent}>{money(cost(t))}</text></g>)}
+          </svg>
+          <div style={{ marginTop: 'auto', fontSize: 25, lineHeight: 1.35, borderTop: '1px solid rgba(0,0,0,.15)', paddingTop: 22 }}>
+            Reading all of HHC’s data once scans {F.hhcStorage.label}, so passing {F.bqFreeQuery.label} would take over <b>{fmt(reads)}</b> full reads a month.
+          </div>
         </div>
       </div>
     </Frame>
@@ -149,13 +170,13 @@ export function FreeTier({ s }) {
 // ---------- why pay for Power BI: the case ----------
 export function WhyPBI({ s }) {
   const rows = [
-    { i: 'flag', t: 'It is what HHC asked for', d: 'Named as the reporting layer at kickoff and in the project brief.', vs: 'Looker Studio: kept as the free fallback' },
+    { i: 'building', t: 'Fits HHC’s Microsoft setup', d: 'Most of HHC’s main applications already run on Microsoft, so reports sit alongside them.', vs: 'Looker Studio: a separate Google environment' },
+    { i: 'key', t: 'No new sign-ins or training', d: 'Staff open reports with the Microsoft accounts they already use every day.', vs: 'Looker Studio: a Google account and training for every viewer' },
+    { i: 'users', t: 'Supported in-house', d: 'HHC’s IT team knows Microsoft far better than Google, so it can maintain this itself.', vs: 'Looker Studio: less in-house expertise to support it' },
     { i: 'layers', t: 'One model covers every site', d: `A shared data model lets one page filter by site: ${F.lookerPages.value} pages become ${F.pbiPages.value}.`, vs: 'Looker Studio today: one copy of the report per site' },
-    { i: 'mail', t: 'Runs inside Microsoft 365', d: 'HHC already pays for 365; Power Automate can email reports to leaders.', vs: 'Looker Studio: a separate Google account to manage' },
-    { i: 'zap', t: 'Faster for leadership', d: 'Dashboard speed was HHC’s first priority; staff call today’s setup slow.', vs: 'Looker Studio: the V&A’s dashboards timed out' },
   ]
   return (
-    <Frame s={s} theme="dark" window="Year-one cost · 10 Power BI Pro users" sources={['meetings', 'pbiRate', 'caseStudies', 'computed']}>
+    <Frame s={s} theme="dark" window="Year-one cost · 10 Power BI Pro users" sources={['review', 'pbiRate', 'caseStudies', 'computed']}>
       <div style={{ display: 'grid', gridTemplateColumns: '560px 1fr', gap: 90, height: '100%', alignItems: 'center' }}>
         <div>
           <div className="kicker">The price</div>
@@ -173,7 +194,7 @@ export function WhyPBI({ s }) {
           </div>
         </div>
         <div>
-          <div className="kicker">What it buys that the free option doesn’t</div>
+          <div className="kicker">Why it fits HHC better than the free option</div>
           <div style={{ marginTop: 10 }}>
             {rows.map((r, k) => (
               <R at={k + 1} key={k} style={{ display: 'grid', gridTemplateColumns: '76px 1fr', gap: 10, padding: '16px 0', borderTop: '1px solid rgba(255,255,255,.14)' }}>
@@ -192,48 +213,54 @@ export function WhyPBI({ s }) {
   )
 }
 
-// ---------- Looker alternative: toggle ----------
-export function LookerAlt({ s }) {
-  const [opt, setOpt] = useState('pbi')
-  const rows = [
-    ['Year-one cost', F.pbiYear1.label, '$0'],
-    ['Dashboard speed', 'Faster', 'Slower on large pages'],
-    ['Staff familiarity', 'New tool', 'Already used'],
-    ['Accounts to manage', 'Google + Microsoft', 'Google only'],
-    ['Connector to BigQuery', 'Built-in, free', 'Native, free'],
-  ]
-  const pbi = opt === 'pbi'
+// ---------- Power BI vs. Looker Studio: one slide per tool, end-user criteria ----------
+const VS_ROWS = [
+  // [icon, criterion, Power BI [ok, text], Looker Studio [ok, text]]
+  ['key', 'Ease of access', [true, 'Existing Microsoft sign-in'], [false, 'Extra Google sign-in for every viewer']],
+  ['zap', 'Usability', [true, 'Imported model loads quickly'], [false, 'Slow loading, as staff report today']],
+  ['eye', 'Readability', [true, `${F.pbiPages.value} pages with site and period selectors`], [false, `${F.lookerPages.value} pages, many repeated per site`]],
+  ['users', 'Familiarity', [true, 'New, but looks and calculates like Excel'], [true, 'Staff already view today’s report']],
+  ['bulb', 'Training', [true, 'Builds on Excel and Microsoft skills'], [false, 'Training for a new Google environment']],
+  ['mail', 'Automation', [true, 'Scheduled email subscriptions, Power Automate'], [false, 'Scheduled PDF emails only, no alerts']],
+  ['layers', 'Long-term flexibility', [true, 'Data model, DAX measures, room to grow'], [false, 'No data model; tables blended by hand']],
+  ['dollar', 'Year-one cost', [false, `${F.pbiYear1.label} for ${F.pbiUsers.label} users`], [true, '$0']],
+]
+function VsTool({ s, tool }) {
+  const pbi = tool === 'pbi'
   const col = pbi ? ENTITY.powerbi : ENTITY.looker
+  const name = pbi ? 'Power BI' : 'Looker Studio'
+  const rows = VS_ROWS.map(([i, k, a, b]) => [i, k, ...(pbi ? a : b)])
+  const met = rows.filter((r) => r[2]).length
   return (
-    <Frame s={s} theme="light" window="Both read the same BigQuery tables" sources={['research', 'pbiRate']}>
-      <div style={{ display: 'flex', gap: 30, alignItems: 'center' }}>
-        <span className="mono" style={{ fontSize: 22, opacity: .6 }}>BigQuery +</span>
-        <div className="seg">
-          <button className={pbi ? 'on' : ''} onClick={() => setOpt('pbi')}>Power BI</button>
-          <button className={!pbi ? 'on' : ''} onClick={() => setOpt('looker')}>Looker Studio</button>
-        </div>
+    <Frame s={s} theme="light" window="End-user view · both tools read the same BigQuery tables" sources={pbi ? ['review', 'pbiRate', 'pbiLicensing'] : ['review', 'looker', 'research']}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
+        <span className="disp" style={{ fontSize: 44, fontWeight: 600, padding: '10px 30px', background: col, color: '#fff', borderRadius: 6 }}>{name}</span>
+        <span className="mono" style={{ fontSize: 22, opacity: .6 }}>{pbi ? '1' : '2'} of 2 · {pbi ? 'recommended' : 'free fallback'}</span>
+        <span style={{ marginLeft: 'auto', fontSize: 26 }}><b className="disp" style={{ fontSize: 40, color: col }}>{met} of {rows.length}</b> <span style={{ opacity: .7 }}>criteria met</span></span>
       </div>
-      <div style={{ marginTop: 40, display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 60 }}>
-        {rows.map(([k, a, b], i) => {
-          const v = pbi ? a : b, good = pbi ? [false, true, false, false, true][i] : [true, false, true, true, true][i]
-          return (
-            <div key={k} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '24px 0', borderTop: '1px solid rgba(0,0,0,.14)' }}>
-              <span style={{ fontSize: 26, opacity: .7 }}>{k}</span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                <span className="disp" style={{ fontSize: 32, fontWeight: 600, color: good ? col : C.ink }}>{v}</span>
-                <Icon name={good ? 'check' : 'alert'} size={30} color={good ? col : C.grey} />
-              </span>
+      <div style={{ marginTop: 30, display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 70 }}>
+        {rows.map(([i, k, ok, v]) => (
+          <div key={k} style={{ display: 'grid', gridTemplateColumns: '48px 1fr 40px', gap: 20, alignItems: 'center', padding: '20px 0', borderTop: '1px solid rgba(0,0,0,.14)' }}>
+            <Icon name={i} size={36} color={C.ink} style={{ opacity: .55 }} />
+            <div>
+              <div className="mono" style={{ fontSize: 19, opacity: .6, textTransform: 'uppercase', letterSpacing: '.04em' }}>{k}</div>
+              <div className="disp" style={{ fontSize: 29, fontWeight: 600, marginTop: 4, color: ok ? C.ink : C.accent }}>{v}</div>
             </div>
-          )
-        })}
-        <div style={{ padding: '24px 0', borderTop: '1px solid rgba(0,0,0,.14)', display: 'flex', alignItems: 'center', gap: 16 }}>
-          <span style={{ width: 22, height: 22, background: col, borderRadius: 3 }} />
-          <span style={{ fontSize: 26 }}>{pbi ? 'Leading option' : 'All-Google alternative'}</span>
-        </div>
+            <Icon name={ok ? 'check' : 'alert'} size={36} stroke={2.2} color={ok ? col : C.accent} />
+          </div>
+        ))}
+      </div>
+      <div style={{ marginTop: 26, fontSize: 23, opacity: .8, display: 'flex', gap: 14, alignItems: 'center' }}>
+        <Icon name={pbi ? 'lock' : 'refresh'} size={30} color={col} />
+        {pbi
+          ? 'Licensing: subscriptions reach Pro users. For staff without Pro, a Pro user can export a PDF by hand; automatic PDFs need Premium or Fabric capacity.'
+          : 'Kept as the free fallback: it can read the same BigQuery tables, so HHC is not locked in.'}
       </div>
     </Frame>
   )
 }
+export const VsPBI = ({ s }) => <VsTool s={s} tool="pbi" />
+export const VsLooker = ({ s }) => <VsTool s={s} tool="looker" />
 
 // ---------- search: tool × warehouse matrix ----------
 export function Search({ s }) {

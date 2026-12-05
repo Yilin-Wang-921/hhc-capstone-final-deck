@@ -328,6 +328,21 @@
       "value": 50.4,
       "label": "$50.40 per user a year",
       "src": "pbiRate"
+    },
+    "hhcStorage": {
+      "value": 0.27,
+      "label": "0.27 GB",
+      "src": "bqConsole"
+    },
+    "bqStorageOver": {
+      "value": 0.02,
+      "label": "$0.02",
+      "src": "bqPricing"
+    },
+    "calendarSpan": {
+      "value": "2019-07-01/2027-12-31",
+      "label": "Jul 2019 – Dec 2027",
+      "src": "buildLog"
     }
   },
   "platforms": [
@@ -693,8 +708,8 @@
     {
       "date": "2026-11-21",
       "label": "Nov 21",
-      "title": "ACME and Google Ads go live",
-      "detail": "ACME Reporting API returned 538,283 check-ins; Google's transfer service now loads Ads daily."
+      "title": "ACME sandbox API and Google Ads integration",
+      "detail": "ACME's sandbox Reporting API returned 538,283 test check-ins; Google's transfer service now loads Ads daily."
     }
   ],
   "sources": {
@@ -704,7 +719,7 @@
     "research": "Team research: HHC Data Warehouse Research deck, Oct 2026",
     "pbiRate": "Power BI Pro nonprofit rate ($4.20/user/month = $50.40/user/year), confirmed by HHC's Microsoft administrator and Microsoft's nonprofit pricing update (Jul 2025)",
     "azureGrant": "Microsoft: nonprofit Azure grant ($2,000/yr)",
-    "bqPricing": "Google BigQuery pricing page (reviewed Oct 22, 2026)",
+    "bqPricing": "Google BigQuery pricing page (reviewed Oct 22, 2026; rechecked Dec 5, 2026)",
     "peers": "Team peer-museum outreach, Sep–Nov 2026",
     "aamp": "Interview, peer museum, Nov 2026",
     "buildLog": "HHC Pipeline Build Log, Nov 5–21, 2026",
@@ -714,7 +729,11 @@
     "grants": "PHMC grant pages; Grantable: Eden Hall Foundation (reviewed Oct 2026)",
     "meetings": "Client meeting notes (Sep–Oct 2026); HHC data pipeline overview",
     "brief": "HHC capstone project description; Problem Definition and Scope (Sep 2026)",
-    "glossary": "HHC data pipeline overview (team, Nov 2026)"
+    "glossary": "HHC data pipeline overview (team, Nov 2026)",
+    "bqConsole": "HHC BigQuery project, total stored data (checked Dec 2026)",
+    "pbiLicensing": "Microsoft Learn: Power BI email subscriptions and export-to-file licensing (reviewed Dec 5, 2026)",
+    "review": "Client review meeting (Dec 2026)",
+    "repo": "Team deck repository on GitHub; build conversations with Claude (Nov–Dec 2026)"
   },
   "references": [
     [
@@ -832,7 +851,7 @@
     "research": "Team warehouse research (Oct 2026)",
     "pbiRate": "Power BI nonprofit rate (HHC Microsoft admin)",
     "azureGrant": "Microsoft nonprofit Azure grant",
-    "bqPricing": "Google BigQuery pricing (Oct 2026)",
+    "bqPricing": "Google BigQuery pricing (Dec 2026)",
     "peers": "Team peer outreach",
     "aamp": "Peer museum interview (Nov 2026)",
     "buildLog": "HHC pipeline build log (Nov 2026)",
@@ -842,7 +861,11 @@
     "grants": "PHMC; Grantable",
     "meetings": "Client meeting notes (Sep–Oct 2026)",
     "brief": "HHC project description & scope (Sep 2026)",
-    "glossary": "Team pipeline overview (Nov 2026)"
+    "glossary": "Team pipeline overview (Nov 2026)",
+    "bqConsole": "HHC BigQuery console (Dec 2026)",
+    "pbiLicensing": "Microsoft Learn: Power BI licensing (Dec 2026)",
+    "review": "Client review meeting (Dec 2026)",
+    "repo": "Team deck repository (GitHub)"
   },
   "client": {
     "founded": 1879,

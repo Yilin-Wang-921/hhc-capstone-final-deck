@@ -6,7 +6,7 @@ import { F, facts, C, ENTITY } from '../data/index.js'
 export function Consolidate({ s }) {
   const step = useStep()
   const groups = [['Web', 3], ['Ads', 3], ['Shop', 2], ['Attendance', 8], ['Trends', 3]]
-  const pbi = ['Web Analytics', 'Google Ads', 'Online Shop', 'Attendance', 'Attendance Trends']
+  const pbi = ['Web Analytics', 'Google Ads', 'Shop', 'Attendance', 'Attendance Trends']
   return (
     <Frame s={s} theme="light" window="Report structure, Nov 2026" sources={['looker', 'pbi']}>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 140px 1fr', alignItems: 'center', height: '100%' }}>
@@ -30,6 +30,7 @@ export function Consolidate({ s }) {
               <div key={p} style={{ height: 84, background: C.ink, color: '#fff', borderRadius: 4, display: 'flex', alignItems: 'center', padding: '0 28px', gap: 20, borderLeft: `8px solid ${k === 3 ? C.accent : ENTITY.powerbi}` }}>
                 <span className="mono" style={{ fontSize: 20, opacity: .55 }}>0{k + 1}</span>
                 <span className="disp" style={{ fontSize: 30, fontWeight: 600 }}>{p}</span>
+                {p === 'Shop' && <span className="mono" style={{ fontSize: 19, opacity: .6, marginLeft: 'auto' }}>online + in-store · mock data</span>}
               </div>
             ))}
           </div>

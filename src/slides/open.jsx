@@ -349,14 +349,14 @@ export function Client({ s }) {
   const cl = facts.client
   const st = facts.stakeholders.filter((p) => !/CEO/.test(p.role))
   return (
-    <Frame s={s} theme="dark" window="Fiscal figures approximate" sources={['brief', 'caseStudies']}
+    <Frame s={s} theme="dark" sources={['brief']}
       bg={<><div className="photo" style={{ backgroundImage: `url(${img('rogers.jpg')})`, left: 1060, backgroundPosition: '30% 50%' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg,#121212 0%,#121212 52%,rgba(18,18,18,.6) 70%,rgba(18,18,18,.25) 100%)' }} /></>}>
       <div style={{ maxWidth: 1000, display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'center' }}>
         <div className="disp" style={{ fontSize: 52, fontWeight: 600, lineHeight: 1.1 }}>{facts.meta.client}</div>
         <div style={{ fontSize: 26, opacity: .78, marginTop: 18, maxWidth: 900 }}>{cl.mission}</div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 28, marginTop: 50 }}>
-          {[[String(cl.founded), 'founded'], ['Smithsonian', 'affiliate'], [F.hhcRevenue.label, 'yearly revenue'], ['3', 'sites']].map(([n, l]) => (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 28, marginTop: 50, maxWidth: 820 }}>
+          {[[String(cl.founded), 'founded'], ['Smithsonian', 'affiliate'], ['3', 'sites']].map(([n, l]) => (
             <div key={l} style={{ borderTop: `3px solid ${C.accentSoft}`, paddingTop: 16 }}>
               <div className="hero" style={{ fontSize: n.length > 6 ? 44 : 64, lineHeight: 1.05, height: 68, display: 'flex', alignItems: 'flex-end' }}>{n}</div>
               <div className="mono" style={{ fontSize: 20, opacity: .6, marginTop: 8 }}>{l}</div>

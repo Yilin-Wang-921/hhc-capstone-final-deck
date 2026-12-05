@@ -219,20 +219,31 @@ export function Integrity({ s }) {
   const cols = 120, r = 3.4, gap = 8.6
   // spread closed days evenly for illustration of proportion (positions are illustrative)
   const closedIdx = new Set(Array.from({ length: closed }, (_, k) => Math.round((k + .5) * (total / closed))))
+  const perYear = Math.round(closed / (total / 365.25))
   return (
-    <Frame s={s} theme="dark" window={`${F.calendarDays.label}-day calendar · one dot per day`} sources={['buildLog']}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 480px', gap: 60, height: '100%', alignItems: 'center' }}>
+    <Frame s={s} theme="dark" window={`${F.calendarDays.label}-day calendar, ${F.calendarSpan.label} · one dot per day`} sources={['buildLog', 'review']}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 520px', gap: 70, height: '100%', alignItems: 'center' }}>
         <div>
           <svg width={cols * gap} height={Math.ceil(total / cols) * gap}>
             {Array.from({ length: total }, (_, i) => (
               <circle key={i} cx={(i % cols) * gap + r} cy={Math.floor(i / cols) * gap + r} r={closedIdx.has(i) ? r + 1.6 : r * .8} fill={closedIdx.has(i) ? C.accentSoft : '#f1ece4'} opacity={closedIdx.has(i) ? 1 : .28} />
             ))}
           </svg>
-          <div className="mono" style={{ display: 'flex', gap: 34, fontSize: 20, marginTop: 22, opacity: .75 }}>
-            <span>● {F.operatingDays.label} operating days</span><span style={{ color: C.accentSoft }}>● {F.closedDays.label} all-sites-closed days (proportion shown)</span>
+          <div className="mono" style={{ display: 'flex', gap: 34, fontSize: 20, marginTop: 20, opacity: .75 }}>
+            <span>● {F.operatingDays.label} operating days</span><span style={{ color: C.accentSoft }}>● {F.closedDays.label} days all three sites were closed (positions illustrative)</span>
+          </div>
+          <div style={{ marginTop: 34, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40 }}>
+            <div style={{ borderTop: `3px solid ${C.accentSoft}`, paddingTop: 16 }}>
+              <div className="disp" style={{ fontSize: 28, fontWeight: 600 }}>What counts as closed</div>
+              <div style={{ fontSize: 23, opacity: .8, marginTop: 8 }}>A day when every HHC site is shut. {F.closedDays.label} over {F.calendarSpan.label} is about {perYear} a year, in line with HHC’s {perYear} closures in 2026.</div>
+            </div>
+            <div style={{ borderTop: `3px solid ${C.accentSoft}`, paddingTop: 16 }}>
+              <div className="disp" style={{ fontSize: 28, fontWeight: 600 }}>How averages use it</div>
+              <div style={{ fontSize: 23, opacity: .8, marginTop: 8 }}>Check-ins per day = check-ins ÷ operating days. Counting closed days as zero-visitor days would pull averages down.</div>
+            </div>
           </div>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 44 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
           <div>
             <div className="hero" style={{ fontSize: 150, color: C.accentSoft }}>{F.orphans.label}</div>
             <div style={{ fontSize: 26, marginTop: 10 }}>broken links across <b>{F.refChecks.label}</b> referential checks</div>
@@ -241,6 +252,9 @@ export function Integrity({ s }) {
             {['Every fact row has a date', 'Every attendance row has a site', 'Closed days excluded from averages'].map((t) => (
               <div key={t} style={{ display: 'flex', gap: 14, alignItems: 'center', fontSize: 24 }}><Icon name="check" size={30} color={C.accentSoft} />{t}</div>
             ))}
+          </div>
+          <div style={{ fontSize: 24, lineHeight: 1.35, borderTop: '1px solid rgba(255,255,255,.2)', paddingTop: 18 }}>
+            <b>Why it matters:</b> staff can trust site totals and daily averages without re-checking them by hand.
           </div>
         </div>
       </div>
@@ -277,9 +291,9 @@ export function Status({ s }) {
   const src = [
     ['globe', 'Google Analytics', 'live', `${F.ga4Rows.label} rows`],
     ['sun', 'Weather', 'live', `${F.weatherDays.label} days`],
-    ['ticket', 'ACME', 'live', `${F.acmeCheckins.label} check-ins`],
+    ['ticket', 'ACME', 'sandbox', `${F.acmeCheckins.label} test check-ins from the sandbox API`],
     ['megaphone', 'Google Ads', 'live', `${F.adsCampaigns.label} campaigns`],
-    ['cart', 'Shopify', 'mock', 'waiting on store credentials'],
+    ['cart', 'Shopify', 'mock', 'online and in-store sales; waiting on store credentials'],
   ]
   return (
     <Frame s={s} theme="dark" window="Status as of Nov 25, 2026" sources={['buildLog']}>
@@ -293,7 +307,7 @@ export function Status({ s }) {
               <div style={{ fontSize: 22, opacity: .65, marginTop: 10 }}>{d}</div>
               <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', gap: 12 }}>
                 <span style={{ width: 16, height: 16, borderRadius: 8, background: live ? '#7fbf7f' : 'none', border: live ? 'none' : `2px solid ${C.accentSoft}` }} />
-                <span className="mono" style={{ fontSize: 22, textTransform: 'uppercase', color: live ? '#f1ece4' : C.accentSoft }}>{live ? 'Live' : 'Mock data'}</span>
+                <span className="mono" style={{ fontSize: 22, textTransform: 'uppercase', color: live ? '#f1ece4' : C.accentSoft }}>{live ? 'Live' : st === 'sandbox' ? 'Sandbox API' : 'Mock data'}</span>
               </div>
             </div>
           )

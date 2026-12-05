@@ -94,7 +94,7 @@
       "presenter": "shirley",
       "steps": 0,
       "headline": "Who we worked with",
-      "script": "Our client is the Senator John Heinz History Center in Pittsburgh, a Smithsonian affiliate founded in 1879. Its mission is to share Western Pennsylvania's history. It brings in about $22 million a year, and its IT team is small. We worked with Jiajing Mo and Lauren Taiclet from that team.",
+      "script": "Our client is the Senator John Heinz History Center in Pittsburgh, a Smithsonian affiliate founded in 1879. Its mission is to share Western Pennsylvania's history across three sites, and its IT team is small. We worked with Jiajing Mo and Lauren Taiclet from that team.",
       "seconds": 35
     },
     {
@@ -112,7 +112,7 @@
       "presenter": "shirley",
       "steps": 2,
       "headline": "What HHC asked us to do",
-      "script": "HHC asked us for three things. First, make reporting less manual, so reports stop being copy-pasted together and dashboards load faster. Second, evaluate a data warehouse: one place to clean and calculate every source, so HHC can pick any BI tool. Third, build a prototype, on ACME and Shopify test APIs for now. Our limits: a nonprofit budget, a signed data privacy agreement, no Power BI licence to test with, and a small IT team.",
+      "script": "HHC asked us for three things. First, make reporting less manual: connect the source systems so reports stop being copy-pasted together, and speed up slow dashboards. Second, evaluate a data warehouse, one central place to clean and calculate every source first. Third, build a prototype to find what is feasible and recommend how to automate reporting. Our limits: a nonprofit budget, a signed data privacy agreement, no Power BI licence to test with, and a small IT team that needs the least maintenance possible.",
       "seconds": 35
     },
     {
@@ -241,7 +241,7 @@
       "seconds": 40,
       "steps": 0,
       "headline": "BigQuery's free tier covers HHC's data, with no grant to renew.",
-      "script": "BigQuery's free tier includes {{bqFreeStorage}} of storage and {{bqFreeQuery}} of queries every month. Beyond that, queries cost {{bqQueryOver}} per terabyte. HHC's current data fits inside both limits, so the warehouse itself costs nothing. Azure is also $0, but only while HHC renews its {{azureGrant}} nonprofit grant every year; if it lapses, usage moves to pay-as-you-go. BigQuery's free tier has no such condition."
+      "script": "BigQuery's free tier includes {{bqFreeStorage}} of storage and {{bqFreeQuery}} of queries every month. HHC stores {{hhcStorage}} today, under three percent of the free storage. Reading all of that data once scans only {{hhcStorage}}, so it would take over 3,700 full reads a month to reach the paid tier, which costs {{bqQueryOver}} per extra terabyte. Azure is also $0, but only while HHC renews its {{azureGrant}} nonprofit grant every year; BigQuery's free tier has no such condition."
     },
     {
       "id": "configs",
@@ -268,16 +268,25 @@
       "seconds": 65,
       "steps": 4,
       "headline": "Why Power BI is worth $504 a year",
-      "script": "Looker Studio is free, so why pay for Power BI? Because {{pbiYear1}} a year for ten users, which is {{pbiMonthly}}, buys four things HHC asked for. HHC requested Power BI at kickoff. Its data model lets one page with a location selector replace three per-site copies, so {{lookerPages}} pages become {{pbiPages}}. It runs inside the Microsoft 365 HHC already pays for, so Power Automate can email reports to leadership. And it addresses the slow, laggy loading staff described in the current setup. That is about {{pbiShareOpex}} of HHC's operating budget."
+      "script": "Looker Studio is free, so why pay for Power BI? {{pbiYear1}} a year for ten users, which is {{pbiMonthly}}, buys a better fit for HHC. Most of HHC's main applications already run on Microsoft, so reports sit alongside them. Staff sign in with the Microsoft accounts they already use, with no new Google accounts or training. HHC's IT team knows Microsoft far better than Google, so it can support the tool in-house. And one data model lets a single page filter by site, so {{lookerPages}} pages become {{pbiPages}}. All of that is about {{pbiShareOpex}} of HHC's operating budget."
     },
     {
-      "id": "lookeralt",
+      "id": "vspbi",
       "section": "choice",
       "presenter": "shentong",
-      "seconds": 50,
+      "seconds": 25,
       "steps": 0,
-      "headline": "The all-Google alternative",
-      "script": "Looker Studio is free, staff already use it, and it keeps the warehouse and reports in one Google account. The trade-off is less of the dashboard speed HHC asked for. You can switch between the two options here."
+      "headline": "Power BI vs. Looker Studio",
+      "script": "From a staff member's point of view, Power BI meets seven of eight criteria. It uses the Microsoft sign-in staff already have, loads quickly, and fits on {{pbiPages}} pages. It is new, but it looks and calculates like Excel, and it can email reports on a schedule. The trade-off is cost: {{pbiYear1}} a year, and subscriptions reach only Pro users."
+    },
+    {
+      "id": "vslooker",
+      "section": "choice",
+      "presenter": "shentong",
+      "seconds": 25,
+      "steps": 0,
+      "headline": "Power BI vs. Looker Studio",
+      "script": "Looker Studio is free, and staff already view today's report there. But every viewer needs a Google sign-in, pages load slowly, and without a data model the report repeats for each site. It only emails scheduled PDFs, and staff would need training for a Google environment. So it stays our free fallback on the same warehouse."
     },
     {
       "id": "search",
@@ -322,8 +331,8 @@
       "presenter": "sneha",
       "seconds": 45,
       "steps": 0,
-      "headline": "Three blocked sources came online during November.",
-      "script": "On November 5 the star schema passed its first full audit. On November 9 and 12 we connected HHC's live Google Analytics property. On November 21 the ACME Reporting API and Google Ads came online."
+      "headline": "Three blocked sources were connected during November.",
+      "script": "On November 5 the star schema passed its first full audit. On November 9 and 12 we connected HHC's live Google Analytics property. On November 21 we integrated ACME's sandbox API and Google Ads."
     },
     {
       "id": "schema",
@@ -358,8 +367,8 @@
       "presenter": "sneha",
       "seconds": 40,
       "steps": 0,
-      "headline": "Zero broken links, and closed days kept out of averages.",
-      "script": "We ran {{refChecks}} referential checks and found {{orphans}} broken links. The calendar marks the {{closedDays}} days when all sites close, so averages use only the {{operatingDays}} operating days."
+      "headline": "Checks passed: every record links up, and closed days don't skew averages.",
+      "script": "We ran {{refChecks}} referential checks and found {{orphans}} broken links, so every record ties to a date and a site. The calendar marks the {{closedDays}} days when all three sites are closed, about four a year, in line with HHC's four closures in 2026. Averages divide only by the {{operatingDays}} operating days, so closed days don't pull them down, and staff can trust those numbers without re-checking them."
     },
     {
       "id": "smallteam",
@@ -377,7 +386,7 @@
       "seconds": 40,
       "steps": 0,
       "headline": "Source status",
-      "script": "Google Analytics, weather, ACME and Google Ads are live. Shopify still uses mock data until HHC shares its store credentials. Yilin will now show the Power BI dashboard."
+      "script": "Google Analytics, weather and Google Ads are live. ACME is connected through its sandbox API, so its check-ins are test data. Shopify, which covers online and in-store sales, still uses mock data. Yilin will now show the Power BI dashboard."
     },
     {
       "id": "div-dash",
@@ -429,7 +438,7 @@
       "id": "looker",
       "section": "close",
       "presenter": "yilin",
-      "seconds": 30,
+      "seconds": 25,
       "steps": 0,
       "headline": "Looker Studio on the same warehouse",
       "script": "If HHC keeps Looker Studio, its current report can connect to the same BigQuery tables, so staff keep a tool they know and stop pasting numbers in by hand."
@@ -447,7 +456,7 @@
       "id": "beforeafter",
       "section": "close",
       "presenter": "yilin",
-      "seconds": 30,
+      "seconds": 25,
       "steps": 1,
       "headline": "Before and after",
       "script": "Before, Monday meant four manual steps across Sheets, Excel, ACME and Looker Studio. After, the data refreshes on a schedule, and staff open a dashboard that is already up to date."
@@ -456,7 +465,7 @@
       "id": "takeaways",
       "section": "close",
       "presenter": "yilin",
-      "seconds": 35,
+      "seconds": 30,
       "steps": 3,
       "headline": "Key takeaways",
       "script": "The warehouse can run at $0 in year one. The reporting tool is the real cost decision, and Power BI at {{pbiYear1}} a year for ten users is worth it. And the data is already validated: our ACME totals come within 2.4 percent of HHC's own count."
@@ -465,28 +474,28 @@
       "id": "limitations",
       "section": "close",
       "presenter": "yilin",
-      "seconds": 35,
+      "seconds": 30,
       "steps": 4,
       "headline": "Limitations",
-      "script": "Shopify uses mock data. ACME attendance currently ends on {{acmeEnd}}. The ArcGIS zip-code map is still built by hand. And the source of the convention-center events is not yet confirmed."
+      "script": "Shopify uses mock data for both online and in-store sales. ACME runs on its sandbox API, so check-ins are test data. The ArcGIS zip-code map is still built by hand. And the source of the convention-center events is not yet confirmed."
     },
     {
       "id": "recs",
       "section": "close",
       "presenter": "yilin",
-      "seconds": 40,
+      "seconds": 35,
       "steps": 3,
       "headline": "Recommendations",
-      "script": "First, keep BigQuery billing on with a budget alert and a daily query limit so costs stay near zero. Second, move the remaining sources to live keys. Third, adopt Power BI at {{pbiRate}} per person per year, and keep Looker Studio as the free fallback on the same warehouse."
+      "script": "First, keep BigQuery billing on with a budget alert and a daily query limit so costs stay near zero. Second, connect ACME and Shopify with HHC-owned production credentials. Third, adopt Power BI at {{pbiRate}} per person per year, and keep Looker Studio as the free fallback on the same warehouse."
     },
     {
       "id": "future",
       "section": "close",
       "presenter": "yilin",
       "seconds": 15,
-      "steps": 3,
+      "steps": 4,
       "headline": "Future work",
-      "script": "Next, HHC can automate the monthly zip-code map, confirm and automate the convention-center events feed, and bring in more systems like Humanitru and Constant Contact through the same model."
+      "script": "Next, ACME and Shopify can go live, a natural handoff for the next capstone team. HHC can also automate the zip-code map and events feed, and add systems like Humanitru."
     },
     {
       "id": "deliverables",
@@ -494,8 +503,17 @@
       "presenter": "yilin",
       "steps": 0,
       "headline": "What HHC receives",
-      "script": "To close, here is everything HHC receives: a working BigQuery warehouse, the Power BI dashboard, documentation so a small team can run the warehouse, our platform and pricing research, and a list of grants that could fund the next steps. Thank you; we are happy to take questions.",
-      "seconds": 25
+      "script": "Here is everything HHC receives: a working BigQuery warehouse, the Power BI dashboard, documentation so a small team can run it, our platform and pricing research, and a list of grants that could fund the next steps.",
+      "seconds": 20
+    },
+    {
+      "id": "behind",
+      "section": "close",
+      "presenter": "yilin",
+      "seconds": 30,
+      "steps": 0,
+      "headline": "Behind the scenes: how we built this presentation",
+      "script": "Finally, behind the scenes: we built this deck with Claude and GitHub. We supplied the content, requirements, design preferences and feedback, and Claude turned them into slides written as code, one section at a time, refining layouts, animations and interactive charts with each round. Every change had its own GitHub branch and preview link, and the result is a web page you open from a link, not a PowerPoint file. Thank you; we're happy to take questions."
     },
     {
       "id": "qa",
