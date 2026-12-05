@@ -115,19 +115,19 @@ export function FreeTier({ s }) {
   const { step, print } = useContext(StepCtx)
   const used = F.hhcStorage.value, free = F.bqFreeStorage.value, over = F.bqQueryOver.value
   const MW = 820, mx = (v) => (v / free) * MW
-  const W = 800, H = 300, maxT = 4, maxC = 20
+  const W = 800, H = 230, maxT = 4, maxC = 20
   const x = (v) => (v / maxT) * W, y = (v) => H - (v / maxC) * H
   const cost = (t) => Math.max(0, t - 1) * over
   const refreshes = 8, worst = Math.round(refreshes * used * 31)
   const q = step >= 1
   const big = (n, l, col) => (
-    <div><div className="hero" style={{ fontSize: 96, color: col }}>{n}</div><div style={{ fontSize: 24, opacity: .7, marginTop: 4 }}>{l}</div></div>
+    <div><div className="hero" style={{ fontSize: 80, color: col }}>{n}</div><div style={{ fontSize: 24, opacity: .7, marginTop: 4 }}>{l}</div></div>
   )
   const bullets = (items) => (
     <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 26 }}>
       {items.map((b, k) => (
-        <li key={k} style={{ display: 'grid', gridTemplateColumns: '26px 1fr', gap: 14, fontSize: 27, lineHeight: 1.35 }}>
-          <span style={{ width: 10, height: 10, borderRadius: 5, background: C.ink, marginTop: 14 }} />{b}
+        <li key={k} style={{ display: 'grid', gridTemplateColumns: '26px 1fr', gap: 14, fontSize: 26, lineHeight: 1.35 }}>
+          <span style={{ width: 10, height: 10, borderRadius: 5, background: C.ink, marginTop: 13 }} /><span>{b}</span>
         </li>
       ))}
     </ul>
@@ -140,7 +140,7 @@ export function FreeTier({ s }) {
           {big(F.hhcStorage.label, 'HHC stores today', ENTITY.bigquery)}
           {big(F.bqFreeStorage.label, 'free every month', C.ink)}
         </div>
-        <svg width={MW + 40} height="190" viewBox={`-10 -70 ${MW + 40} 190`} style={{ marginTop: 50, overflow: 'visible' }}>
+        <svg width={MW + 40} height="190" viewBox={`-10 -70 ${MW + 40} 190`} style={{ marginTop: 60, overflow: 'visible' }}>
           <rect x="0" y="0" width={MW} height="60" rx="6" fill="none" stroke={ENTITY.bigquery} strokeWidth="2.5" />
           <rect x="0" y="0" width={Math.max(mx(used), 8)} height="60" rx="6" fill={ENTITY.bigquery} />
           <path d={`M${Math.max(mx(used), 8) / 2} -8 L${Math.max(mx(used), 8) / 2} -40 L40 -40`} fill="none" stroke={C.ink} strokeWidth="2" />
@@ -188,7 +188,7 @@ export function FreeTier({ s }) {
     <Frame s={s} theme="light" window="Per month · Google states limits in binary units (10 GiB ≈ 10.7 GB, 1 TiB ≈ 1.1 TB)" sources={['bqPricing', 'bqConsole', 'pbiLicensing']}>
       {print ? (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, height: '100%' }}>
-          <div style={{ zoom: .49 }}>{storage}</div><div style={{ zoom: .49 }}>{queries}</div>
+          <div style={{ zoom: .47 }}>{storage}</div><div style={{ zoom: .47 }}>{queries}</div>
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
