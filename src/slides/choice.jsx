@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import { Frame, R, RG, Icon, SvgIcon, useStep, useTip, fmt, money } from '../engine/core.jsx'
+import React, { useState, useContext } from 'react'
+import { Frame, R, RG, Icon, SvgIcon, useStep, useTip, fmt, money, StepCtx, slideNo } from '../engine/core.jsx'
 import { F, facts, C, ENTITY } from '../data/index.js'
 
 // ---------- configs: bars ----------
@@ -110,59 +110,96 @@ export function Native({ s }) {
   )
 }
 
-// ---------- free tier: storage meter + query price chart ----------
+// ---------- free tier: two panels, click slides from storage to queries ----------
 export function FreeTier({ s }) {
+  const { step, print } = useContext(StepCtx)
   const used = F.hhcStorage.value, free = F.bqFreeStorage.value, over = F.bqQueryOver.value
-  const MW = 720, mx = (v) => (v / free) * MW
-  const W = 660, H = 250, maxT = 4, maxC = 20
+  const MW = 820, mx = (v) => (v / free) * MW
+  const W = 800, H = 300, maxT = 4, maxC = 20
   const x = (v) => (v / maxT) * W, y = (v) => H - (v / maxC) * H
   const cost = (t) => Math.max(0, t - 1) * over
-  const reads = Math.floor(1000 / used / 100) * 100
-  const panel = { display: 'flex', flexDirection: 'column', height: '100%' }
+  const refreshes = 8, worst = Math.round(refreshes * used * 31)
+  const q = step >= 1
   const big = (n, l, col) => (
-    <div><div className="hero" style={{ fontSize: 76, color: col }}>{n}</div><div style={{ fontSize: 23, opacity: .7, marginTop: 4 }}>{l}</div></div>
+    <div><div className="hero" style={{ fontSize: 96, color: col }}>{n}</div><div style={{ fontSize: 24, opacity: .7, marginTop: 4 }}>{l}</div></div>
+  )
+  const bullets = (items) => (
+    <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 26 }}>
+      {items.map((b, k) => (
+        <li key={k} style={{ display: 'grid', gridTemplateColumns: '26px 1fr', gap: 14, fontSize: 27, lineHeight: 1.35 }}>
+          <span style={{ width: 10, height: 10, borderRadius: 5, background: C.ink, marginTop: 14 }} />{b}
+        </li>
+      ))}
+    </ul>
+  )
+  const panel = { width: 1696, flex: 'none', display: 'grid', gridTemplateColumns: '880px 1fr', gap: 90, alignItems: 'center', height: '100%' }
+  const storage = (
+    <div style={panel}>
+      <div>
+        <div style={{ display: 'flex', gap: 90 }}>
+          {big(F.hhcStorage.label, 'HHC stores today', ENTITY.bigquery)}
+          {big(F.bqFreeStorage.label, 'free every month', C.ink)}
+        </div>
+        <svg width={MW + 40} height="190" viewBox={`-10 -70 ${MW + 40} 190`} style={{ marginTop: 50, overflow: 'visible' }}>
+          <rect x="0" y="0" width={MW} height="60" rx="6" fill="none" stroke={ENTITY.bigquery} strokeWidth="2.5" />
+          <rect x="0" y="0" width={Math.max(mx(used), 8)} height="60" rx="6" fill={ENTITY.bigquery} />
+          <path d={`M${Math.max(mx(used), 8) / 2} -8 L${Math.max(mx(used), 8) / 2} -40 L40 -40`} fill="none" stroke={C.ink} strokeWidth="2" />
+          <text x="52" y="-32" fontSize="24" fontWeight="600">HHC: {F.hhcStorage.label}, {(used / free * 100).toFixed(1)}% of the free allowance</text>
+          {[0, 2, 4, 6, 8, 10].map((t) => <text key={t} x={mx(t)} y="96" textAnchor="middle" fontSize="20" className="t-mono" opacity=".55">{t} GB</text>)}
+        </svg>
+      </div>
+      {bullets([
+        <>That {F.hhcStorage.label} holds everything we loaded: about <b>1.6 million rows</b> of web traffic and ACME check-ins, plus the calendar, weather and shop tables (slide {slideNo('volume')}).</>,
+        <>It is only {(used / free * 100).toFixed(1)}% of the free {F.bqFreeStorage.label}, so there is still <b>a long way to go</b>.</>,
+        <>Beyond {F.bqFreeStorage.label}, storage costs about <b>{F.bqStorageOver.label} per GB a month</b>.</>,
+      ])}
+    </div>
+  )
+  const queries = (
+    <div style={panel}>
+      <div>
+        <div style={{ display: 'flex', gap: 90 }}>
+          {big(F.bqFreeQuery.label, 'read free every month', C.ink)}
+          {big(F.bqQueryOver.label, 'per extra TB after that', C.accent)}
+        </div>
+        <svg width={W + 100} height={H + 100} viewBox={`-80 -30 ${W + 100} ${H + 100}`} style={{ marginTop: 26, overflow: 'visible' }}>
+          {[0, 10, 20].map((t) => <g key={t}><line x1="0" x2={W} y1={y(t)} y2={y(t)} stroke={C.ink} strokeOpacity=".1" /><text x="-14" y={y(t) + 7} textAnchor="end" fontSize="19" className="t-mono" opacity=".5">${t}</text></g>)}
+          <text x="-14" y="-14" textAnchor="end" fontSize="18" className="t-mono" opacity=".5">bill</text>
+          {[0, 1, 2, 3, 4].map((t) => <text key={t} x={x(t)} y={H + 32} textAnchor="middle" fontSize="19" className="t-mono" opacity=".5">{t} TB</text>)}
+          <text x={W} y={H + 66} textAnchor="end" fontSize="19" className="t-mono" opacity=".5">data read by queries per month →</text>
+          <line x1="0" y1={y(0)} x2={x(1)} y2={y(0)} stroke={ENTITY.bigquery} strokeWidth="9" strokeLinecap="round" />
+          <text x={x(.5)} y={y(0) - 20} textAnchor="middle" fontSize="22" fontWeight="600" fill={ENTITY.bigquery}>free</text>
+          <line x1={x(1)} y1={y(0)} x2={x(4)} y2={y(cost(4))} stroke={C.accent} strokeWidth="4" />
+          {[2, 3, 4].map((t) => <g key={t}><circle cx={x(t)} cy={y(cost(t))} r="8" fill={C.accent} /><text x={x(t) - 14} y={y(cost(t)) - 16} textAnchor="end" fontSize="22" fontWeight="600" fill={C.accent}>{money(cost(t))}</text></g>)}
+        </svg>
+      </div>
+      {bullets([
+        <>BigQuery charges for the <b>data a query reads</b>, not for the number of queries.</>,
+        <>A dashboard reads only the columns and tables it needs, rarely the whole warehouse.</>,
+        <>With scheduled refresh, Power BI reads BigQuery <b>only when it refreshes</b>; viewing and filtering the dashboard adds nothing.</>,
+        <>Worst case: {refreshes} refreshes a day (Power BI Pro’s limit), each reading all {F.hhcStorage.label}, is about <b>{worst} GB a month</b>, under {Math.ceil(worst / 10)}% of the free {F.bqFreeQuery.label}.</>,
+      ])}
+    </div>
+  )
+  const tab = (on, n, l) => (
+    <span className="mono" style={{ fontSize: 21, padding: '8px 18px', borderRadius: 20, border: `2px solid ${on ? C.ink : 'rgba(0,0,0,.2)'}`, background: on ? C.ink : 'none', color: on ? C.paper : C.ink, opacity: on ? 1 : .55, transition: 'all .5s ease' }}>{n} · {l}</span>
   )
   return (
-    <Frame s={s} theme="light" window="Per month · Google states limits in binary units (10 GiB ≈ 10.7 GB, 1 TiB ≈ 1.1 TB)" sources={['bqPricing', 'bqConsole']}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 100, height: '100%' }}>
-        <div style={panel}>
-          <div className="kicker" style={{ display: 'flex', gap: 14, alignItems: 'center' }}><Icon name="db" size={34} color={ENTITY.bigquery} />Storage · data kept in BigQuery</div>
-          <div style={{ display: 'flex', gap: 70, marginTop: 30 }}>
-            {big(F.hhcStorage.label, 'HHC stores today', ENTITY.bigquery)}
-            {big(F.bqFreeStorage.label, 'free every month', C.ink)}
-          </div>
-          <svg width={MW + 40} height="190" viewBox={`-10 -70 ${MW + 40} 190`} style={{ marginTop: 50, overflow: 'visible' }}>
-            <rect x="0" y="0" width={MW} height="56" rx="6" fill="none" stroke={ENTITY.bigquery} strokeWidth="2.5" />
-            <rect x="0" y="0" width={Math.max(mx(used), 8)} height="56" rx="6" fill={ENTITY.bigquery} />
-            <path d={`M${Math.max(mx(used), 8) / 2} -8 L${Math.max(mx(used), 8) / 2} -40 L40 -40`} fill="none" stroke={C.ink} strokeWidth="2" />
-            <text x="52" y="-32" fontSize="23" fontWeight="600">HHC: {F.hhcStorage.label} = {(used / free * 100).toFixed(1)}% of the free allowance</text>
-            {[0, 2, 4, 6, 8, 10].map((t) => <text key={t} x={mx(t)} y="92" textAnchor="middle" fontSize="20" className="t-mono" opacity=".55">{t} GB</text>)}
-          </svg>
-          <div style={{ marginTop: 22, fontSize: 24, lineHeight: 1.35, borderTop: '1px solid rgba(0,0,0,.15)', paddingTop: 18 }}>
-            HHC could store about <b>{Math.floor(free / used)}×</b> today’s data and still pay $0. Beyond {F.bqFreeStorage.label}, storage costs about {F.bqStorageOver.label} per GB a month.
+    <Frame s={s} theme="light" window="Per month · Google states limits in binary units (10 GiB ≈ 10.7 GB, 1 TiB ≈ 1.1 TB)" sources={['bqPricing', 'bqConsole', 'pbiLicensing']}>
+      {print ? (
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, height: '100%' }}>
+          <div style={{ zoom: .49 }}>{storage}</div><div style={{ zoom: .49 }}>{queries}</div>
+        </div>
+      ) : (
+        <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+          <div style={{ display: 'flex', gap: 14 }}>{tab(!q, 1, 'Storage: data kept in BigQuery')}{tab(q, 2, 'Queries: data read each month')}</div>
+          <div style={{ flex: 1, overflow: 'hidden', marginTop: 10 }}>
+            <div style={{ display: 'flex', width: 1696 * 2 + 120, gap: 120, height: '100%', transform: `translateX(${q ? -(1696 + 120) : 0}px)`, transition: 'transform .8s cubic-bezier(.65,0,.35,1)' }}>
+              {storage}{queries}
+            </div>
           </div>
         </div>
-        <div style={panel}>
-          <div className="kicker" style={{ display: 'flex', gap: 14, alignItems: 'center' }}><Icon name="search" size={34} color={C.accent} />Queries · data read each month</div>
-          <div style={{ display: 'flex', gap: 70, marginTop: 30 }}>
-            {big(F.bqFreeQuery.label, 'free every month', C.ink)}
-            {big(F.bqQueryOver.label, 'per extra TB after that', C.accent)}
-          </div>
-          <svg width={W + 120} height={H + 100} viewBox={`-80 -30 ${W + 120} ${H + 100}`} style={{ marginTop: 18, overflow: 'visible' }}>
-            {[0, 10, 20].map((t) => <g key={t}><line x1="0" x2={W} y1={y(t)} y2={y(t)} stroke={C.ink} strokeOpacity=".1" /><text x="-14" y={y(t) + 7} textAnchor="end" fontSize="19" className="t-mono" opacity=".5">${t}</text></g>)}
-            <text x="-14" y="-14" textAnchor="end" fontSize="18" className="t-mono" opacity=".5">bill</text>
-            {[0, 1, 2, 3, 4].map((t) => <text key={t} x={x(t)} y={H + 32} textAnchor="middle" fontSize="19" className="t-mono" opacity=".5">{t} TB</text>)}
-            <text x={W} y={H + 66} textAnchor="end" fontSize="19" className="t-mono" opacity=".5">data read by queries per month →</text>
-            <line x1="0" y1={y(0)} x2={x(1)} y2={y(0)} stroke={ENTITY.bigquery} strokeWidth="9" strokeLinecap="round" />
-            <text x={x(.5)} y={y(0) - 20} textAnchor="middle" fontSize="22" fontWeight="600" fill={ENTITY.bigquery}>free</text>
-            <line x1={x(1)} y1={y(0)} x2={x(4)} y2={y(cost(4))} stroke={C.accent} strokeWidth="4" />
-            {[2, 3, 4].map((t) => <g key={t}><circle cx={x(t)} cy={y(cost(t))} r="8" fill={C.accent} /><text x={x(t) - 14} y={y(cost(t)) - 16} textAnchor="end" fontSize="22" fontWeight="600" fill={C.accent}>{money(cost(t))}</text></g>)}
-          </svg>
-          <div style={{ marginTop: 22, fontSize: 24, lineHeight: 1.35, borderTop: '1px solid rgba(0,0,0,.15)', paddingTop: 18 }}>
-            Reading all of HHC’s data once scans {F.hhcStorage.label}, so passing {F.bqFreeQuery.label} would take over <b>{fmt(reads)}</b> full reads a month.
-          </div>
-        </div>
-      </div>
+      )}
     </Frame>
   )
 }
