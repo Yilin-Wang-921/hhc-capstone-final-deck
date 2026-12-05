@@ -355,7 +355,7 @@ export function Client({ s }) {
       <div style={{ maxWidth: 1000, display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'center' }}>
         <div className="disp" style={{ fontSize: 52, fontWeight: 600, lineHeight: 1.1 }}>{facts.meta.client}</div>
         <div style={{ fontSize: 26, opacity: .78, marginTop: 18, maxWidth: 900 }}>{cl.mission}</div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 28, marginTop: 50, maxWidth: 820 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '220px 320px 220px', gap: 40, marginTop: 50 }}>
           {[[String(cl.founded), 'founded'], ['Smithsonian', 'affiliate'], ['3', 'sites']].map(([n, l]) => (
             <div key={l} style={{ borderTop: `3px solid ${C.accentSoft}`, paddingTop: 16 }}>
               <div className="hero" style={{ fontSize: n.length > 6 ? 44 : 64, lineHeight: 1.05, height: 68, display: 'flex', alignItems: 'flex-end' }}>{n}</div>
