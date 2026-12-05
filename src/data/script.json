@@ -271,22 +271,13 @@
       "script": "Looker Studio is free, so why pay for Power BI? {{pbiYear1}} a year for ten users, which is {{pbiMonthly}}, buys a better fit for HHC. Most of HHC's main applications already run on Microsoft, so reports sit alongside them. Staff sign in with the Microsoft accounts they already use, with no new Google accounts or training. HHC's IT team knows Microsoft far better than Google, so it can support the tool in-house. And one data model lets a single page filter by site, so {{lookerPages}} pages become {{pbiPages}}. All of that is about {{pbiShareOpex}} of HHC's operating budget."
     },
     {
-      "id": "vspbi",
+      "id": "vstools",
       "section": "choice",
       "presenter": "shentong",
-      "seconds": 25,
-      "steps": 0,
+      "seconds": 50,
+      "steps": 1,
       "headline": "Power BI vs. Looker Studio",
-      "script": "From a staff member's point of view, Power BI meets seven of eight criteria. It uses the Microsoft sign-in staff already have, loads quickly, and fits on {{pbiPages}} pages. It is new, but it looks and calculates like Excel, and it can email reports on a schedule. The trade-off is cost: {{pbiYear1}} a year, and subscriptions reach only Pro users."
-    },
-    {
-      "id": "vslooker",
-      "section": "choice",
-      "presenter": "shentong",
-      "seconds": 25,
-      "steps": 0,
-      "headline": "Power BI vs. Looker Studio",
-      "script": "Looker Studio is free, and staff already view today's report there. But every viewer needs a Google sign-in, pages load slowly, and without a data model the report repeats for each site. It only emails scheduled PDFs, and staff would need training for a Google environment. So it stays our free fallback on the same warehouse."
+      "script": "Both options sit on BigQuery; here they are from a staff member's point of view. Power BI meets seven of eight criteria: the Microsoft sign-in staff already have, quick pages, and just {{pbiPages}} of them. It is new, but it works like Excel, and it emails reports on a schedule. The trade-off is {{pbiYear1}} a year, and subscriptions reach only Pro users. (Click.) Looker Studio is free and familiar, but every viewer needs a Google sign-in, pages load slowly, and without a data model the report repeats for each site. It only emails PDFs, and staff would need training for Google. So it stays our free fallback."
     },
     {
       "id": "search",

@@ -262,22 +262,21 @@ const VS_ROWS = [
   ['layers', 'Long-term flexibility', [true, 'Data model, DAX measures, room to grow'], [false, 'No data model; tables blended by hand']],
   ['dollar', 'Year-one cost', [false, `${F.pbiYear1.label} for ${F.pbiUsers.label} users`], [true, '$0']],
 ]
-function VsTool({ s, tool }) {
+function vsPanel(tool) {
   const pbi = tool === 'pbi'
   const col = pbi ? ENTITY.powerbi : ENTITY.looker
-  const name = pbi ? 'Power BI' : 'Looker Studio'
   const rows = VS_ROWS.map(([i, k, a, b]) => [i, k, ...(pbi ? a : b)])
   const met = rows.filter((r) => r[2]).length
   return (
-    <Frame s={s} theme="light" window="End-user view · both tools read the same BigQuery tables" sources={pbi ? ['review', 'pbiRate', 'pbiLicensing'] : ['review', 'looker', 'research']}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
-        <span className="disp" style={{ fontSize: 44, fontWeight: 600, padding: '10px 30px', background: col, color: '#fff', borderRadius: 6 }}>{name}</span>
-        <span className="mono" style={{ fontSize: 22, opacity: .6 }}>{pbi ? '1' : '2'} of 2 · {pbi ? 'recommended' : 'free fallback'}</span>
+    <div style={{ width: 1696, flex: 'none' }}>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 28 }}>
+        <span className="disp" style={{ fontSize: 40, fontWeight: 600, color: col }}>{pbi ? 'Power BI' : 'Looker Studio'}</span>
+        <span className="mono" style={{ fontSize: 22, opacity: .6 }}>{pbi ? 'recommended' : 'free fallback'}</span>
         <span style={{ marginLeft: 'auto', fontSize: 26 }}><b className="disp" style={{ fontSize: 40, color: col }}>{met} of {rows.length}</b> <span style={{ opacity: .7 }}>criteria met</span></span>
       </div>
-      <div style={{ marginTop: 30, display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 70 }}>
+      <div style={{ marginTop: 16, display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 70 }}>
         {rows.map(([i, k, ok, v]) => (
-          <div key={k} style={{ display: 'grid', gridTemplateColumns: '48px 1fr 40px', gap: 20, alignItems: 'center', padding: '20px 0', borderTop: '1px solid rgba(0,0,0,.14)' }}>
+          <div key={k} style={{ display: 'grid', gridTemplateColumns: '48px 1fr 40px', gap: 20, alignItems: 'center', padding: '18px 0', borderTop: '1px solid rgba(0,0,0,.14)' }}>
             <Icon name={i} size={36} color={C.ink} style={{ opacity: .55 }} />
             <div>
               <div className="mono" style={{ fontSize: 19, opacity: .6, textTransform: 'uppercase', letterSpacing: '.04em' }}>{k}</div>
@@ -287,17 +286,43 @@ function VsTool({ s, tool }) {
           </div>
         ))}
       </div>
-      <div style={{ marginTop: 26, fontSize: 23, opacity: .8, display: 'flex', gap: 14, alignItems: 'center' }}>
+      <div style={{ marginTop: 22, fontSize: 23, opacity: .8, display: 'flex', gap: 14, alignItems: 'center' }}>
         <Icon name={pbi ? 'lock' : 'refresh'} size={30} color={col} />
         {pbi
           ? 'Licensing: subscriptions reach Pro users. For staff without Pro, a Pro user can export a PDF by hand; automatic PDFs need Premium or Fabric capacity.'
           : 'Kept as the free fallback: it can read the same BigQuery tables, so HHC is not locked in.'}
       </div>
+    </div>
+  )
+}
+export function VsTools({ s }) {
+  const { step, print } = useContext(StepCtx)
+  const lk = step >= 1
+  const tab = (on, col, name) => (
+    <span className="disp" style={{ fontSize: 28, fontWeight: 600, padding: '10px 26px', borderRadius: 6, border: `2px solid ${on ? col : 'rgba(0,0,0,.2)'}`, background: on ? col : 'none', color: on ? '#fff' : C.ink, opacity: on ? 1 : .5, transition: 'all .5s ease' }}>{name}</span>
+  )
+  return (
+    <Frame s={s} theme="light" window="End-user view · both tools read the same BigQuery tables" sources={['review', 'pbiRate', 'pbiLicensing', 'looker']}>
+      {print ? (
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40 }}>
+          <div style={{ zoom: .47 }}>{vsPanel('pbi')}</div><div style={{ zoom: .47 }}>{vsPanel('looker')}</div>
+        </div>
+      ) : (
+        <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+          <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+            <span className="mono" style={{ fontSize: 22, opacity: .6, marginRight: 6 }}>BigQuery +</span>
+            {tab(!lk, ENTITY.powerbi, 'Power BI')}{tab(lk, ENTITY.looker, 'Looker Studio')}
+          </div>
+          <div style={{ flex: 1, overflow: 'hidden', marginTop: 24 }}>
+            <div style={{ display: 'flex', gap: 120, width: 1696 * 2 + 120, transform: `translateX(${lk ? -(1696 + 120) : 0}px)`, transition: 'transform .8s cubic-bezier(.65,0,.35,1)' }}>
+              {vsPanel('pbi')}{vsPanel('looker')}
+            </div>
+          </div>
+        </div>
+      )}
     </Frame>
   )
 }
-export const VsPBI = ({ s }) => <VsTool s={s} tool="pbi" />
-export const VsLooker = ({ s }) => <VsTool s={s} tool="looker" />
 
 // ---------- search: tool × warehouse matrix ----------
 export function Search({ s }) {
