@@ -314,7 +314,7 @@
       "seconds": 55,
       "steps": 3,
       "headline": "Architecture",
-      "script": "Data now flows from six sources into one BigQuery warehouse; only the convention-center events are still typed in by hand. It moves through three layers: raw data as it arrives, a cleaned staging layer, and report-ready marts. Both Power BI and Looker Studio read only the marts."
+      "script": "Data now flows from six sources into one BigQuery warehouse; only the convention-center events are still entered by hand. It moves through three layers: raw data as it arrives, a cleaned staging layer, and report-ready marts. Both Power BI and Looker Studio read only the marts."
     },
     {
       "id": "timeline",
@@ -377,7 +377,7 @@
       "seconds": 40,
       "steps": 0,
       "headline": "Source status",
-      "script": "Google Analytics, weather and Google Ads are live. ACME is connected through its sandbox API, so its check-ins are test data. Shopify, which covers online and in-store sales, still uses mock data. And convention-center events come from the center's website, but they are typed in by hand, because we found no way to pull them automatically. Yilin will now show the Power BI dashboard."
+      "script": "Google Analytics, weather and Google Ads are live. ACME is connected through its sandbox API, so its check-ins are test data. Shopify, which covers online and in-store sales, still uses mock data. And convention-center events come from the center's website, but they are entered by hand, because we found no way to pull them automatically. Yilin will now show the Power BI dashboard."
     },
     {
       "id": "div-dash",
@@ -450,7 +450,7 @@
       "seconds": 25,
       "steps": 1,
       "headline": "Before and after",
-      "script": "Before, Monday meant four manual steps across Sheets, Excel, ACME and Looker Studio. After, the data refreshes on a schedule, with only convention events still typed in, and staff open a dashboard that is already up to date."
+      "script": "Before, Monday meant four manual steps across Sheets, Excel, ACME and Looker Studio. After, the data refreshes on a schedule, with only convention events still entered by hand, and staff open a dashboard that is already up to date."
     },
     {
       "id": "takeaways",

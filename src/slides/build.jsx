@@ -4,7 +4,7 @@ import { F, facts, C, ENTITY } from '../data/index.js'
 
 // ---------- architecture ----------
 export function Architecture({ s }) {
-  const src = [['ticket', 'ACME'], ['globe', 'Google Analytics'], ['megaphone', 'Google Ads'], ['cart', 'Shopify'], ['sun', 'Weather'], ['calendar', 'Convention center', 'typed in by hand']]
+  const src = [['ticket', 'ACME'], ['globe', 'Google Analytics'], ['megaphone', 'Google Ads'], ['cart', 'Shopify'], ['sun', 'Weather'], ['calendar', 'Convention center', 'entered by hand']]
   const layers = [['raw', 'Raw', 'as it arrives'], ['stg', 'Staging', 'cleaned & typed'], ['mart', 'Marts', 'report-ready']]
   return (
     <Frame s={s} theme="dark" window="Prototype architecture, Dec 2026" sources={['buildLog', 'report']}>
@@ -295,9 +295,9 @@ export function Status({ s }) {
     ['megaphone', 'Google Ads', 'live', `${F.adsCampaigns.label} campaigns`],
     ['ticket', 'ACME', 'sandbox', `${F.acmeCheckins.label} test check-ins from the sandbox API`],
     ['cart', 'Shopify', 'mock', 'online and in-store sales; waiting on store credentials'],
-    ['calendar', 'Convention center', 'manual', 'events copied from pittsburghcc.com/events; no API found yet'],
+    ['calendar', 'Convention center', 'manual', 'events copied from pittsburghcc.com/events; no API found'],
   ]
-  const tag = { live: 'Live', sandbox: 'Sandbox API', mock: 'Mock data', manual: 'Typed in by hand' }
+  const tag = { live: 'Live', sandbox: 'Sandbox API', mock: 'Mock data', manual: 'Entered by hand' }
   return (
     <Frame s={s} theme="dark" window="Status as of Dec 6, 2026" sources={['buildLog', 'report']}>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gridTemplateRows: '1fr 1fr', gap: 26, height: '100%', paddingBottom: 40 }}>

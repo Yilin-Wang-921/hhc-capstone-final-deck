@@ -89,7 +89,7 @@ export function BeforeAfter({ s }) {
         <R at={1}>
           <div className="kicker">After</div>
           <div style={{ marginTop: 28, background: C.accent, borderRadius: 6, padding: 50, height: 'calc(100% - 60px)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-            <div style={{ display: 'flex', gap: 20, alignItems: 'center', fontSize: 26, opacity: .9 }}><Icon name="clock" size={40} /> Data refreshes on a schedule; only convention events are typed in</div>
+            <div style={{ display: 'flex', gap: 20, alignItems: 'center', fontSize: 26, opacity: .9 }}><Icon name="clock" size={40} /> Data refreshes on a schedule; only convention events are entered by hand</div>
             <div>
               <Icon name="chart" size={90} />
               <div className="disp" style={{ fontSize: 58, fontWeight: 600, marginTop: 20, lineHeight: 1.08 }}>Open the dashboard.</div>
@@ -180,7 +180,7 @@ export function Limitations({ s }) {
     ['cart', 'Shopify is mock data', 'Online and in-store sales are simulated until a live store connection is set up.'],
     ['ticket', 'ACME uses a sandbox API', 'Check-ins come from ACME’s test environment, not live production data.'],
     ['map', 'ArcGIS map is manual', 'The monthly zip-code map is still built by hand.'],
-    ['calendar', 'Convention events are manual', 'Typed in by hand from pittsburghcc.com/events; we found no API to pull them automatically.'],
+    ['calendar', 'Convention events are manual', 'Entered by hand from pittsburghcc.com/events; we found no API to pull them automatically.'],
     ['dollar', 'Billing is not in HHC’s name yet', 'BigQuery billing runs on a team member’s credit card and needs to move to an HHC account.'],
   ]
   return (
@@ -205,7 +205,7 @@ export function Recs({ s }) {
     ['chart', 'Adopt Power BI', `${F.pbiRate.label} per person per year; Looker Studio stays a free fallback on the same warehouse.`],
   ]
   return (
-    <Frame s={s} theme="dark" window="Recommended next 90 days" sources={['research', 'bqPricing', 'pbiRate', 'report']}>
+    <Frame s={s} theme="dark" window="Recommended next 90 days" sources={['report', 'bqPricing', 'pbiRate']}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 0, height: '100%', justifyContent: 'center' }}>
         {it.map(([i, t, d], k) => (
           <R at={k + 1} key={t} style={{ display: 'grid', gridTemplateColumns: '170px 90px 560px 1fr', alignItems: 'center', padding: '34px 0', borderTop: '1px solid rgba(255,255,255,.15)' }}>
@@ -222,7 +222,7 @@ export function Recs({ s }) {
 
 // ---------- future work: roadmap ----------
 export function Future({ s }) {
-  const it = [['ticket', 'Go live with ACME and Shopify', 'Production connections, a handoff for the next capstone team'], ['map', 'Automate the zip-code map', 'BigQuery → ArcGIS, monthly'], ['calendar', 'Automate convention events', 'Find an API or feed behind pittsburghcc.com/events, typed in by hand today'], ['plus', 'Add more systems', 'Humanitru, Constant Contact, through the same model']]
+  const it = [['ticket', 'Go live with ACME and Shopify', 'Production connections, a handoff for the next capstone team'], ['map', 'Automate the zip-code map', 'BigQuery → ArcGIS, monthly'], ['calendar', 'Automate convention events', 'Find an API or feed behind pittsburghcc.com/events, entered by hand today'], ['plus', 'Add more systems', 'Humanitru, Constant Contact, through the same model']]
   return (
     <Frame s={s} theme="light" window="After the project" sources={['buildLog', 'report']}>
       <svg width="1696" height="140" viewBox="0 0 1696 140" style={{ marginTop: 40 }}>
