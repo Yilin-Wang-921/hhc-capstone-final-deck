@@ -200,15 +200,15 @@ export function Limitations({ s }) {
 // ---------- recommendations ----------
 export function Recs({ s }) {
   const it = [
-    ['shield', 'Move billing to HHC', 'Replace the team member’s credit card with an HHC account, plus a budget alert and a daily query limit.'],
-    ['key', 'Move sources to live keys', 'Connect ACME and Shopify with HHC-owned production credentials.'],
+    ['key', 'Move sources to live API keys', 'Connect ACME and Shopify with HHC-owned keys, and find an API key for convention center events.'],
     ['chart', 'Adopt Power BI', `${F.pbiRate.label} per person per year; Looker Studio stays a free fallback on the same warehouse.`],
+    ['shield', 'Move billing to HHC', 'Replace the team member’s credit card with an HHC account, plus a budget alert and a daily query limit.'],
   ]
   return (
     <Frame s={s} theme="dark" window="Recommended next 90 days" sources={['research', 'bqPricing', 'pbiRate']}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 0, height: '100%', justifyContent: 'center' }}>
         {it.map(([i, t, d], k) => (
-          <R at={k + 1} key={t} style={{ display: 'grid', gridTemplateColumns: '170px 90px 560px 1fr', alignItems: 'center', padding: '34px 0', borderTop: '1px solid rgba(255,255,255,.15)' }}>
+          <R at={k + 1} key={t} style={{ display: 'grid', gridTemplateColumns: '170px 90px 700px 1fr', alignItems: 'center', padding: '34px 0', borderTop: '1px solid rgba(255,255,255,.15)' }}>
             <span className="hero" style={{ fontSize: 110, color: C.accentSoft }}>{k + 1}</span>
             <Icon name={i} size={52} />
             <span className="disp" style={{ fontSize: 42, fontWeight: 600 }}>{t}</span>
@@ -222,7 +222,7 @@ export function Recs({ s }) {
 
 // ---------- future work: roadmap ----------
 export function Future({ s }) {
-  const it = [['ticket', 'Go live with ACME and Shopify', 'Production connections, a handoff for the next capstone team'], ['map', 'Automate the zip-code map', 'BigQuery → ArcGIS, monthly'], ['calendar', 'Automate convention events', 'Find an API or feed behind pittsburghcc.com/events, entered by hand today'], ['plus', 'Add more systems', 'Humanitru, Constant Contact, through the same model']]
+  const it = [['ticket', 'Go live with ACME and Shopify', 'Production connections, a handoff for the next capstone team'], ['map', 'Automate the zip-code map', 'BigQuery → ArcGIS, monthly'], ['calendar', 'Automate convention events', 'Load pittsburghcc.com/events by API instead of by hand'], ['plus', 'Add more systems', 'Humanitru, Constant Contact, through the same model']]
   return (
     <Frame s={s} theme="light" window="After the project" sources={['buildLog']}>
       <svg width="1696" height="140" viewBox="0 0 1696 140" style={{ marginTop: 40 }}>
@@ -246,22 +246,23 @@ export function Future({ s }) {
 // ---------- appendix: how the deck was built ----------
 export function Behind({ s }) {
   const it = [
-    ['users', 'Content', 'Written by our team'],
-    ['bulb', 'Design', 'Built with Claude'],
-    ['layers', 'Slides', 'Code, not PowerPoint'],
-    ['refresh', 'Feedback', 'Revised after every review'],
-    ['link', 'Versions', 'Saved on GitHub'],
-    ['globe', 'Sharing', 'Opens from a web link'],
+    ['users', 'Content', 'Written by our team', 'From client meetings, our research and the warehouse we built.'],
+    ['bulb', 'Design', 'Built with Claude', 'We described each slide, Claude wrote the code, and we reviewed it.'],
+    ['layers', 'Slides', 'Code, not PowerPoint', 'Made in React, with click-through steps and interactive charts.'],
+    ['refresh', 'Feedback', 'Revised after every review', 'Each change got a preview link to check before going live.'],
+    ['link', 'Versions', 'Saved on GitHub', 'Over 50 saved versions show who changed what, and can be undone.'],
+    ['globe', 'Sharing', 'Opens from a web link', 'Hosted on Cloudflare, which publishes each update automatically.'],
   ]
   return (
     <Frame s={s} theme="light" headClass="sm">
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 26, height: '100%', alignContent: 'center', paddingBottom: 60 }}>
-        {it.map(([i, k, v]) => (
+        {it.map(([i, k, v, d]) => (
           <div key={k} className="card" style={{ padding: '30px 34px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, opacity: .65 }}>
               <Icon name={i} size={28} color={C.ink} /><span className="mono" style={{ fontSize: 21 }}>{k}</span>
             </div>
             <div className="disp" style={{ fontSize: 30, fontWeight: 600, lineHeight: 1.2, marginTop: 12 }}>{v}</div>
+            <div style={{ fontSize: 24, lineHeight: 1.35, marginTop: 10, opacity: .75 }}>{d}</div>
           </div>
         ))}
       </div>

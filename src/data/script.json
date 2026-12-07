@@ -277,7 +277,7 @@
       "seconds": 50,
       "steps": 1,
       "headline": "Power BI vs. Looker Studio",
-      "script": "Both options sit on BigQuery; here is how they compare for staff. We recommend Power BI. Staff use the Microsoft sign-in they already have, the report goes from {{lookerPages}} pages to {{pbiPages}}, and it should load faster. It is new, but it looks and calculates like Excel, and it can email a dashboard screenshot whenever the data refreshes. The trade-off is cost: {{pbiYear1}} a year for ten users. (Click.) Looker Studio is free, familiar, and can email scheduled PDFs. But every viewer needs a Google sign-in, pages load slowly, staff would need training on Google's environment and reporting, and tables are blended by hand. So it stays as our backup."
+      "script": "Both options sit on BigQuery; here is how they compare for staff. We recommend Power BI. Staff use the Microsoft sign-in they already have, the report goes from {{lookerPages}} pages to {{pbiPages}}, and it loads faster. It is new, but its formulas work much like Excel's, email updates go out automatically, and its data model leaves room to grow. The trade-off is cost: {{pbiYear1}} a year for ten users. (Click.) Looker Studio is free, familiar, and can email scheduled PDFs. But every viewer needs a Google sign-in, pages load slowly, staff would need training on Google's environment and reporting, and tables are blended by hand. So it stays as our backup."
     },
     {
       "id": "search",
@@ -477,7 +477,7 @@
       "seconds": 40,
       "steps": 3,
       "headline": "Recommendations",
-      "script": "First, move BigQuery billing from our team member's card to an HHC account, with a budget alert and a daily query limit so costs stay near zero. Second, connect ACME and Shopify with HHC-owned production credentials. Third, adopt Power BI at {{pbiRate}} per person per year, and keep Looker Studio as the free fallback on the same warehouse."
+      "script": "First, move the sources to live API keys: connect ACME and Shopify with HHC-owned keys, and find one for convention center events, which are entered by hand today. Second, adopt Power BI at {{pbiRate}} per person per year, and keep Looker Studio as the free fallback on the same warehouse. Third, move BigQuery billing from our team member's card to an HHC account, with a budget alert and a daily query limit."
     },
     {
       "id": "future",
@@ -486,7 +486,7 @@
       "seconds": 15,
       "steps": 4,
       "headline": "Future work",
-      "script": "Next, ACME and Shopify can go live, a natural handoff for the next capstone team. HHC can also automate the zip-code map, find an API for convention-center events, and add systems like Humanitru."
+      "script": "Next, ACME and Shopify can go live, a natural handoff for the next capstone team. HHC can also automate the zip-code map, automate convention center events, and add systems like Humanitru."
     },
     {
       "id": "deliverables",

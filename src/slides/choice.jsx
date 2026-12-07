@@ -254,12 +254,12 @@ export function WhyPBI({ s }) {
 const VS_ROWS = [
   // [icon, label, Power BI [ok, text], Looker Studio [ok, text]]; row order = left, right, left, right
   ['key', 'Access', [true, 'Existing Microsoft sign-in'], [false, 'Extra Google sign-in for every viewer']],
-  ['zap', 'Load time', [true, 'Should load faster than Looker Studio'], [false, 'Slow loading, as staff report today']],
+  ['zap', 'Load time', [true, 'Faster than Looker Studio'], [false, 'Slow loading, as staff report today']],
   ['eye', 'Report navigation', [true, `From ${F.lookerPages.value} pages to ${F.pbiPages.value} pages`], [false, `${F.lookerPages.value} pages, many repeated per site`]],
   ['users', 'Familiarity', [true, 'New, but looks and calculates like Excel'], [true, 'Staff already know the current report']],
   ['bulb', 'Training', [true, 'Builds on Excel and Microsoft skills'], [false, 'Training on Google’s environment and reporting']],
-  ['mail', 'Email updates', [true, 'Emails a dashboard screenshot after refreshes'], [true, 'Scheduled PDFs by email']],
-  ['layers', 'Long-term flexibility', [true, 'Shared data model with room to grow'], [false, 'No data model; tables blended by hand']],
+  ['mail', 'Email updates', [true, 'Sent automatically after each refresh'], [true, 'Scheduled PDFs by email']],
+  ['layers', 'Long-term flexibility', [true, 'Data model, Excel-like formulas, room to grow'], [false, 'No data model; tables blended by hand']],
   ['dollar', 'Licensing cost', [false, `${F.pbiYear1.label} a year for ${F.pbiUsers.label} users`], [true, 'Free']],
 ]
 function vsPanel(tool) {
