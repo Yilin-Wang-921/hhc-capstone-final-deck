@@ -255,7 +255,7 @@ export function Behind({ s }) {
   ]
   return (
     <Frame s={s} theme="light" headClass="sm">
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 26 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 26, height: '100%', alignContent: 'center', paddingBottom: 60 }}>
         {it.map(([i, k, v]) => (
           <div key={k} className="card" style={{ padding: '30px 34px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, opacity: .65 }}>

@@ -215,14 +215,14 @@ export function Validation({ s }) {
 }
 
 // ---------- integrity: calendar dot grid ----------
+// Day offsets (from Jul 1, 2019) of the four holidays all sites close: New Year's, Easter, Thanksgiving, Christmas
+const CLOSED_DATES = ['2019-11-28', '2019-12-25', '2020-01-01', '2020-04-12', '2020-11-26', '2020-12-25', '2021-01-01', '2021-04-04', '2021-11-25', '2021-12-25', '2022-01-01', '2022-04-17', '2022-11-24', '2022-12-25', '2023-01-01', '2023-04-09', '2023-11-23', '2023-12-25', '2024-01-01', '2024-03-31', '2024-11-28', '2024-12-25', '2025-01-01', '2025-04-20', '2025-11-27', '2025-12-25', '2026-01-01', '2026-04-05', '2026-11-26', '2026-12-25', '2027-01-01', '2027-03-28', '2027-11-25', '2027-12-25']
 export function Integrity({ s }) {
-  const total = F.calendarDays.value, closed = F.closedDays.value
+  const total = F.calendarDays.value
   const cols = 120, r = 3.4, gap = 8.6
-  // spread closed days evenly for illustration of proportion (positions are illustrative)
-  const closedIdx = new Set(Array.from({ length: closed }, (_, k) => Math.round((k + .5) * (total / closed))))
-  const perYear = Math.round(closed / (total / 365.25))
+  const closedIdx = new Set(CLOSED_DATES.map((d) => Math.round((Date.parse(d) - Date.parse('2019-07-01')) / 864e5)))
   return (
-    <Frame s={s} theme="dark" window={`${F.calendarDays.label}-day calendar, ${F.calendarSpan.label} · one dot per day`} sources={['buildLog', 'review']}>
+    <Frame s={s} theme="dark" window={`${F.calendarDays.label}-day calendar, ${F.calendarSpan.label} · one dot per day`} sources={['buildLog']}>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 520px', gap: 70, height: '100%', alignItems: 'center' }}>
         <div>
           <svg width={cols * gap} height={Math.ceil(total / cols) * gap}>
@@ -231,16 +231,16 @@ export function Integrity({ s }) {
             ))}
           </svg>
           <div className="mono" style={{ display: 'flex', gap: 34, fontSize: 20, marginTop: 20, opacity: .75 }}>
-            <span>● {F.operatingDays.label} operating days</span><span style={{ color: C.accentSoft }}>● {F.closedDays.label} days all three sites were closed (positions illustrative)</span>
+            <span>● {F.operatingDays.label} operating days</span><span style={{ color: C.accentSoft }}>● {F.closedDays.label} holidays when all three sites close</span>
           </div>
           <div style={{ marginTop: 34, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40 }}>
             <div style={{ borderTop: `3px solid ${C.accentSoft}`, paddingTop: 16 }}>
-              <div className="disp" style={{ fontSize: 28, fontWeight: 600 }}>What counts as closed</div>
-              <div style={{ fontSize: 23, opacity: .8, marginTop: 8 }}>A day when every HHC site is shut. {F.closedDays.label} over {F.calendarSpan.label} is about {perYear} a year, in line with HHC’s {perYear} closures in 2026.</div>
+              <div className="disp" style={{ fontSize: 28, fontWeight: 600 }}>Where the {F.closedDays.label} comes from</div>
+              <div style={{ fontSize: 23, opacity: .8, marginTop: 8 }}>8 New Year’s + 8 Easters + 9 Thanksgivings + 9 Christmases. Each date counts once, not once per museum.</div>
             </div>
             <div style={{ borderTop: `3px solid ${C.accentSoft}`, paddingTop: 16 }}>
               <div className="disp" style={{ fontSize: 28, fontWeight: 600 }}>How averages use it</div>
-              <div style={{ fontSize: 23, opacity: .8, marginTop: 8 }}>Check-ins per day = check-ins ÷ operating days. Counting closed days as zero-visitor days would pull averages down.</div>
+              <div style={{ fontSize: 23, opacity: .8, marginTop: 8 }}>Check-ins ÷ operating days, so shared holidays don’t pull averages down. Closures at only one site are not included.</div>
             </div>
           </div>
         </div>
@@ -250,12 +250,12 @@ export function Integrity({ s }) {
             <div style={{ fontSize: 26, marginTop: 10 }}>broken links across <b>{F.refChecks.label}</b> referential checks</div>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            {['Every fact row has a date', 'Every attendance row has a site', 'Closed days excluded from averages'].map((t) => (
+            {['Every fact row has a date', 'Every attendance row has a site', 'Shared holidays excluded from averages'].map((t) => (
               <div key={t} style={{ display: 'flex', gap: 14, alignItems: 'center', fontSize: 24 }}><Icon name="check" size={30} color={C.accentSoft} />{t}</div>
             ))}
           </div>
           <div style={{ fontSize: 24, lineHeight: 1.35, borderTop: '1px solid rgba(255,255,255,.2)', paddingTop: 18 }}>
-            <b>Why it matters:</b> staff can trust site totals and daily averages without re-checking them by hand.
+            <b>Why it matters:</b> holidays don’t distort daily averages, and no one has to remove them by hand.
           </div>
         </div>
       </div>

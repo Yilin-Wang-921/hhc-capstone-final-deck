@@ -358,8 +358,8 @@
       "presenter": "sneha",
       "seconds": 40,
       "steps": 0,
-      "headline": "Checks passed: every record links up, and closed days don't skew averages.",
-      "script": "We ran {{refChecks}} referential checks and found {{orphans}} broken links, so every record ties to a date and a site. The calendar marks the {{closedDays}} days when all three sites are closed, about four a year, in line with HHC's four closures in 2026. Averages divide only by the {{operatingDays}} operating days, so closed days don't pull them down, and staff can trust those numbers without re-checking them."
+      "headline": "Checks passed: every record links up, and holidays don't skew averages.",
+      "script": "We ran {{refChecks}} referential checks and found {{orphans}} broken links, so every record ties to a date and a site. The calendar also marks {{closedDays}} closed days. Those are the four holidays when all three sites close: New Year's, Easter, Thanksgiving and Christmas, from July 2019 through December 2027. Each date counts once, not once per museum, which leaves {{operatingDays}} operating days. Closures at only one site are not included."
     },
     {
       "id": "smallteam",
