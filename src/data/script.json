@@ -240,8 +240,8 @@
       "presenter": "shentong",
       "seconds": 40,
       "steps": 1,
-      "headline": "BigQuery's free tier covers HHC's data, with no grant to renew.",
-      "script": "BigQuery's free tier has two parts. First, storage: {{bqFreeStorage}} free every month. Everything we loaded, about 1.6 million rows, takes just {{hhcStorage}}, so there is a long way to go, and beyond that it is about {{bqStorageOver}} per gigabyte a month. (Click.) Second, queries: {{bqFreeQuery}} of data read free every month, then {{bqQueryOver}} per terabyte. Dashboards read only what they need, and Power BI reads BigQuery only when it refreshes, so even eight refreshes a day stays under seven percent. And unlike Azure's {{azureGrant}} grant, there is nothing to renew."
+      "headline": "BigQuery's free tier covers HHC's current data.",
+      "script": "BigQuery's free tier has two parts. First, storage: {{bqFreeStorage}} free every month. Everything we loaded, about 1.6 million rows, takes just {{hhcStorage}}, so there is a long way to go, and beyond that it is about {{bqStorageOver}} per gigabyte a month. (Click.) Second, queries: {{bqFreeQuery}} of data read free every month, then {{bqQueryOver}} per terabyte. Dashboards read only what they need, and Power BI reads BigQuery only when it refreshes. So the free tier comfortably covers HHC's current data."
     },
     {
       "id": "configs",

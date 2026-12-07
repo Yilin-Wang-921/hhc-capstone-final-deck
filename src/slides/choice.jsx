@@ -118,7 +118,6 @@ export function FreeTier({ s }) {
   const W = 800, H = 230, maxT = 4, maxC = 20
   const x = (v) => (v / maxT) * W, y = (v) => H - (v / maxC) * H
   const cost = (t) => Math.max(0, t - 1) * over
-  const refreshes = 8, worst = Math.round(refreshes * used * 31)
   const q = step >= 1
   const big = (n, l, col) => (
     <div><div className="hero" style={{ fontSize: 80, color: col }}>{n}</div><div style={{ fontSize: 24, opacity: .7, marginTop: 4 }}>{l}</div></div>
@@ -177,7 +176,6 @@ export function FreeTier({ s }) {
         <>BigQuery charges for the <b>data a query reads</b>, not for the number of queries.</>,
         <>A dashboard reads only the columns and tables it needs, rarely the whole warehouse.</>,
         <>With scheduled refresh, Power BI reads BigQuery <b>only when it refreshes</b>; viewing and filtering the dashboard adds nothing.</>,
-        <>Worst case: {refreshes} refreshes a day (Power BI Pro’s limit), each reading all {F.hhcStorage.label}, is about <b>{worst} GB a month</b>, under {Math.ceil(worst / 10)}% of the free {F.bqFreeQuery.label}.</>,
       ])}
     </div>
   )
@@ -185,7 +183,7 @@ export function FreeTier({ s }) {
     <span className="mono" style={{ fontSize: 21, padding: '8px 18px', borderRadius: 20, border: `2px solid ${on ? C.ink : 'rgba(0,0,0,.2)'}`, background: on ? C.ink : 'none', color: on ? C.paper : C.ink, opacity: on ? 1 : .55, transition: 'all .5s ease' }}>{n} · {l}</span>
   )
   return (
-    <Frame s={s} theme="light" window="Per month · Google states limits in binary units (10 GiB ≈ 10.7 GB, 1 TiB ≈ 1.1 TB)" sources={['bqPricing', 'bqConsole', 'pbiLicensing']}>
+    <Frame s={s} theme="light" window="Per month · Google states limits in binary units (10 GiB ≈ 10.7 GB, 1 TiB ≈ 1.1 TB)" sources={['bqPricing', 'bqConsole']}>
       {print ? (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, height: '100%' }}>
           <div style={{ zoom: .47 }}>{storage}</div><div style={{ zoom: .47 }}>{queries}</div>
