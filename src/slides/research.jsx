@@ -229,7 +229,7 @@ export function Peers({ s }) {
         <R at={1} style={{ display: 'flex', flexDirection: 'column' }}>
           <div className="kicker">The peer museum that replied</div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, marginTop: 30 }}>
-            {[[F.aampStaff.label, 'staff'], [F.aampTechCost.label, 'per year on systems'], ['0', 'IT department'], ['0', 'data warehouse']].map(([n, l]) => (
+            {[[F.aampStaff.label, 'staff for entire museum'], [F.aampTechCost.label, 'per year on all systems'], ['0', 'IT department'], ['0', 'data warehouse']].map(([n, l]) => (
               <div key={l} className="card" style={{ padding: 30 }}>
                 <div className="hero" style={{ fontSize: 76 }}>{n}</div>
                 <div style={{ fontSize: 24, opacity: .7, marginTop: 10 }}>{l}</div>

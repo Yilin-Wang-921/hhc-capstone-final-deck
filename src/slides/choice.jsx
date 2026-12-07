@@ -250,45 +250,43 @@ export function WhyPBI({ s }) {
   )
 }
 
-// ---------- Power BI vs. Looker Studio: one slide per tool, end-user criteria ----------
+// ---------- Power BI vs. Looker Studio: one slide, two views; same label positions in both ----------
 const VS_ROWS = [
-  // [icon, criterion, Power BI [ok, text], Looker Studio [ok, text]]
-  ['key', 'Ease of access', [true, 'Existing Microsoft sign-in'], [false, 'Extra Google sign-in for every viewer']],
-  ['zap', 'Usability', [true, 'Imported model loads quickly'], [false, 'Slow loading, as staff report today']],
-  ['eye', 'Readability', [true, `${F.pbiPages.value} pages with site and period selectors`], [false, `${F.lookerPages.value} pages, many repeated per site`]],
-  ['users', 'Familiarity', [true, 'New, but looks and calculates like Excel'], [true, 'Staff already view today’s report']],
-  ['bulb', 'Training', [true, 'Builds on Excel and Microsoft skills'], [false, 'Training for a new Google environment']],
-  ['mail', 'Automation', [true, 'Scheduled email subscriptions'], [false, 'Scheduled PDF emails only, no alerts']],
-  ['layers', 'Long-term flexibility', [true, 'Data model, DAX measures, room to grow'], [false, 'No data model; tables blended by hand']],
-  ['dollar', 'Cost · trade-off, not a criterion', [null, `${F.pbiYear1.label} a year for ${F.pbiUsers.label} users: low, not free`], [null, '$0, free']],
+  // [icon, label, Power BI text, Looker Studio text, highlight]; row order = left, right, left, right
+  ['key', 'Access', 'Staff can use their existing Microsoft sign-in', 'The current report requires a separate Google sign-in'],
+  ['zap', 'Load time', 'The report loads quickly with data imported from BigQuery', 'Staff report slow load times with the current report'],
+  ['eye', 'Report navigation', <><b>Five pages</b> let staff filter by site and reporting period</>, <>The current report spans <b>{F.lookerPages.value} pages</b>, with similar views repeated by site</>, true],
+  ['users', 'Familiarity', 'The layout will feel familiar to Excel users', 'Staff already know how to navigate the current report'],
+  ['bulb', 'Training', 'Staff can build on the Excel skills they already use', 'Report editors may need training in Google’s reporting tools'],
+  ['mail', 'Email updates', 'Staff with Power BI Pro can subscribe to report updates by email', 'The current setup sends scheduled PDFs by email'],
+  ['layers', 'Future reporting needs', 'Editors can reuse the same calculations as they add reports', 'Editors combine tables manually in the current report'],
+  ['dollar', 'Licensing cost', `Estimated at ${F.pbiYear1.label} per year for ${F.pbiUsers.label} users`, 'No license fee for the current setup'],
 ]
 function vsPanel(tool) {
   const pbi = tool === 'pbi'
   const col = pbi ? ENTITY.powerbi : ENTITY.looker
-  const rows = VS_ROWS.map(([i, k, a, b]) => [i, k, ...(pbi ? a : b)])
   return (
     <div style={{ width: 1696, flex: 'none' }}>
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: 28 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
         <span className="disp" style={{ fontSize: 40, fontWeight: 600, color: col }}>{pbi ? 'Power BI' : 'Looker Studio'}</span>
-        <span className="mono" style={{ fontSize: 22, opacity: .6 }}>{pbi ? 'recommended' : 'free fallback'}</span>
+        <span style={{ fontSize: 24, fontWeight: 600, padding: '4px 16px', borderRadius: 6, border: `2px solid ${col}`, background: pbi ? col : 'none', color: pbi ? C.ink : col }}>{pbi ? 'Recommended for HHC' : 'HHC’s current tool and backup option'}</span>
       </div>
-      <div style={{ marginTop: 16, display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 70 }}>
-        {rows.map(([i, k, ok, v]) => (
-          <div key={k} style={{ display: 'grid', gridTemplateColumns: '48px 1fr 40px', gap: 20, alignItems: 'center', padding: '18px 0', borderTop: '1px solid rgba(0,0,0,.14)' }}>
+      <div style={{ marginTop: 14, display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 60, gridAutoRows: 114 }}>
+        {VS_ROWS.map(([i, k, a, b, hi]) => (
+          <div key={k} style={{ display: 'grid', gridTemplateColumns: '44px 1fr', gap: 20, alignItems: 'center', padding: '0 16px', borderTop: '1px solid rgba(0,0,0,.14)', background: hi ? `${col}2e` : 'none', boxShadow: hi ? `inset 6px 0 0 ${col}` : 'none' }}>
             <Icon name={i} size={36} color={C.ink} style={{ opacity: .55 }} />
             <div>
-              <div className="mono" style={{ fontSize: 19, opacity: .6, textTransform: 'uppercase', letterSpacing: '.04em' }}>{k}</div>
-              <div className="disp" style={{ fontSize: 29, fontWeight: ok === null ? 400 : 600, marginTop: 4, color: ok === false ? C.accent : C.ink }}>{v}</div>
+              <div className="mono" style={{ fontSize: 20, opacity: .65 }}>{k}</div>
+              <div style={{ fontSize: 26, lineHeight: 1.25, marginTop: 4 }}>{pbi ? a : b}</div>
             </div>
-            {ok === null ? <span /> : <Icon name={ok ? 'check' : 'alert'} size={36} stroke={2.2} color={ok ? col : C.accent} />}
           </div>
         ))}
       </div>
-      <div style={{ marginTop: 22, fontSize: 23, opacity: .8, display: 'flex', gap: 14, alignItems: 'center' }}>
-        <Icon name={pbi ? 'lock' : 'refresh'} size={30} color={col} />
+      <div style={{ marginTop: 16, fontSize: 23, opacity: .8, display: 'flex', gap: 14, alignItems: 'center' }}>
+        <Icon name={pbi ? 'mail' : 'refresh'} size={30} color={col} />
         {pbi
-          ? 'Licensing: subscriptions reach Pro users. For staff without Pro, a Pro user can export a PDF by hand; automatic PDFs need Premium or Fabric capacity.'
-          : 'Kept as the free fallback: it can read the same BigQuery tables, so HHC is not locked in.'}
+          ? 'For staff without Pro, a Pro user can export and share a PDF. Automatic PDF delivery depends on licensing.'
+          : 'Both tools use the same BigQuery tables, so HHC can keep Looker Studio available as a backup.'}
       </div>
     </div>
   )
@@ -296,8 +294,9 @@ function vsPanel(tool) {
 export function VsTools({ s }) {
   const { step, print } = useContext(StepCtx)
   const lk = step >= 1
-  const tab = (on, col, name) => (
-    <span className="disp" style={{ fontSize: 28, fontWeight: 600, padding: '10px 26px', borderRadius: 6, border: `2px solid ${on ? col : 'rgba(0,0,0,.2)'}`, background: on ? col : 'none', color: on ? '#fff' : C.ink, opacity: on ? 1 : .5, transition: 'all .5s ease' }}>{name}</span>
+  const pick = (n) => /^#\/\d/.test(location.hash) && (location.hash = `#/${slideNo(s.id)}${n ? '/' + n : ''}`)
+  const tab = (on, col, name, n) => (
+    <button className="disp" onClick={(e) => { e.currentTarget.blur(); pick(n) }} style={{ cursor: 'pointer', fontSize: 28, fontWeight: 600, padding: '10px 26px', borderRadius: 6, border: `2px solid ${on ? col : 'rgba(0,0,0,.2)'}`, background: on ? col : 'none', color: on ? '#fff' : C.ink, opacity: on ? 1 : .5, transition: 'all .5s ease' }}>{name}</button>
   )
   return (
     <Frame s={s} theme="light" window="End-user view · both tools read the same BigQuery tables" sources={['review', 'pbiRate', 'pbiLicensing', 'looker']}>
@@ -309,7 +308,7 @@ export function VsTools({ s }) {
         <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
           <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
             <span className="mono" style={{ fontSize: 22, opacity: .6, marginRight: 6 }}>BigQuery +</span>
-            {tab(!lk, ENTITY.powerbi, 'Power BI')}{tab(lk, ENTITY.looker, 'Looker Studio')}
+            {tab(!lk, ENTITY.powerbi, 'Power BI', 0)}{tab(lk, ENTITY.looker, 'Looker Studio', 1)}
           </div>
           <div style={{ flex: 1, overflow: 'hidden', marginTop: 24 }}>
             <div style={{ display: 'flex', gap: 120, width: 1696 * 2 + 120, transform: `translateX(${lk ? -(1696 + 120) : 0}px)`, transition: 'transform .8s cubic-bezier(.65,0,.35,1)' }}>
