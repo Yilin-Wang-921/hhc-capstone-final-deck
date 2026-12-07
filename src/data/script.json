@@ -268,7 +268,7 @@
       "seconds": 65,
       "steps": 4,
       "headline": "Why Power BI is worth $504 a year",
-      "script": "Looker Studio is free, so why pay for Power BI? {{pbiYear1}} a year for ten users, which is {{pbiMonthly}}, buys a better fit for HHC. Most of HHC's main applications already run on Microsoft, so reports sit alongside them. Staff sign in with the Microsoft accounts they already use, with no new Google accounts or training. HHC's IT team knows Microsoft far better than Google, so it can support the tool in-house. And one data model lets a single page filter by site, so {{lookerPages}} pages become {{pbiPages}}. All of that is about {{pbiShareOpex}} of HHC's operating budget."
+      "script": "Looker Studio is free, so why pay for Power BI? {{pbiYear1}} a year for ten users, which is {{pbiMonthly}}, buys a better fit for HHC. HHC's primary applications already run on Microsoft, so reports sit alongside them. Staff sign in with the Microsoft accounts they already use, with no new Google accounts or training. HHC's IT team has its own Microsoft administrators, so it has more resources to maintain the reports in-house. And one data model lets a single page filter by site, so {{lookerPages}} pages become {{pbiPages}}. All of that is about {{pbiShareOpex}} of HHC's operating budget."
     },
     {
       "id": "vstools",

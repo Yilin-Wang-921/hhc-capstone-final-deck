@@ -207,9 +207,9 @@ export function FreeTier({ s }) {
 // ---------- why pay for Power BI: the case ----------
 export function WhyPBI({ s }) {
   const rows = [
-    { i: 'building', t: 'Fits HHC’s Microsoft setup', d: 'Most of HHC’s main applications already run on Microsoft, so reports sit alongside them.', vs: 'Looker Studio: a separate Google environment' },
+    { i: 'building', t: 'Fits HHC’s Microsoft setup', d: 'HHC’s primary applications already run on Microsoft.', vs: 'Looker Studio: a separate Google environment' },
     { i: 'key', t: 'No new sign-ins or training', d: 'Staff open reports with the Microsoft accounts they already use every day.', vs: 'Looker Studio: a Google account and training for every viewer' },
-    { i: 'users', t: 'Supported in-house', d: 'HHC’s IT team knows Microsoft far better than Google, so it can maintain this itself.', vs: 'Looker Studio: less in-house expertise to support it' },
+    { i: 'users', t: 'Supported in-house', d: 'HHC’s IT team has Microsoft administrators and more resources to maintain it.', vs: 'Looker Studio: fewer in-house resources to maintain it' },
     { i: 'layers', t: 'One model covers every site', d: `A shared data model lets one page filter by site: ${F.lookerPages.value} pages become ${F.pbiPages.value}.`, vs: 'Looker Studio today: one copy of the report per site' },
   ]
   return (
