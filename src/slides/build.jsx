@@ -272,6 +272,40 @@ export function SmallTeam({ s }) {
   )
 }
 
+// ---------- handoff: deliverables + support ----------
+export function Handoff({ s }) {
+  const items = [
+    ['layers', 'Pipeline overview & build log', 'Architecture, sources, transformations and checks'],
+    ['chart', 'Power BI data model guide', 'Relationships, table grain and report measures'],
+    ['refresh', 'Scheduling guide & refresh runner', 'The weekly pipeline and how to recover a failed step'],
+    ['plug', 'Ingestion & materialization scripts', 'Reload ACME, GA4, weather and the sheets'],
+    ['shield', 'Build, audit & DDL export scripts', 'Rebuild and re-verify the warehouse'],
+    ['sheet', 'Final report & presentation', 'Results, known limits and transition priorities'],
+  ]
+  return (
+    <Frame s={s} theme="dark" window="Transition handoff package" sources={['buildLog']}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 430px', gap: 54, height: '100%' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 20, alignContent: 'center' }}>
+          {items.map(([i, t, d]) => (
+            <div key={t} className="card" style={{ display: 'flex', gap: 18, alignItems: 'flex-start', border: '1px solid rgba(255,255,255,.1)', padding: 24 }}>
+              <Icon name={i} size={38} color={C.accentSoft} />
+              <div>
+                <div className="disp" style={{ fontSize: 25, fontWeight: 600, lineHeight: 1.15 }}>{t}</div>
+                <div style={{ fontSize: 19, opacity: .65, marginTop: 8, lineHeight: 1.4 }}>{d}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 26, borderLeft: `3px solid ${C.accent}`, paddingLeft: 42 }}>
+          <Icon name="users" size={60} color={C.accentSoft} />
+          <div className="disp" style={{ fontSize: 42, fontWeight: 600, lineHeight: 1.1 }}>Help is a message away</div>
+          <div style={{ fontSize: 24, opacity: .78, lineHeight: 1.5 }}>We stay available through the transition — production credentials, hosted scheduling, report acceptance, and any questions along the way.</div>
+        </div>
+      </div>
+    </Frame>
+  )
+}
+
 // ---------- source status grid ----------
 export function Status({ s }) {
   const src = [

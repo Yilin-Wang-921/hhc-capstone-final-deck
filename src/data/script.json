@@ -374,10 +374,19 @@
       "id": "status",
       "section": "build",
       "presenter": "sneha",
-      "seconds": 40,
+      "seconds": 15,
       "steps": 0,
       "headline": "Source status",
-      "script": "Google Analytics, weather, ACME and Google Ads are live. Shopify still uses mock data until HHC shares its store credentials. Yilin will now show the Power BI dashboard."
+      "script": "Four of five sources are live — Google Analytics, weather, ACME and Google Ads. Shopify stays on mock data until HHC shares its store credentials."
+    },
+    {
+      "id": "handoff",
+      "section": "build",
+      "presenter": "sneha",
+      "seconds": 25,
+      "steps": 0,
+      "headline": "What HHC receives at handoff",
+      "script": "Beyond the live warehouse, HHC receives a full handoff package: the pipeline overview and build log, the Power BI model guide, the ingestion and scheduling scripts, and the final report. And we stay available through the transition for setup, credentials and questions. Yilin will now show the Power BI dashboard."
     },
     {
       "id": "div-dash",
