@@ -4,19 +4,20 @@ import { F, facts, C, ENTITY } from '../data/index.js'
 
 // ---------- architecture ----------
 export function Architecture({ s }) {
-  const src = [['ticket', 'ACME'], ['globe', 'Google Analytics'], ['megaphone', 'Google Ads'], ['cart', 'Shopify'], ['sun', 'Weather & events']]
+  const src = [['ticket', 'ACME'], ['globe', 'Google Analytics'], ['megaphone', 'Google Ads'], ['cart', 'Shopify'], ['sun', 'Weather'], ['calendar', 'Convention center', 'typed in by hand']]
   const layers = [['raw', 'Raw', 'as it arrives'], ['stg', 'Staging', 'cleaned & typed'], ['mart', 'Marts', 'report-ready']]
   return (
-    <Frame s={s} theme="dark" window="Prototype architecture, Nov 2026" sources={['buildLog']}>
+    <Frame s={s} theme="dark" window="Prototype architecture, Dec 2026" sources={['buildLog', 'report']}>
       <svg width="1696" height="640" viewBox="0 0 1696 640">
-        {src.map(([i, n], k) => {
-          const y = 20 + k * 120
+        {src.map(([i, n, manual], k) => {
+          const y = 4 + k * 102
           return (
             <g key={n}>
-              <rect x="0" y={y} width="320" height="88" rx="6" fill="#1f1f1f" stroke="rgba(255,255,255,.14)" />
-              <SvgIcon name={i} x={46} y={y + 44} size={34} color="#f1ece4" />
-              <text x="82" y={y + 53} fontSize="26" fill="#f1ece4">{n}</text>
-              <path d={`M320 ${y + 44} C 400 ${y + 44}, 400 300, 470 300`} fill="none" stroke="rgba(255,255,255,.35)" strokeWidth="2" />
+              <rect x="1" y={y} width="319" height="84" rx="6" fill={manual ? 'none' : '#1f1f1f'} stroke={manual ? C.accentSoft : 'rgba(255,255,255,.14)'} strokeWidth={manual ? 2 : 1} strokeDasharray={manual ? '8 6' : undefined} />
+              <SvgIcon name={i} x={46} y={y + 42} size={34} color={manual ? C.accentSoft : '#f1ece4'} />
+              <text x="82" y={manual ? y + 38 : y + 51} fontSize="26" fill="#f1ece4">{n}</text>
+              {manual && <text x="82" y={y + 66} fontSize="20" fill={C.accentSoft}>{manual}</text>}
+              <path d={`M320 ${y + 42} C 400 ${y + 42}, 400 300, 470 300`} fill="none" stroke={manual ? C.accentSoft : 'rgba(255,255,255,.35)'} strokeWidth="2" strokeDasharray={manual ? '8 6' : undefined} />
             </g>
           )
         })}
@@ -291,23 +292,27 @@ export function Status({ s }) {
   const src = [
     ['globe', 'Google Analytics', 'live', `${F.ga4Rows.label} rows`],
     ['sun', 'Weather', 'live', `${F.weatherDays.label} days`],
-    ['ticket', 'ACME', 'sandbox', `${F.acmeCheckins.label} test check-ins from the sandbox API`],
     ['megaphone', 'Google Ads', 'live', `${F.adsCampaigns.label} campaigns`],
+    ['ticket', 'ACME', 'sandbox', `${F.acmeCheckins.label} test check-ins from the sandbox API`],
     ['cart', 'Shopify', 'mock', 'online and in-store sales; waiting on store credentials'],
+    ['calendar', 'Convention center', 'manual', 'events copied from pittsburghcc.com/events; no API found yet'],
   ]
+  const tag = { live: 'Live', sandbox: 'Sandbox API', mock: 'Mock data', manual: 'Typed in by hand' }
   return (
-    <Frame s={s} theme="dark" window="Status as of Nov 25, 2026" sources={['buildLog']}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5,1fr)', gap: 26, height: '100%', paddingBottom: 50 }}>
+    <Frame s={s} theme="dark" window="Status as of Dec 6, 2026" sources={['buildLog', 'report']}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gridTemplateRows: '1fr 1fr', gap: 26, height: '100%', paddingBottom: 40 }}>
         {src.map(([i, n, st, d]) => {
           const live = st === 'live'
           return (
             <div key={n} className="card" style={{ display: 'flex', flexDirection: 'column', border: live ? '1px solid rgba(255,255,255,.1)' : `2px dashed ${C.accentSoft}`, background: live ? undefined : 'transparent' }}>
-              <Icon name={i} size={56} color={live ? '#f1ece4' : C.accentSoft} />
-              <div className="disp" style={{ fontSize: 32, fontWeight: 600, marginTop: 30 }}>{n}</div>
-              <div style={{ fontSize: 22, opacity: .65, marginTop: 10 }}>{d}</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
+                <Icon name={i} size={52} color={live ? '#f1ece4' : C.accentSoft} />
+                <div className="disp" style={{ fontSize: 34, fontWeight: 600 }}>{n}</div>
+              </div>
+              <div style={{ fontSize: 24, opacity: .72, marginTop: 20 }}>{d}</div>
               <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', gap: 12 }}>
                 <span style={{ width: 16, height: 16, borderRadius: 8, background: live ? '#7fbf7f' : 'none', border: live ? 'none' : `2px solid ${C.accentSoft}` }} />
-                <span className="mono" style={{ fontSize: 22, textTransform: 'uppercase', color: live ? '#f1ece4' : C.accentSoft }}>{live ? 'Live' : st === 'sandbox' ? 'Sandbox API' : 'Mock data'}</span>
+                <span className="mono" style={{ fontSize: 22, textTransform: 'uppercase', color: live ? '#f1ece4' : C.accentSoft }}>{tag[st]}</span>
               </div>
             </div>
           )

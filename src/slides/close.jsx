@@ -89,7 +89,7 @@ export function BeforeAfter({ s }) {
         <R at={1}>
           <div className="kicker">After</div>
           <div style={{ marginTop: 28, background: C.accent, borderRadius: 6, padding: 50, height: 'calc(100% - 60px)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-            <div style={{ display: 'flex', gap: 20, alignItems: 'center', fontSize: 26, opacity: .9 }}><Icon name="clock" size={40} /> Data refreshes on a schedule</div>
+            <div style={{ display: 'flex', gap: 20, alignItems: 'center', fontSize: 26, opacity: .9 }}><Icon name="clock" size={40} /> Data refreshes on a schedule; only convention events are typed in</div>
             <div>
               <Icon name="chart" size={90} />
               <div className="disp" style={{ fontSize: 58, fontWeight: 600, marginTop: 20, lineHeight: 1.08 }}>Open the dashboard.</div>
@@ -180,13 +180,14 @@ export function Limitations({ s }) {
     ['cart', 'Shopify is mock data', 'Online and in-store sales are simulated until a live store connection is set up.'],
     ['ticket', 'ACME uses a sandbox API', 'Check-ins come from ACME’s test environment, not live production data.'],
     ['map', 'ArcGIS map is manual', 'The monthly zip-code map is still built by hand.'],
-    ['alert', 'Events source unconfirmed', 'Where convention-center events come from is not yet confirmed.'],
+    ['calendar', 'Convention events are manual', 'Typed in by hand from pittsburghcc.com/events; we found no API to pull them automatically.'],
+    ['dollar', 'Billing is not in HHC’s name yet', 'BigQuery billing runs on a team member’s credit card and needs to move to an HHC account.'],
   ]
   return (
-    <Frame s={s} theme="light" window="Prototype as of Nov 25, 2026" sources={['buildLog']}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 30, height: '100%', paddingBottom: 40 }}>
+    <Frame s={s} theme="light" window="Prototype as of Dec 6, 2026" sources={['buildLog', 'report']}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: 'repeat(3,1fr)', gap: 24, height: '100%', paddingBottom: 30 }}>
         {it.map(([i, t, d], k) => (
-          <R at={k + 1} key={t} className="card" style={{ display: 'flex', gap: 34, alignItems: 'center' }}>
+          <R at={k + 1} key={t} className="card" style={{ display: 'flex', gap: 34, alignItems: 'center', padding: '20px 36px', gridColumn: k === it.length - 1 ? '1 / -1' : undefined }}>
             <div style={{ width: 110, height: 110, borderRadius: 8, background: 'rgba(166,25,46,.08)', display: 'grid', placeItems: 'center', flex: 'none' }}><Icon name={i} size={54} color={C.accent} /></div>
             <div><h3>{t}</h3><p>{d}</p></div>
           </R>
@@ -199,12 +200,12 @@ export function Limitations({ s }) {
 // ---------- recommendations ----------
 export function Recs({ s }) {
   const it = [
-    ['shield', 'Protect the free tier', 'Keep BigQuery billing on with a budget alert and a daily query limit.'],
+    ['shield', 'Move billing to HHC', 'Replace the team member’s credit card with an HHC account, plus a budget alert and a daily query limit.'],
     ['key', 'Move sources to live keys', 'Connect ACME and Shopify with HHC-owned production credentials.'],
     ['chart', 'Adopt Power BI', `${F.pbiRate.label} per person per year; Looker Studio stays a free fallback on the same warehouse.`],
   ]
   return (
-    <Frame s={s} theme="dark" window="Recommended next 90 days" sources={['research', 'bqPricing', 'pbiRate']}>
+    <Frame s={s} theme="dark" window="Recommended next 90 days" sources={['research', 'bqPricing', 'pbiRate', 'report']}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 0, height: '100%', justifyContent: 'center' }}>
         {it.map(([i, t, d], k) => (
           <R at={k + 1} key={t} style={{ display: 'grid', gridTemplateColumns: '170px 90px 560px 1fr', alignItems: 'center', padding: '34px 0', borderTop: '1px solid rgba(255,255,255,.15)' }}>
@@ -221,9 +222,9 @@ export function Recs({ s }) {
 
 // ---------- future work: roadmap ----------
 export function Future({ s }) {
-  const it = [['ticket', 'Go live with ACME and Shopify', 'Production connections, a handoff for the next capstone team'], ['map', 'Automate the zip-code map', 'BigQuery → ArcGIS, monthly'], ['calendar', 'Automate events feed', 'Confirm the convention-center source'], ['plus', 'Add more systems', 'Humanitru, Constant Contact, through the same model']]
+  const it = [['ticket', 'Go live with ACME and Shopify', 'Production connections, a handoff for the next capstone team'], ['map', 'Automate the zip-code map', 'BigQuery → ArcGIS, monthly'], ['calendar', 'Automate convention events', 'Find an API or feed behind pittsburghcc.com/events, typed in by hand today'], ['plus', 'Add more systems', 'Humanitru, Constant Contact, through the same model']]
   return (
-    <Frame s={s} theme="light" window="After the project" sources={['buildLog']}>
+    <Frame s={s} theme="light" window="After the project" sources={['buildLog', 'report']}>
       <svg width="1696" height="140" viewBox="0 0 1696 140" style={{ marginTop: 40 }}>
         <line x1="0" x2="1640" y1="70" y2="70" stroke={C.ink} strokeWidth="3" />
         <path d="M1640 52 L1676 70 L1640 88 Z" fill={C.ink} />

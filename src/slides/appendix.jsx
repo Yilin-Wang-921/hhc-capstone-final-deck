@@ -86,7 +86,7 @@ export function AppRefs({ s }) {
   const refs = facts.references
   const half = Math.ceil(refs.length / 2)
   return (
-    <Frame s={s} theme="light" head={s.headline} headClass="sm" sources={[]} window="Web sources reviewed Oct–Nov 2026; team documents listed in slide footers">
+    <Frame s={s} theme="light" head={s.headline} headClass="sm" sources={[]} window="Web sources reviewed Oct–Dec 2026; team documents listed in slide footers">
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 60 }}>
         {[refs.slice(0, half), refs.slice(half)].map((col, c) => (
           <div key={c}>

@@ -314,7 +314,7 @@
       "seconds": 55,
       "steps": 3,
       "headline": "Architecture",
-      "script": "Data now flows from five sources into one BigQuery warehouse. It moves through three layers: raw data as it arrives, a cleaned staging layer, and report-ready marts. Both Power BI and Looker Studio read only the marts."
+      "script": "Data now flows from six sources into one BigQuery warehouse; only the convention-center events are still typed in by hand. It moves through three layers: raw data as it arrives, a cleaned staging layer, and report-ready marts. Both Power BI and Looker Studio read only the marts."
     },
     {
       "id": "timeline",
@@ -377,7 +377,7 @@
       "seconds": 40,
       "steps": 0,
       "headline": "Source status",
-      "script": "Google Analytics, weather and Google Ads are live. ACME is connected through its sandbox API, so its check-ins are test data. Shopify, which covers online and in-store sales, still uses mock data. Yilin will now show the Power BI dashboard."
+      "script": "Google Analytics, weather and Google Ads are live. ACME is connected through its sandbox API, so its check-ins are test data. Shopify, which covers online and in-store sales, still uses mock data. And convention-center events come from the center's website, but they are typed in by hand, because we found no way to pull them automatically. Yilin will now show the Power BI dashboard."
     },
     {
       "id": "div-dash",
@@ -450,7 +450,7 @@
       "seconds": 25,
       "steps": 1,
       "headline": "Before and after",
-      "script": "Before, Monday meant four manual steps across Sheets, Excel, ACME and Looker Studio. After, the data refreshes on a schedule, and staff open a dashboard that is already up to date."
+      "script": "Before, Monday meant four manual steps across Sheets, Excel, ACME and Looker Studio. After, the data refreshes on a schedule, with only convention events still typed in, and staff open a dashboard that is already up to date."
     },
     {
       "id": "takeaways",
@@ -466,9 +466,9 @@
       "section": "close",
       "presenter": "yilin",
       "seconds": 30,
-      "steps": 4,
+      "steps": 5,
       "headline": "Limitations",
-      "script": "Shopify uses mock data for both online and in-store sales. ACME runs on its sandbox API, so check-ins are test data. The ArcGIS zip-code map is still built by hand. And the source of the convention-center events is not yet confirmed."
+      "script": "Shopify uses mock data for both online and in-store sales. ACME runs on its sandbox API, so check-ins are test data. The ArcGIS zip-code map is still built by hand, and so are the convention-center events, which are copied from the center's website. And BigQuery billing is on a team member's credit card, so it needs to move to HHC."
     },
     {
       "id": "recs",
@@ -477,7 +477,7 @@
       "seconds": 35,
       "steps": 3,
       "headline": "Recommendations",
-      "script": "First, keep BigQuery billing on with a budget alert and a daily query limit so costs stay near zero. Second, connect ACME and Shopify with HHC-owned production credentials. Third, adopt Power BI at {{pbiRate}} per person per year, and keep Looker Studio as the free fallback on the same warehouse."
+      "script": "First, move BigQuery billing from our team member's card to an HHC account, with a budget alert and a daily query limit so costs stay near zero. Second, connect ACME and Shopify with HHC-owned production credentials. Third, adopt Power BI at {{pbiRate}} per person per year, and keep Looker Studio as the free fallback on the same warehouse."
     },
     {
       "id": "future",
@@ -486,7 +486,7 @@
       "seconds": 15,
       "steps": 4,
       "headline": "Future work",
-      "script": "Next, ACME and Shopify can go live, a natural handoff for the next capstone team. HHC can also automate the zip-code map and events feed, and add systems like Humanitru."
+      "script": "Next, ACME and Shopify can go live, a natural handoff for the next capstone team. HHC can also automate the zip-code map, find an API for convention-center events, and add systems like Humanitru."
     },
     {
       "id": "deliverables",
