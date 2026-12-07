@@ -271,13 +271,13 @@ function vsPanel(tool) {
         <span className="disp" style={{ fontSize: 40, fontWeight: 600, color: col }}>{pbi ? 'Power BI' : 'Looker Studio'}</span>
         <span style={{ fontSize: 24, fontWeight: 600, padding: '4px 16px', borderRadius: 6, border: `2px solid ${col}`, background: pbi ? col : 'none', color: pbi ? C.ink : col }}>{pbi ? 'Recommended for HHC' : 'HHC’s current tool and backup option'}</span>
       </div>
-      <div style={{ marginTop: 14, display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 60, gridAutoRows: 114 }}>
+      <div style={{ marginTop: 14, display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 60, gridAutoRows: 122 }}>
         {VS_ROWS.map(([i, k, a, b, hi]) => (
-          <div key={k} style={{ display: 'grid', gridTemplateColumns: '44px 1fr', gap: 20, alignItems: 'center', padding: '0 16px', borderTop: '1px solid rgba(0,0,0,.14)', background: hi ? `${col}2e` : 'none', boxShadow: hi ? `inset 6px 0 0 ${col}` : 'none' }}>
-            <Icon name={i} size={36} color={C.ink} style={{ opacity: .55 }} />
+          <div key={k} style={{ display: 'grid', gridTemplateColumns: '44px 1fr', gap: 20, alignItems: 'start', padding: '12px 16px 0', borderTop: '1px solid rgba(0,0,0,.14)', background: hi ? `${col}2e` : 'none', boxShadow: hi ? `inset 6px 0 0 ${col}` : 'none' }}>
+            <Icon name={i} size={36} color={C.ink} style={{ opacity: .55, marginTop: 26 }} />
             <div>
               <div className="mono" style={{ fontSize: 20, opacity: .65 }}>{k}</div>
-              <div style={{ fontSize: 26, lineHeight: 1.25, marginTop: 4 }}>{pbi ? a : b}</div>
+              <div style={{ fontSize: 26, lineHeight: 1.25, marginTop: 4, textWrap: 'balance' }}>{pbi ? a : b}</div>
             </div>
           </div>
         ))}
@@ -299,7 +299,7 @@ export function VsTools({ s }) {
     <button className="disp" onClick={(e) => { e.currentTarget.blur(); pick(n) }} style={{ cursor: 'pointer', fontSize: 28, fontWeight: 600, padding: '10px 26px', borderRadius: 6, border: `2px solid ${on ? col : 'rgba(0,0,0,.2)'}`, background: on ? col : 'none', color: on ? '#fff' : C.ink, opacity: on ? 1 : .5, transition: 'all .5s ease' }}>{name}</button>
   )
   return (
-    <Frame s={s} theme="light" window="End-user view · both tools read the same BigQuery tables" sources={['review', 'pbiRate', 'pbiLicensing', 'looker']}>
+    <Frame s={s} theme="light" window="End-user view" sources={['review', 'pbiRate', 'pbiLicensing', 'looker']}>
       {print ? (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40 }}>
           <div style={{ zoom: .47 }}>{vsPanel('pbi')}</div><div style={{ zoom: .47 }}>{vsPanel('looker')}</div>
