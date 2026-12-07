@@ -17,7 +17,7 @@ export default {
   'div-choice': div('bottle.jpg', '70% 50%'),
   configs: Ch.Configs, slider: Ch.Slider, native: Ch.Native, freetier: Ch.FreeTier, whypbi: Ch.WhyPBI, vstools: Ch.VsTools, search: Ch.Search, limits: Ch.Limits,
   'div-build': div('collections2.jpg', '50% 50%', true),
-  architecture: B.Architecture, timeline: B.Timeline, schema: B.Schema, volume: B.Volume, validation: B.Validation, integrity: B.Integrity, smallteam: B.SmallTeam, status: B.Status,
+  architecture: B.Architecture, timeline: B.Timeline, schema: B.Schema, volume: B.Volume, validation: B.Validation, integrity: B.Integrity, smallteam: B.SmallTeam, status: B.Status, handoff: B.Handoff,
   'div-dash': div('rogers.jpg', '40% 50%'),
   consolidate: D.Consolidate, location: D.Location, webpage: D.WebPage, period: D.Period,
   'div-close': div('bottles.jpg', '50% 50%'),

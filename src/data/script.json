@@ -338,7 +338,7 @@
       "id": "volume",
       "section": "build",
       "presenter": "sneha",
-      "seconds": 40,
+      "seconds": 30,
       "steps": 0,
       "headline": "The warehouse already holds three years of history.",
       "script": "It now holds {{acmeCheckins}} ACME check-ins from {{acmeStart}} to {{acmeEnd}}, {{ga4Rows}} rows of website traffic, and a {{calendarDays}}-day calendar, across {{martTables}} report-ready tables."
@@ -374,10 +374,19 @@
       "id": "status",
       "section": "build",
       "presenter": "sneha",
-      "seconds": 40,
+      "seconds": 25,
       "steps": 0,
       "headline": "Source status",
-      "script": "Google Analytics, weather and Google Ads are live. ACME is connected through its sandbox API, so its check-ins are test data. Shopify uses mock data, as HHC planned, to test that its API can load into BigQuery. And convention-center events come from the center's website, but they are entered by hand, because we found no way to pull them automatically. Yilin will now show the Power BI dashboard."
+      "script": "Google Analytics, weather and Google Ads are live. ACME is connected through its sandbox API, so its check-ins are test data. Shopify uses mock data, as HHC planned, to test that its API can load into BigQuery. And convention-center events come from the center's website, but they are entered by hand, because we found no way to pull them automatically."
+    },
+    {
+      "id": "handoff",
+      "section": "build",
+      "presenter": "sneha",
+      "seconds": 25,
+      "steps": 0,
+      "headline": "What HHC receives at handoff",
+      "script": "Beyond the live warehouse, HHC receives a full handoff package: the pipeline overview and build log, the Power BI model guide, the ingestion and scheduling scripts, and the final report. And we stay available through the transition for setup, credentials and questions. Yilin will now show the Power BI dashboard."
     },
     {
       "id": "div-dash",
