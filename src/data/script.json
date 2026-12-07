@@ -377,7 +377,7 @@
       "seconds": 40,
       "steps": 0,
       "headline": "Source status",
-      "script": "Google Analytics, weather and Google Ads are live. ACME is connected through its sandbox API, so its check-ins are test data. Shopify, which covers online and in-store sales, still uses mock data. And convention-center events come from the center's website, but they are entered by hand, because we found no way to pull them automatically. Yilin will now show the Power BI dashboard."
+      "script": "Google Analytics, weather and Google Ads are live. ACME is connected through its sandbox API, so its check-ins are test data. Shopify uses mock data, as HHC planned, to test that its API can load into BigQuery. And convention-center events come from the center's website, but they are entered by hand, because we found no way to pull them automatically. Yilin will now show the Power BI dashboard."
     },
     {
       "id": "div-dash",
@@ -456,7 +456,7 @@
       "id": "takeaways",
       "section": "close",
       "presenter": "yilin",
-      "seconds": 30,
+      "seconds": 35,
       "steps": 3,
       "headline": "Key takeaways",
       "script": "The warehouse can run at $0 in year one. The reporting tool is the real cost decision, and Power BI at {{pbiYear1}} a year for ten users is worth it. And the data is already validated: our ACME totals come within 2.4 percent of HHC's own count."
@@ -465,16 +465,16 @@
       "id": "limitations",
       "section": "close",
       "presenter": "yilin",
-      "seconds": 30,
+      "seconds": 40,
       "steps": 5,
       "headline": "Limitations",
-      "script": "Shopify uses mock data for both online and in-store sales. ACME runs on its sandbox API, so check-ins are test data. The ArcGIS zip-code map is still built by hand, and so are the convention-center events, which are copied from the center's website. And BigQuery billing is on a team member's credit card, so it needs to move to HHC."
+      "script": "Shopify uses mock data, because HHC keeps its real store data private. ACME runs on its sandbox API, so check-ins are test data. The ArcGIS zip-code map is still built by hand, and so are the convention-center events, which are copied from the center's website. And BigQuery billing is on a team member's credit card, so it needs to move to HHC."
     },
     {
       "id": "recs",
       "section": "close",
       "presenter": "yilin",
-      "seconds": 35,
+      "seconds": 40,
       "steps": 3,
       "headline": "Recommendations",
       "script": "First, move BigQuery billing from our team member's card to an HHC account, with a budget alert and a daily query limit so costs stay near zero. Second, connect ACME and Shopify with HHC-owned production credentials. Third, adopt Power BI at {{pbiRate}} per person per year, and keep Looker Studio as the free fallback on the same warehouse."
@@ -494,17 +494,8 @@
       "presenter": "yilin",
       "steps": 0,
       "headline": "What HHC receives",
-      "script": "Here is everything HHC receives: a working BigQuery warehouse, the Power BI dashboard, documentation so a small team can run it, our platform and pricing research, and a list of grants that could fund the next steps.",
-      "seconds": 20
-    },
-    {
-      "id": "behind",
-      "section": "close",
-      "presenter": "yilin",
-      "seconds": 30,
-      "steps": 0,
-      "headline": "Behind the scenes: how we built this presentation",
-      "script": "Finally, behind the scenes: we built this deck with Claude and GitHub. We supplied the content, requirements, design preferences and feedback, and Claude turned them into slides written as code, one section at a time, refining layouts, animations and interactive charts with each round. Every change had its own GitHub branch and preview link, and the result is a web page you open from a link, not a PowerPoint file. Thank you; we're happy to take questions."
+      "script": "Here is everything HHC receives: a working BigQuery warehouse, the Power BI dashboard, documentation so a small team can run it, our platform and pricing research, and a list of grants that could fund the next steps. Thank you; we're happy to take questions.",
+      "seconds": 30
     },
     {
       "id": "qa",
@@ -573,6 +564,16 @@
       "steps": 0,
       "appendix": true,
       "headline": "Appendix F · References",
+      "script": ""
+    },
+    {
+      "id": "behind",
+      "section": "appendix",
+      "presenter": null,
+      "seconds": 0,
+      "steps": 0,
+      "appendix": true,
+      "headline": "Appendix G · How we built this presentation",
       "script": ""
     }
   ]

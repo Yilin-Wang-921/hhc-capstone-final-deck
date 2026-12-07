@@ -733,8 +733,7 @@
     "bqConsole": "HHC BigQuery project, total stored data (checked Dec 2026)",
     "pbiLicensing": "Microsoft Learn: Power BI email subscriptions and export-to-file licensing (reviewed Dec 5, 2026)",
     "review": "Client review meeting (Dec 2026)",
-    "repo": "Team deck repository on GitHub; build conversations with Claude (Nov–Dec 2026)",
-    "report": "HHC Capstone Report, revised Dec 6, 2026"
+    "repo": "Team deck repository on GitHub; build conversations with Claude (Nov–Dec 2026)"
   },
   "references": [
     [
@@ -870,8 +869,7 @@
     "bqConsole": "HHC BigQuery console (Dec 2026)",
     "pbiLicensing": "Microsoft Learn: Power BI licensing (Dec 2026)",
     "review": "Client review meeting (Dec 2026)",
-    "repo": "Team deck repository (GitHub)",
-    "report": "Team capstone report (Dec 2026)"
+    "repo": "Team deck repository (GitHub)"
   },
   "client": {
     "founded": 1879,

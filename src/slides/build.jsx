@@ -7,7 +7,7 @@ export function Architecture({ s }) {
   const src = [['ticket', 'ACME'], ['globe', 'Google Analytics'], ['megaphone', 'Google Ads'], ['cart', 'Shopify'], ['sun', 'Weather'], ['calendar', 'Convention center', 'entered by hand']]
   const layers = [['raw', 'Raw', 'as it arrives'], ['stg', 'Staging', 'cleaned & typed'], ['mart', 'Marts', 'report-ready']]
   return (
-    <Frame s={s} theme="dark" window="Prototype architecture, Dec 2026" sources={['buildLog', 'report']}>
+    <Frame s={s} theme="dark" window="Prototype architecture, Dec 2026" sources={['buildLog']}>
       <svg width="1696" height="640" viewBox="0 0 1696 640">
         {src.map(([i, n, manual], k) => {
           const y = 4 + k * 102
@@ -294,22 +294,20 @@ export function Status({ s }) {
     ['sun', 'Weather', 'live', `${F.weatherDays.label} days`],
     ['megaphone', 'Google Ads', 'live', `${F.adsCampaigns.label} campaigns`],
     ['ticket', 'ACME', 'sandbox', `${F.acmeCheckins.label} test check-ins from the sandbox API`],
-    ['cart', 'Shopify', 'mock', 'online and in-store sales; waiting on store credentials'],
-    ['calendar', 'Convention center', 'manual', 'events copied from pittsburghcc.com/events; no API found'],
+    ['cart', 'Shopify', 'mock', 'mock orders, to test loading from the Shopify API'],
+    ['calendar', 'Convention center', 'manual', <>events copied from pittsburghcc.com<wbr />/events; no API found</>],
   ]
-  const tag = { live: 'Live', sandbox: 'Sandbox API', mock: 'Mock data', manual: 'Entered by hand' }
+  const tag = { live: 'Live', sandbox: 'Sandbox API', mock: 'Mock data', manual: 'Manual' }
   return (
-    <Frame s={s} theme="dark" window="Status as of Dec 6, 2026" sources={['buildLog', 'report']}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gridTemplateRows: '1fr 1fr', gap: 26, height: '100%', paddingBottom: 40 }}>
+    <Frame s={s} theme="dark" window="Status as of Dec 6, 2026" sources={['buildLog']}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6,1fr)', gap: 20, height: '100%', paddingBottom: 50 }}>
         {src.map(([i, n, st, d]) => {
           const live = st === 'live'
           return (
-            <div key={n} className="card" style={{ display: 'flex', flexDirection: 'column', border: live ? '1px solid rgba(255,255,255,.1)' : `2px dashed ${C.accentSoft}`, background: live ? undefined : 'transparent' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
-                <Icon name={i} size={52} color={live ? '#f1ece4' : C.accentSoft} />
-                <div className="disp" style={{ fontSize: 34, fontWeight: 600 }}>{n}</div>
-              </div>
-              <div style={{ fontSize: 24, opacity: .72, marginTop: 20 }}>{d}</div>
+            <div key={n} className="card" style={{ padding: '36px 26px', display: 'flex', flexDirection: 'column', border: live ? '1px solid rgba(255,255,255,.1)' : `2px dashed ${C.accentSoft}`, background: live ? undefined : 'transparent' }}>
+              <Icon name={i} size={56} color={live ? '#f1ece4' : C.accentSoft} />
+              <div className="disp" style={{ fontSize: 30, fontWeight: 600, lineHeight: 1.15, marginTop: 30, minHeight: 70 }}>{n}</div>
+              <div style={{ fontSize: 22, opacity: .7, marginTop: 14 }}>{d}</div>
               <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', gap: 12 }}>
                 <span style={{ width: 16, height: 16, borderRadius: 8, background: live ? '#7fbf7f' : 'none', border: live ? 'none' : `2px solid ${C.accentSoft}` }} />
                 <span className="mono" style={{ fontSize: 22, textTransform: 'uppercase', color: live ? '#f1ece4' : C.accentSoft }}>{tag[st]}</span>

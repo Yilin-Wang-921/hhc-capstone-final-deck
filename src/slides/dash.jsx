@@ -30,7 +30,6 @@ export function Consolidate({ s }) {
               <div key={p} style={{ height: 84, background: C.ink, color: '#fff', borderRadius: 4, display: 'flex', alignItems: 'center', padding: '0 28px', gap: 20, borderLeft: `8px solid ${k === 3 ? C.accent : ENTITY.powerbi}` }}>
                 <span className="mono" style={{ fontSize: 20, opacity: .55 }}>0{k + 1}</span>
                 <span className="disp" style={{ fontSize: 30, fontWeight: 600 }}>{p}</span>
-                {p === 'Shop' && <span className="mono" style={{ fontSize: 19, opacity: .6, marginLeft: 'auto' }}>online + in-store · mock data</span>}
               </div>
             ))}
           </div>

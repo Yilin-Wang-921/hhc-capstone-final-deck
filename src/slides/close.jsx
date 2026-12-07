@@ -6,12 +6,12 @@ import { F, facts, C, ENTITY, P } from '../data/index.js'
 // Screenshot of the one-page museum report (1800×1347). The red ring sits on the Museum drop-down,
 // positioned in % of the screenshot so it stays on target at any size. In the right column, a
 // left-pointing arrow sits level with the ring (ring centre = 6.9% of the height) and reaches back
-// across the 60px gap to it; the open menu sits below. The link opens the live report (viewers need
+// across the 60px gap to it; the open menu sits below. The link, in the bottom-right corner, opens the demo report (viewers need
 // access to it in Looker Studio).
 const LOOKER_URL = 'https://datastudio.google.com/reporting/fafa2d36-70ba-4e15-9ca9-76ddbe07f4fa'
 export function Looker({ s }) {
   return (
-    <Frame s={s} theme="light" window="Looker Studio connected to the warehouse" sources={['looker']}>
+    <Frame s={s} theme="light" window="Looker Studio connected to the warehouse">
       <div style={{ display: 'flex', gap: 60, height: '100%' }}>
         <div style={{ height: '100%', aspectRatio: '1800 / 1347', flex: 'none', position: 'relative' }}>
           <img src="./img/looker-report.png" alt="Looker Studio page: Museums Last Week Attendance" style={{ width: '100%', height: '100%', display: 'block', borderRadius: 8, boxShadow: '0 20px 60px rgba(0,0,0,.18)', border: '1px solid rgba(0,0,0,.1)' }} />
@@ -30,12 +30,12 @@ export function Looker({ s }) {
               <div key={t} style={{ display: 'flex', gap: 18, alignItems: 'center', fontSize: 26 }}><Icon name={i} size={38} color={ENTITY.looker} />{t}</div>
             ))}
           </div>
-          <a href={LOOKER_URL} target="_blank" rel="noreferrer" style={{ marginTop: 'auto', display: 'block', padding: '16px 22px', borderRadius: 8, border: `2px solid ${ENTITY.looker}`, background: '#fbf8f3', color: C.ink, textDecoration: 'none' }}>
-            <div style={{ fontSize: 26, fontWeight: 600, color: ENTITY.looker }}>Open the live report ↗</div>
-            <div className="mono" style={{ fontSize: 15, opacity: .7, marginTop: 6, wordBreak: 'break-all' }}>{LOOKER_URL}</div>
-          </a>
         </div>
       </div>
+      <a href={LOOKER_URL} target="_blank" rel="noreferrer" style={{ position: 'absolute', right: 0, bottom: -70, textAlign: 'right', color: C.ink, textDecoration: 'none', whiteSpace: 'nowrap', zIndex: 3 }}>
+        <div style={{ fontSize: 20, fontWeight: 600, lineHeight: 1.3, color: ENTITY.looker }}>Open the demo report ↗</div>
+        <div className="mono" style={{ fontSize: 14, lineHeight: 1.4, opacity: .7 }}>{LOOKER_URL}</div>
+      </a>
     </Frame>
   )
 }
@@ -177,14 +177,14 @@ export function Takeaways({ s }) {
 // ---------- limitations: icon cards ----------
 export function Limitations({ s }) {
   const it = [
-    ['cart', 'Shopify is mock data', 'Online and in-store sales are simulated until a live store connection is set up.'],
+    ['cart', 'Shopify is mock data', 'Used to test loading from the Shopify API; HHC keeps its real store data private.'],
     ['ticket', 'ACME uses a sandbox API', 'Check-ins come from ACME’s test environment, not live production data.'],
     ['map', 'ArcGIS map is manual', 'The monthly zip-code map is still built by hand.'],
     ['calendar', 'Convention events are manual', 'Entered by hand from pittsburghcc.com/events; we found no API to pull them automatically.'],
     ['dollar', 'Billing is not in HHC’s name yet', 'BigQuery billing runs on a team member’s credit card and needs to move to an HHC account.'],
   ]
   return (
-    <Frame s={s} theme="light" window="Prototype as of Dec 6, 2026" sources={['buildLog', 'report']}>
+    <Frame s={s} theme="light" window="Prototype as of Dec 6, 2026" sources={['buildLog']}>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: 'repeat(3,1fr)', gap: 24, height: '100%', paddingBottom: 30 }}>
         {it.map(([i, t, d], k) => (
           <R at={k + 1} key={t} className="card" style={{ display: 'flex', gap: 34, alignItems: 'center', padding: '20px 36px', gridColumn: k === it.length - 1 ? '1 / -1' : undefined }}>
@@ -205,7 +205,7 @@ export function Recs({ s }) {
     ['chart', 'Adopt Power BI', `${F.pbiRate.label} per person per year; Looker Studio stays a free fallback on the same warehouse.`],
   ]
   return (
-    <Frame s={s} theme="dark" window="Recommended next 90 days" sources={['report', 'bqPricing', 'pbiRate']}>
+    <Frame s={s} theme="dark" window="Recommended next 90 days" sources={['research', 'bqPricing', 'pbiRate']}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 0, height: '100%', justifyContent: 'center' }}>
         {it.map(([i, t, d], k) => (
           <R at={k + 1} key={t} style={{ display: 'grid', gridTemplateColumns: '170px 90px 560px 1fr', alignItems: 'center', padding: '34px 0', borderTop: '1px solid rgba(255,255,255,.15)' }}>
@@ -224,7 +224,7 @@ export function Recs({ s }) {
 export function Future({ s }) {
   const it = [['ticket', 'Go live with ACME and Shopify', 'Production connections, a handoff for the next capstone team'], ['map', 'Automate the zip-code map', 'BigQuery → ArcGIS, monthly'], ['calendar', 'Automate convention events', 'Find an API or feed behind pittsburghcc.com/events, entered by hand today'], ['plus', 'Add more systems', 'Humanitru, Constant Contact, through the same model']]
   return (
-    <Frame s={s} theme="light" window="After the project" sources={['buildLog', 'report']}>
+    <Frame s={s} theme="light" window="After the project" sources={['buildLog']}>
       <svg width="1696" height="140" viewBox="0 0 1696 140" style={{ marginTop: 40 }}>
         <line x1="0" x2="1640" y1="70" y2="70" stroke={C.ink} strokeWidth="3" />
         <path d="M1640 52 L1676 70 L1640 88 Z" fill={C.ink} />
@@ -243,33 +243,27 @@ export function Future({ s }) {
   )
 }
 
-// ---------- behind the scenes: how the deck was built ----------
+// ---------- appendix: how the deck was built ----------
 export function Behind({ s }) {
-  const st = [
-    ['users', 'Team supplies content', 'Research, figures, requirements, design preferences and feedback.'],
-    ['refresh', 'Iterate with Claude', 'Built section by section in conversation, then refined after every review.'],
-    ['layers', 'Slides written as code', 'React components draw each layout, chart, animation and click-through.'],
-    ['link', 'GitHub workflow', 'Every change on its own branch with a preview link; checks on timing and facts before it joins main.'],
-    ['globe', 'Shared as a link', 'A web page that opens in any browser, not a PowerPoint file.'],
+  const it = [
+    ['users', 'Content', 'Written by our team'],
+    ['bulb', 'Design', 'Built with Claude'],
+    ['layers', 'Slides', 'Code, not PowerPoint'],
+    ['refresh', 'Feedback', 'Revised after every review'],
+    ['link', 'Versions', 'Saved on GitHub'],
+    ['globe', 'Sharing', 'Opens from a web link'],
   ]
   return (
-    <Frame s={s} theme="dark" window="Claude (Anthropic) · GitHub · Cloudflare Pages" sources={['repo']}>
-      <div style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'center' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 24 }}>
-          {st.map(([i, t, d], k) => (
-            <div key={t} className="card" style={{ minHeight: 400, display: 'flex', flexDirection: 'column', padding: 32, borderTop: `6px solid ${k === 1 ? C.accentSoft : '#f1ece4'}` }}>
-              <span className="mono" style={{ fontSize: 22, color: C.accentSoft }}>0{k + 1}</span>
-              <Icon name={i} size={56} color={k === 1 ? C.accentSoft : '#f1ece4'} style={{ marginTop: 30 }} />
-              <div className="disp" style={{ fontSize: 32, fontWeight: 600, marginTop: 34, lineHeight: 1.12, minHeight: 72 }}>{t}</div>
-              <div style={{ fontSize: 22, opacity: .72, marginTop: 14, lineHeight: 1.4 }}>{d}</div>
+    <Frame s={s} theme="light" headClass="sm">
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 26 }}>
+        {it.map(([i, k, v]) => (
+          <div key={k} className="card" style={{ padding: '30px 34px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, opacity: .65 }}>
+              <Icon name={i} size={28} color={C.ink} /><span className="mono" style={{ fontSize: 21 }}>{k}</span>
             </div>
-          ))}
-        </div>
-        <div style={{ display: 'flex', gap: 16, alignItems: 'center', marginTop: 34, fontSize: 25 }}>
-          <Icon name="refresh" size={32} color={C.accentSoft} />
-          <span style={{ opacity: .85 }}>Steps 2 to 4 repeated for every section and every round of feedback.</span>
-          <span className="mono" style={{ marginLeft: 'auto', fontSize: 22, opacity: .6 }}>hhc-capstone-final-deck.pages.dev</span>
-        </div>
+            <div className="disp" style={{ fontSize: 30, fontWeight: 600, lineHeight: 1.2, marginTop: 12 }}>{v}</div>
+          </div>
+        ))}
       </div>
     </Frame>
   )
