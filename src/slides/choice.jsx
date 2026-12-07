@@ -252,15 +252,15 @@ export function WhyPBI({ s }) {
 
 // ---------- Power BI vs. Looker Studio: one slide, two views; same label positions in both ----------
 const VS_ROWS = [
-  // [icon, label, Power BI text, Looker Studio text, highlight]; row order = left, right, left, right
-  ['key', 'Access', 'Staff can use their existing Microsoft sign-in', 'The current report requires a separate Google sign-in'],
-  ['zap', 'Load time', 'The report loads quickly with data imported from BigQuery', 'Staff report slow load times with the current report'],
-  ['eye', 'Report navigation', <><b>Five pages</b> let staff filter by site and reporting period</>, <>The current report spans <b>{F.lookerPages.value} pages</b>, with similar views repeated by site</>, true],
-  ['users', 'Familiarity', 'The layout will feel familiar to Excel users', 'Staff already know how to navigate the current report'],
-  ['bulb', 'Training', 'Staff can build on the Excel skills they already use', 'Report editors may need training in Google’s reporting tools'],
-  ['mail', 'Email updates', 'Staff with Power BI Pro can subscribe to report updates by email', 'The current setup sends scheduled PDFs by email'],
-  ['layers', 'Future reporting needs', 'Editors can reuse the same calculations as they add reports', 'Editors combine tables manually in the current report'],
-  ['dollar', 'Licensing cost', `Estimated at ${F.pbiYear1.label} per year for ${F.pbiUsers.label} users`, 'No license fee for the current setup'],
+  // [icon, label, Power BI [ok, text], Looker Studio [ok, text]]; row order = left, right, left, right
+  ['key', 'Access', [true, 'Existing Microsoft sign-in'], [false, 'Extra Google sign-in for every viewer']],
+  ['zap', 'Load time', [true, 'Should load faster than Looker Studio'], [false, 'Slow loading, as staff report today']],
+  ['eye', 'Report navigation', [true, `From ${F.lookerPages.value} pages to ${F.pbiPages.value} pages`], [false, `${F.lookerPages.value} pages, many repeated per site`]],
+  ['users', 'Familiarity', [true, 'New, but looks and calculates like Excel'], [true, 'Staff already know the current report']],
+  ['bulb', 'Training', [true, 'Builds on Excel and Microsoft skills'], [false, 'Training on Google’s environment and reporting']],
+  ['mail', 'Email updates', [true, 'Emails a dashboard screenshot after refreshes'], [true, 'Scheduled PDFs by email']],
+  ['layers', 'Long-term flexibility', [true, 'Shared data model with room to grow'], [false, 'No data model; tables blended by hand']],
+  ['dollar', 'Licensing cost', [false, `${F.pbiYear1.label} a year for ${F.pbiUsers.label} users`], [true, 'Free']],
 ]
 function vsPanel(tool) {
   const pbi = tool === 'pbi'
@@ -271,22 +271,27 @@ function vsPanel(tool) {
         <span className="disp" style={{ fontSize: 40, fontWeight: 600, color: col }}>{pbi ? 'Power BI' : 'Looker Studio'}</span>
         <span style={{ fontSize: 24, fontWeight: 600, padding: '4px 16px', borderRadius: 6, border: `2px solid ${col}`, background: pbi ? col : 'none', color: pbi ? C.ink : col }}>{pbi ? 'Recommended for HHC' : 'HHC’s current tool and backup option'}</span>
       </div>
-      <div style={{ marginTop: 14, display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 60, gridAutoRows: 122 }}>
-        {VS_ROWS.map(([i, k, a, b, hi]) => (
-          <div key={k} style={{ display: 'grid', gridTemplateColumns: '44px 1fr', gap: 20, alignItems: 'start', padding: '12px 16px 0', borderTop: '1px solid rgba(0,0,0,.14)', background: hi ? `${col}2e` : 'none', boxShadow: hi ? `inset 6px 0 0 ${col}` : 'none' }}>
-            <Icon name={i} size={36} color={C.ink} style={{ opacity: .55, marginTop: 26 }} />
-            <div>
-              <div className="mono" style={{ fontSize: 20, opacity: .65 }}>{k}</div>
-              <div style={{ fontSize: 26, lineHeight: 1.25, marginTop: 4, textWrap: 'balance' }}>{pbi ? a : b}</div>
+      <div style={{ marginTop: 18, display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 70, gridAutoRows: 118 }}>
+        {VS_ROWS.map(([i, k, a, b]) => {
+          const [ok, v] = pbi ? a : b
+          return (
+            <div key={k} style={{ display: 'grid', gridTemplateColumns: '1fr 44px', gap: 16, alignItems: 'center', borderTop: '1px solid rgba(0,0,0,.14)' }}>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12, opacity: .65 }}>
+                  <Icon name={i} size={28} color={C.ink} /><span className="mono" style={{ fontSize: 21 }}>{k}</span>
+                </div>
+                <div className="disp" style={{ fontSize: 29, fontWeight: 600, lineHeight: 1.2, marginTop: 8, whiteSpace: 'nowrap', color: ok ? C.ink : C.accent }}>{v}</div>
+              </div>
+              <Icon name={ok ? 'check' : 'alert'} size={40} stroke={2.2} color={ok ? col : C.accent} />
             </div>
-          </div>
-        ))}
+          )
+        })}
       </div>
-      <div style={{ marginTop: 16, fontSize: 23, opacity: .8, display: 'flex', gap: 14, alignItems: 'center' }}>
+      <div style={{ marginTop: 24, fontSize: 23, opacity: .8, display: 'flex', gap: 14, alignItems: 'center' }}>
         <Icon name={pbi ? 'mail' : 'refresh'} size={30} color={col} />
         {pbi
-          ? 'For staff without Pro, a Pro user can export and share a PDF. Automatic PDF delivery depends on licensing.'
-          : 'Both tools use the same BigQuery tables, so HHC can keep Looker Studio available as a backup.'}
+          ? 'Email updates go to staff with a Pro license; a Pro user can export a PDF for anyone else.'
+          : 'Both tools use the same BigQuery tables, so Looker Studio can stay as a backup.'}
       </div>
     </div>
   )
@@ -299,7 +304,7 @@ export function VsTools({ s }) {
     <button className="disp" onClick={(e) => { e.currentTarget.blur(); pick(n) }} style={{ cursor: 'pointer', fontSize: 28, fontWeight: 600, padding: '10px 26px', borderRadius: 6, border: `2px solid ${on ? col : 'rgba(0,0,0,.2)'}`, background: on ? col : 'none', color: on ? '#fff' : C.ink, opacity: on ? 1 : .5, transition: 'all .5s ease' }}>{name}</button>
   )
   return (
-    <Frame s={s} theme="light" window="End-user view" sources={['review', 'pbiRate', 'pbiLicensing', 'looker']}>
+    <Frame s={s} theme="light" noFooter>
       {print ? (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40 }}>
           <div style={{ zoom: .47 }}>{vsPanel('pbi')}</div><div style={{ zoom: .47 }}>{vsPanel('looker')}</div>
