@@ -145,7 +145,7 @@ export function FreeTier({ s }) {
           <rect x="0" y="0" width={Math.max(mx(used), 8)} height="60" rx="6" fill={ENTITY.bigquery} />
           <path d={`M${Math.max(mx(used), 8) / 2} -8 L${Math.max(mx(used), 8) / 2} -40 L40 -40`} fill="none" stroke={C.ink} strokeWidth="2" />
           <text x="52" y="-32" fontSize="24" fontWeight="600">HHC: {F.hhcStorage.label}, {(used / free * 100).toFixed(1)}% of the free allowance</text>
-          {[0, 2, 4, 6, 8, 10].map((t) => <text key={t} x={mx(t)} y="96" textAnchor="middle" fontSize="20" className="t-mono" opacity=".55">{t} GB</text>)}
+          {[0, 2, 4, 6, 8, 10].map((t) => <text key={t} x={mx(t)} y="96" textAnchor={t ? 'middle' : 'start'} fontSize="20" className="t-mono" opacity=".55">{t} GB</text>)}
         </svg>
       </div>
       {bullets([
@@ -175,13 +175,13 @@ export function FreeTier({ s }) {
           <text x={(qx(month) + FW) / 2} y="44" textAnchor="middle" fontSize="26" fontWeight="600" fill={ENTITY.bigquery}>Free: {Math.floor(100 - share)}% still unused</text>
           <text x={FW + PW / 2} y="44" textAnchor="middle" fontSize="26" fontWeight="600" fill={C.accent}>Paid</text>
           <text x={FW + PW} y="-32" textAnchor="end" fontSize="22" fontWeight="600" fill={C.accent}>{F.bqQueryOver.label} per extra TB</text>
-          {[[0, '0 GB'], [500, '500 GB'], [freeQ, '1 TB (1,024 GB)']].map(([g, l]) => <text key={l} x={qx(g)} y="106" textAnchor="middle" fontSize="20" className="t-mono" opacity=".55">{l}</text>)}
+          {[[0, '0 GB'], [500, '500 GB'], [freeQ, '1 TB (1,024 GB)']].map(([g, l]) => <text key={l} x={qx(g)} y="106" textAnchor={g ? 'middle' : 'start'} fontSize="20" className="t-mono" opacity=".55">{l}</text>)}
         </svg>
       </div>
       {bullets([
         <>Power BI keeps its own copy of the data, so <b>viewing, filtering and clicking are free</b>.</>,
         <>It only reads BigQuery when that copy <b>refreshes</b>, at most {F.refreshMaxDay.label} times a day.</>,
-        <>Even then, HHC would have to read about <b>{times} times more</b> before paying anything.</>,
+        <>Even then, HHC would have to read about <b>{times} times as much</b> before paying anything.</>,
         <>Website traffic is {F.refreshWebShare.label} of each refresh, so it is the one to watch as data grows.</>,
       ])}
     </div>

@@ -241,7 +241,7 @@
       "seconds": 40,
       "steps": 1,
       "headline": "BigQuery's free tier covers HHC's current data.",
-      "script": "BigQuery's free tier has two parts. First, storage: {{bqFreeStorage}} free every month, and everything we loaded takes just {{hhcStorage}}. (Click.) Second, queries: {{bqFreeQuery}} free every month. Power BI keeps its own copy of the data, so using the dashboard costs nothing. It reads BigQuery only when that copy refreshes, about {{refreshRead}} each time. Even at eight refreshes a day, the most Power BI Pro allows, that is about {{refreshMonth}} a month, under six percent of what is free. HHC would have to read about 18 times more before paying anything."
+      "script": "BigQuery's free tier has two parts. First, storage: {{bqFreeStorage}} free every month, and everything we loaded takes just {{hhcStorage}}. (Click.) Second, queries: {{bqFreeQuery}} free every month. Power BI keeps its own copy of the data, so using the dashboard costs nothing. It reads BigQuery only when that copy refreshes, about {{refreshRead}} each time. Even at eight refreshes a day, the most Power BI Pro allows, that is about {{refreshMonth}} a month, under six percent of what is free. HHC would have to read about 18 times as much before paying anything."
     },
     {
       "id": "configs",
