@@ -113,11 +113,12 @@ export function Native({ s }) {
 // ---------- free tier: two panels, click slides from storage to queries ----------
 export function FreeTier({ s }) {
   const { step, print } = useContext(StepCtx)
-  const used = F.hhcStorage.value, free = F.bqFreeStorage.value, over = F.bqQueryOver.value
+  const used = F.hhcStorage.value, free = F.bqFreeStorage.value
   const MW = 820, mx = (v) => (v / free) * MW
-  const W = 800, H = 230, maxT = 4, maxC = 20
-  const x = (v) => (v / maxT) * W, y = (v) => H - (v / maxC) * H
-  const cost = (t) => Math.max(0, t - 1) * over
+  // queries: one month at Power BI Pro's maximum refresh schedule vs. the free 1 TB (1,024 GB)
+  const month = F.refreshMonth.value, freeQ = F.bqFreeQuery.value * 1024
+  const FW = 690, PW = 150, qx = (gb) => (gb / freeQ) * FW
+  const share = (month / freeQ) * 100, times = Math.round(freeQ / month)
   const q = step >= 1
   const big = (n, l, col) => (
     <div><div className="hero" style={{ fontSize: 80, color: col }}>{n}</div><div style={{ fontSize: 24, opacity: .7, marginTop: 4 }}>{l}</div></div>
@@ -157,25 +158,31 @@ export function FreeTier({ s }) {
   const queries = (
     <div style={panel}>
       <div>
-        <div style={{ display: 'flex', gap: 90 }}>
-          {big(F.bqFreeQuery.label, 'read free every month', C.ink)}
-          {big(F.bqQueryOver.label, 'per extra TB after that', C.accent)}
+        <div style={{ display: 'flex', gap: 64 }}>
+          {big(F.refreshRead.label, 'read per refresh', ENTITY.bigquery)}
+          {big(F.refreshMonth.label, 'a month at most', ENTITY.bigquery)}
+          {big(F.bqFreeQuery.label, 'free every month', C.ink)}
         </div>
-        <svg width={W + 100} height={H + 100} viewBox={`-80 -30 ${W + 100} ${H + 100}`} style={{ marginTop: 26, overflow: 'visible' }}>
-          {[0, 10, 20].map((t) => <g key={t}><line x1="0" x2={W} y1={y(t)} y2={y(t)} stroke={C.ink} strokeOpacity=".1" /><text x="-14" y={y(t) + 7} textAnchor="end" fontSize="19" className="t-mono" opacity=".5">${t}</text></g>)}
-          <text x="-14" y="-14" textAnchor="end" fontSize="18" className="t-mono" opacity=".5">bill</text>
-          {[0, 1, 2, 3, 4].map((t) => <text key={t} x={x(t)} y={H + 32} textAnchor="middle" fontSize="19" className="t-mono" opacity=".5">{t} TB</text>)}
-          <text x={W} y={H + 66} textAnchor="end" fontSize="19" className="t-mono" opacity=".5">data read by queries per month →</text>
-          <line x1="0" y1={y(0)} x2={x(1)} y2={y(0)} stroke={ENTITY.bigquery} strokeWidth="9" strokeLinecap="round" />
-          <text x={x(.5)} y={y(0) - 20} textAnchor="middle" fontSize="22" fontWeight="600" fill={ENTITY.bigquery}>free</text>
-          <line x1={x(1)} y1={y(0)} x2={x(4)} y2={y(cost(4))} stroke={C.accent} strokeWidth="4" />
-          {[2, 3, 4].map((t) => <g key={t}><circle cx={x(t)} cy={y(cost(t))} r="8" fill={C.accent} /><text x={x(t) - 14} y={y(cost(t)) - 16} textAnchor="end" fontSize="22" fontWeight="600" fill={C.accent}>{money(cost(t))}</text></g>)}
+        <svg width={FW + PW + 40} height="200" viewBox={`-10 -70 ${FW + PW + 40} 200`} style={{ marginTop: 60, overflow: 'visible' }}>
+          <defs>
+            <pattern id="pay-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="12" stroke={C.accent} strokeWidth="3" strokeOpacity=".22" /></pattern>
+          </defs>
+          <rect x={FW} y="0" width={PW} height="70" fill="url(#pay-hatch)" stroke={C.accent} strokeWidth="2.5" strokeDasharray="7 6" />
+          <rect x="0" y="0" width={FW} height="70" rx="6" fill="none" stroke={ENTITY.bigquery} strokeWidth="2.5" />
+          <rect x="0" y="0" width={qx(month)} height="70" rx="6" fill={ENTITY.bigquery} />
+          <path d={`M${qx(month) / 2} -8 L${qx(month) / 2} -40 L44 -40`} fill="none" stroke={C.ink} strokeWidth="2" />
+          <text x="54" y="-32" fontSize="24" fontWeight="600">HHC: {F.refreshMonth.label} at most, {share.toFixed(1)}% of what is free</text>
+          <text x={(qx(month) + FW) / 2} y="44" textAnchor="middle" fontSize="26" fontWeight="600" fill={ENTITY.bigquery}>Free: {Math.floor(100 - share)}% still unused</text>
+          <text x={FW + PW / 2} y="44" textAnchor="middle" fontSize="26" fontWeight="600" fill={C.accent}>Paid</text>
+          <text x={FW + PW} y="-32" textAnchor="end" fontSize="22" fontWeight="600" fill={C.accent}>{F.bqQueryOver.label} per extra TB</text>
+          {[[0, '0 GB'], [500, '500 GB'], [freeQ, '1 TB (1,024 GB)']].map(([g, l]) => <text key={l} x={qx(g)} y="106" textAnchor="middle" fontSize="20" className="t-mono" opacity=".55">{l}</text>)}
         </svg>
       </div>
       {bullets([
-        <>BigQuery charges for the <b>data a query reads</b>, not for the number of queries.</>,
-        <>A dashboard reads only the columns and tables it needs, rarely the whole warehouse.</>,
-        <>With scheduled refresh, Power BI reads BigQuery <b>only when it refreshes</b>; viewing and filtering the dashboard adds nothing.</>,
+        <>Power BI keeps its own copy of the data, so <b>viewing, filtering and clicking are free</b>.</>,
+        <>It only reads BigQuery when that copy <b>refreshes</b>, at most {F.refreshMaxDay.label} times a day.</>,
+        <>Even then, HHC would have to read about <b>{times} times more</b> before paying anything.</>,
+        <>Website traffic is {F.refreshWebShare.label} of each refresh, so it is the one to watch as data grows.</>,
       ])}
     </div>
   )
@@ -183,14 +190,14 @@ export function FreeTier({ s }) {
     <span className="mono" style={{ fontSize: 21, padding: '8px 18px', borderRadius: 20, border: `2px solid ${on ? C.ink : 'rgba(0,0,0,.2)'}`, background: on ? C.ink : 'none', color: on ? C.paper : C.ink, opacity: on ? 1 : .55, transition: 'all .5s ease' }}>{n} · {l}</span>
   )
   return (
-    <Frame s={s} theme="light" window="Per month · Google states limits in binary units (10 GiB ≈ 10.7 GB, 1 TiB ≈ 1.1 TB)" sources={['bqPricing', 'bqConsole']}>
+    <Frame s={s} theme="light" window="Per month · 1 TB = 1,024 GB" sources={['bqPricing', 'bqConsole', 'pbiLicensing']}>
       {print ? (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, height: '100%' }}>
           <div style={{ zoom: .47 }}>{storage}</div><div style={{ zoom: .47 }}>{queries}</div>
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-          <div style={{ display: 'flex', gap: 14 }}>{tab(!q, 1, 'Storage: data kept in BigQuery')}{tab(q, 2, 'Queries: data read each month')}</div>
+          <div style={{ display: 'flex', gap: 14 }}>{tab(!q, 1, 'Storage: data kept in BigQuery')}{tab(q, 2, 'Queries: data Power BI reads')}</div>
           <div style={{ flex: 1, overflow: 'hidden', marginTop: 10 }}>
             <div style={{ display: 'flex', width: 1696 * 2 + 120, gap: 120, height: '100%', transform: `translateX(${q ? -(1696 + 120) : 0}px)`, transition: 'transform .8s cubic-bezier(.65,0,.35,1)' }}>
               {storage}{queries}

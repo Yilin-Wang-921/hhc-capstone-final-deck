@@ -334,6 +334,26 @@
       "label": "0.27 GB",
       "src": "bqConsole"
     },
+    "refreshRead": {
+      "value": 0.24,
+      "label": "0.24 GB",
+      "src": "bqConsole"
+    },
+    "refreshMaxDay": {
+      "value": 8,
+      "label": "8",
+      "src": "pbiLicensing"
+    },
+    "refreshMonth": {
+      "value": 57,
+      "label": "57 GB",
+      "src": "bqConsole"
+    },
+    "refreshWebShare": {
+      "value": 63,
+      "label": "63%",
+      "src": "bqConsole"
+    },
     "bqStorageOver": {
       "value": 0.02,
       "label": "$0.02",
@@ -730,7 +750,7 @@
     "meetings": "Client meeting notes (Sep–Oct 2026); HHC data pipeline overview",
     "brief": "HHC capstone project description; Problem Definition and Scope (Sep 2026)",
     "glossary": "HHC data pipeline overview (team, Nov 2026)",
-    "bqConsole": "HHC BigQuery project, total stored data (checked Dec 2026)",
+    "bqConsole": "HHC BigQuery project, total stored data and data billed per Power BI refresh (checked Dec 2026)",
     "pbiLicensing": "Microsoft Learn: Power BI email subscriptions and export-to-file licensing (reviewed Dec 5, 2026)",
     "review": "Client review meeting (Dec 2026)",
     "repo": "Team deck repository on GitHub; build conversations with Claude (Nov–Dec 2026)"
