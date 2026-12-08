@@ -306,7 +306,7 @@ export function Handoff({ s }) {
               <Icon name={i} size={38} color={C.accentSoft} />
               <div>
                 <div className="disp" style={{ fontSize: 25, fontWeight: 600, lineHeight: 1.15 }}>{t}</div>
-                <div style={{ fontSize: 19, opacity: .65, marginTop: 8, lineHeight: 1.4 }}>{d}</div>
+                <div style={{ fontSize: 20, opacity: .65, marginTop: 8, lineHeight: 1.4 }}>{d}</div>
               </div>
             </div>
           ))}
