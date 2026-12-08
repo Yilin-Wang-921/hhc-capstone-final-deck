@@ -159,25 +159,26 @@ export function SetAside({ s }) {
   )
 }
 
-// ---------- museum case studies: map with all four described below ----------
+// ---------- museum case studies: full map, each museum's card beside it with a pointer ----------
+const CARD_W = 400, CARD_H = 208
+const CARD_AT = { nhm: [1076, 16], bm: [1076, 246], va: [1076, 476], met: [620, 522] } // card left, top on the map
+const POINT_AT = Object.fromEntries(Object.entries(CARD_AT).map(([id, [x, y]]) => [id, id === 'met' ? [x + 80, y] : [x + CARD_W, y + CARD_H / 2]]))
 export function Museums({ s }) {
   const sc = (st) => (st === 'azure' ? ENTITY.azure : st === 'bigquery' ? ENTITY.bigquery : C.grey)
   return (
-    <Frame s={s} theme="light" headClass="sm" window="Published case studies" sources={['caseStudies']} bodyStyle={{ marginTop: 28 }}>
+    <Frame s={s} theme="light" headClass="sm" window="Published case studies" sources={['caseStudies']} bodyStyle={{ marginTop: 24 }}>
       <div style={{ position: 'relative' }}>
-        <MuseumMap w={1696} h={470} />
+        <MuseumMap w={1696} h={736} pointers={POINT_AT} />
         <div style={{ position: 'absolute', left: 24, top: 18, display: 'flex', gap: 28, fontSize: 22 }} className="mono">
           <span><span style={{ color: ENTITY.azure }}>●</span> Azure</span>
           <span><span style={{ color: ENTITY.bigquery }}>●</span> BigQuery</span>
         </div>
-      </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 24, marginTop: 24 }}>
         {facts.caseStudies.map((c) => (
-          <div key={c.id} className="card" style={{ padding: '24px 24px 26px', borderLeft: `6px solid ${sc(c.stack)}` }}>
+          <div key={c.id} className="card" style={{ position: 'absolute', left: CARD_AT[c.id][0], top: CARD_AT[c.id][1], width: CARD_W, height: CARD_H, padding: '18px 22px', borderLeft: `6px solid ${sc(c.stack)}`, boxShadow: '0 6px 24px rgba(0,0,0,.07)' }}>
             <div className="kicker">{c.city}</div>
-            <h3 style={{ fontSize: 26, marginTop: 6, whiteSpace: 'nowrap' }}>{c.name}</h3>
-            <div className="mono" style={{ fontSize: 21, marginTop: 10, color: sc(c.stack) }}>{c.platform}</div>
-            <p style={{ fontSize: 23, lineHeight: 1.35, marginTop: 10 }}>{c.note}{c.budgetM ? `; budget ~$${c.budgetM}M` : ''}</p>
+            <h3 style={{ fontSize: 26, marginTop: 4, whiteSpace: 'nowrap' }}>{c.name}</h3>
+            <div className="mono" style={{ fontSize: 21, marginTop: 6, color: sc(c.stack) }}>{c.platform}</div>
+            <p style={{ fontSize: 23, lineHeight: 1.3, marginTop: 6 }}>{c.note}{c.budgetM ? `; budget ~$${c.budgetM}M` : ''}</p>
           </div>
         ))}
       </div>
