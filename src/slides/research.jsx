@@ -165,7 +165,7 @@ export function Museums({ s }) {
   return (
     <Frame s={s} theme="light" headClass="sm" window="Published case studies" sources={['caseStudies']} bodyStyle={{ marginTop: 28 }}>
       <div style={{ position: 'relative' }}>
-        <MuseumMap w={1696} h={400} />
+        <MuseumMap w={1696} h={470} />
         <div style={{ position: 'absolute', left: 24, top: 18, display: 'flex', gap: 28, fontSize: 22 }} className="mono">
           <span><span style={{ color: ENTITY.azure }}>●</span> Azure</span>
           <span><span style={{ color: ENTITY.bigquery }}>●</span> BigQuery</span>
@@ -177,7 +177,7 @@ export function Museums({ s }) {
             <div className="kicker">{c.city}</div>
             <h3 style={{ fontSize: 26, marginTop: 6, whiteSpace: 'nowrap' }}>{c.name}</h3>
             <div className="mono" style={{ fontSize: 21, marginTop: 10, color: sc(c.stack) }}>{c.platform}</div>
-            <p style={{ fontSize: 23, lineHeight: 1.35, marginTop: 10 }}>{c.note}{c.budgetM ? ` · budget ~$${c.budgetM}M` : ''}</p>
+            <p style={{ fontSize: 23, lineHeight: 1.35, marginTop: 10 }}>{c.note}{c.budgetM ? `; budget ~$${c.budgetM}M` : ''}</p>
           </div>
         ))}
       </div>
