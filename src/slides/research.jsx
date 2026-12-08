@@ -159,25 +159,27 @@ export function SetAside({ s }) {
   )
 }
 
-// ---------- museum case studies: map with clickable markers ----------
+// ---------- museum case studies: map with all four described below ----------
 export function Museums({ s }) {
-  const [pick, setPick] = useState('nhm')
-  const c = facts.caseStudies.find((x) => x.id === pick)
   const sc = (st) => (st === 'azure' ? ENTITY.azure : st === 'bigquery' ? ENTITY.bigquery : C.grey)
   return (
-    <Frame s={s} theme="light" window="Published case studies · click a museum" sources={['caseStudies']} bodyStyle={{ marginTop: 20 }}>
-      <div style={{ position: 'relative', height: '100%' }}>
-        <MuseumMap w={1696} h={660} onPick={setPick} picked={pick} />
-        <div style={{ position: 'absolute', left: 0, top: 10, display: 'flex', gap: 28, fontSize: 22 }} className="mono">
+    <Frame s={s} theme="light" headClass="sm" window="Published case studies" sources={['caseStudies']} bodyStyle={{ marginTop: 28 }}>
+      <div style={{ position: 'relative' }}>
+        <MuseumMap w={1696} h={400} />
+        <div style={{ position: 'absolute', left: 24, top: 18, display: 'flex', gap: 28, fontSize: 22 }} className="mono">
           <span><span style={{ color: ENTITY.azure }}>●</span> Azure</span>
           <span><span style={{ color: ENTITY.bigquery }}>●</span> BigQuery</span>
         </div>
-        <div className="card" style={{ position: 'absolute', left: 1000, top: 300, width: 540, borderLeft: `6px solid ${sc(c.stack)}`, boxShadow: '0 10px 40px rgba(0,0,0,.08)' }}>
-          <div className="kicker">{c.city}</div>
-          <h3 style={{ marginTop: 8 }}>{c.name}</h3>
-          <div className="mono" style={{ fontSize: 22, marginTop: 14, color: sc(c.stack) }}>{c.platform}</div>
-          <p style={{ fontSize: 24 }}>{c.note}{c.budgetM ? ` · budget ~$${c.budgetM}M` : ''}</p>
-        </div>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 24, marginTop: 24 }}>
+        {facts.caseStudies.map((c) => (
+          <div key={c.id} className="card" style={{ padding: '24px 24px 26px', borderLeft: `6px solid ${sc(c.stack)}` }}>
+            <div className="kicker">{c.city}</div>
+            <h3 style={{ fontSize: 26, marginTop: 6, whiteSpace: 'nowrap' }}>{c.name}</h3>
+            <div className="mono" style={{ fontSize: 21, marginTop: 10, color: sc(c.stack) }}>{c.platform}</div>
+            <p style={{ fontSize: 23, lineHeight: 1.35, marginTop: 10 }}>{c.note}{c.budgetM ? ` · budget ~$${c.budgetM}M` : ''}</p>
+          </div>
+        ))}
       </div>
     </Frame>
   )

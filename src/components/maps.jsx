@@ -67,15 +67,16 @@ export function SitesMap({ w = 1060, h = 740, dark = true }) {
 const land = feature(world, world.objects.countries)
 const borders = mesh(world, world.objects.countries, (a, b) => a !== b)
 /** North-Atlantic map: museum case studies (by stack colour) and peer museums (hollow). */
-export function MuseumMap({ w = 1700, h = 640, dark = false, show = 'cases', onPick, picked }) {
+export function MuseumMap({ w = 1700, h = 640, dark = false, show = 'cases' }) {
   const ink = dark ? '#f1ece4' : C.ink
-  const proj = useMemo(() => geoMercator().fitExtent([[0, 0], [w, h]], { type: 'MultiPoint', coordinates: [[-124, 50], [6, 50], [-124, 30], [6, 30], [-60, 57]] }), [w, h])
+  const proj = useMemo(() => geoMercator().fitExtent([[0, 0], [w, h]], { type: 'MultiPoint', coordinates: [[-92, 54.8], [16, 54.8], [-92, 38], [16, 38]] }), [w, h])
   const path = geoPath(proj)
   const cases = facts.caseStudies, peers = facts.peers
   const hhc = facts.sites[0]
   const stackColor = (s) => (s === 'azure' ? ENTITY.azure : s === 'bigquery' ? ENTITY.bigquery : C.grey)
   // fan out London's three museums so labels don't collide
-  const ldnOff = { nhm: [-58, 34], bm: [0, -40], va: [58, 34], met: [40, 40], mos: [60, -40] }
+  const ldnOff = { nhm: [-58, 34], bm: [0, -40], va: [58, 34], met: [40, 40] }
+  const LABEL = { nhm: ['Natural History Museum', -24, 8, 'end'], bm: ['British Museum', 0, -26, 'middle'], va: ['V&A', 24, 8, 'start'], met: ['The Met', 24, 8, 'start'] }
   return (
     <svg width={w} height={h} style={{ overflow: 'visible' }}>
       <defs><clipPath id="mm-clip"><rect width={w} height={h} /></clipPath></defs>
@@ -88,12 +89,12 @@ export function MuseumMap({ w = 1700, h = 640, dark = false, show = 'cases', onP
           <text x={x} y={y + 52} textAnchor="middle" fontSize="22" fontWeight="600" fill={C.accent}>HHC</text></g>) })()}
       {show !== 'peers' && cases.map((c) => {
         let [x, y] = proj([c.lon, c.lat]); const o = ldnOff[c.id] || [0, 0]; const bx = x + o[0], by = y + o[1]
-        const sel = picked === c.id
+        const [label, dx, dy, anchor] = LABEL[c.id] || [c.name, 24, 8, 'start']
         return (
-          <g key={c.id} className="hit" onClick={() => onPick?.(c.id)}>
+          <g key={c.id}>
             {ldnOff[c.id] && <line x1={x} y1={y} x2={bx} y2={by} stroke={ink} strokeOpacity=".35" />}
-            <circle cx={bx} cy={by} r={sel ? 20 : 15} fill={stackColor(c.stack)} stroke={sel ? ink : (dark ? '#121212' : '#fff')} strokeWidth={sel ? 3 : 2} />
-            <text x={c.id === 'met' || c.id === 'mos' ? bx + 24 : bx} y={c.id === 'met' || c.id === 'mos' ? by + 8 : by + (o[1] < 0 ? -28 : 44)} textAnchor={c.id === 'met' || c.id === 'mos' ? 'start' : 'middle'} fontSize="20" fontWeight={sel ? 700 : 500} fill={ink}>{c.id === 'nhm' ? 'NHM' : c.id === 'bm' ? 'British Museum' : c.id === 'va' ? 'V&A' : c.id === 'met' ? 'The Met' : 'Museum of Science'}</text>
+            <circle cx={bx} cy={by} r="15" fill={stackColor(c.stack)} stroke={dark ? '#121212' : '#fff'} strokeWidth="2" />
+            <text x={bx + dx} y={by + dy} textAnchor={anchor} fontSize="20" fontWeight="600" fill={ink}>{label}</text>
           </g>
         )
       })}
