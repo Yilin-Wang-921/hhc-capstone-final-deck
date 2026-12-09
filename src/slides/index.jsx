@@ -19,7 +19,7 @@ export default {
   'div-build': div('collections2.jpg', '50% 50%', true),
   architecture: B.Architecture, timeline: B.Timeline, schema: B.Schema, volume: B.Volume, validation: B.Validation, integrity: B.Integrity, smallteam: B.SmallTeam, status: B.Status, handoff: B.Handoff,
   'div-dash': div('rogers.jpg', '40% 50%'),
-  consolidate: D.Consolidate, location: D.Location, webpage: D.WebPage, period: D.Period,
+  consolidate: D.Consolidate, location: D.Location, webpage: D.WebPage, period: D.Period, zipmap: D.ZipMap,
   'div-close': div('bottles.jpg', '50% 50%'),
   looker: Cl.Looker, toolchoice: Cl.ToolChoice, beforeafter: Cl.BeforeAfter, recap: Cl.Recap, takeaways: Cl.Takeaways, limitations: Cl.Limitations, recs: Cl.Recs, future: Cl.Future, qa: Cl.QA, deliverables: Cl.Deliverables, behind: Cl.Behind,
   'app-costs': A.AppCosts, 'app-free': A.AppFree, 'app-tables': A.AppTables, 'app-grants': A.AppGrants, 'app-method': A.AppMethod, 'app-refs': A.AppRefs,

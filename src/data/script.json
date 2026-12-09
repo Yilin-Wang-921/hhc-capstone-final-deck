@@ -402,7 +402,7 @@
       "id": "consolidate",
       "section": "dash",
       "presenter": "yilin",
-      "seconds": 30,
+      "seconds": 25,
       "steps": 1,
       "headline": "Nineteen Looker Studio pages became five Power BI pages.",
       "script": "HHC's Looker Studio report has {{lookerPages}} pages, many of them copies for each site. Our Power BI report covers the same ground in {{pbiPages}} pages."
@@ -420,7 +420,7 @@
       "id": "webpage",
       "section": "dash",
       "presenter": "yilin",
-      "seconds": 30,
+      "seconds": 25,
       "steps": 0,
       "headline": "Web Analytics page",
       "script": "This is the website page. For its latest 30 days it shows {{webViews30}} page views and {{webSessions30}} sessions, with the change against the 30 days before."
@@ -429,10 +429,19 @@
       "id": "period",
       "section": "dash",
       "presenter": "yilin",
-      "seconds": 25,
+      "seconds": 20,
       "steps": 0,
       "headline": "Period selector",
-      "script": "The date window moves forward after each data refresh, and the header shows exactly which dates you are looking at. Now, what we recommend."
+      "script": "The date window moves forward after each data refresh, and the header shows exactly which dates you are looking at."
+    },
+    {
+      "id": "zipmap",
+      "section": "dash",
+      "presenter": "yilin",
+      "seconds": 35,
+      "steps": 1,
+      "headline": "The zip-code heat map now updates with one refresh.",
+      "script": "Every month, Jiajing used to load the zip-code export into ArcGIS, screenshot the map and paste it into Looker Studio. Now she drops the export into a folder and clicks Refresh, and Power BI draws the heat map itself. In October, {{zipCheckins}} check-ins came from {{zipCodes}} zip codes: about a third from Western Pennsylvania and more than half from out of state. Now, what we recommend."
     },
     {
       "id": "looker",
@@ -465,7 +474,7 @@
       "id": "takeaways",
       "section": "close",
       "presenter": "yilin",
-      "seconds": 35,
+      "seconds": 30,
       "steps": 3,
       "headline": "Key takeaways",
       "script": "The warehouse can run at $0 in year one. The reporting tool is the real cost decision, and Power BI at {{pbiYear1}} a year for ten users is worth it. And the data is already validated: our ACME totals come within 2.4 percent of HHC's own count."
@@ -474,16 +483,16 @@
       "id": "limitations",
       "section": "close",
       "presenter": "yilin",
-      "seconds": 40,
+      "seconds": 35,
       "steps": 5,
       "headline": "Limitations",
-      "script": "Shopify uses mock data, because HHC keeps its real store data private. ACME runs on its sandbox API, so check-ins are test data. The ArcGIS zip-code map is still built by hand, and so are the convention-center events, which are copied from the center's website. And BigQuery billing is on a team member's credit card, so it needs to move to HHC."
+      "script": "Shopify uses mock data, because HHC keeps its real store data private. ACME runs on its sandbox API, so check-ins are test data. The zip-code heat map now runs in Power BI, but ACME's monthly zip-code export is still saved by hand, and the convention-center events are still copied from the center's website. And BigQuery billing is on a team member's credit card, so it needs to move to HHC."
     },
     {
       "id": "recs",
       "section": "close",
       "presenter": "yilin",
-      "seconds": 40,
+      "seconds": 35,
       "steps": 3,
       "headline": "Recommendations",
       "script": "First, move the sources to live API keys: connect ACME and Shopify with HHC-owned keys, and find one for convention center events, which are entered by hand today. Second, adopt Power BI at {{pbiRate}} per person per year, and keep Looker Studio as the free fallback on the same warehouse. Third, move BigQuery billing from our team member's card to an HHC account, with a budget alert and a daily query limit."
@@ -495,7 +504,7 @@
       "seconds": 15,
       "steps": 4,
       "headline": "Future work",
-      "script": "Next, ACME and Shopify can go live, a natural handoff for the next capstone team. HHC can also automate the zip-code map, automate convention center events, and add systems like Humanitru."
+      "script": "Next, ACME and Shopify can go live, a natural handoff for the next capstone team. HHC can also load zip codes straight from ACME, automate convention center events, and add systems like Humanitru."
     },
     {
       "id": "deliverables",
@@ -504,7 +513,7 @@
       "steps": 0,
       "headline": "What HHC receives",
       "script": "Here is everything HHC receives: a working BigQuery warehouse, the Power BI dashboard, documentation so a small team can run it, our platform and pricing research, and a list of grants that could fund the next steps. Thank you; we're happy to take questions.",
-      "seconds": 30
+      "seconds": 25
     },
     {
       "id": "qa",

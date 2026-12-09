@@ -179,7 +179,7 @@ export function Limitations({ s }) {
   const it = [
     ['cart', 'Shopify is mock data', 'Used to test loading from the Shopify API; HHC keeps its real store data private.'],
     ['ticket', 'ACME uses a sandbox API', 'Check-ins come from ACME’s test environment, not live production data.'],
-    ['map', 'ArcGIS map is manual', 'The monthly zip-code map is still built by hand.'],
+    ['map', 'Zip-code export is still monthly', 'The heat map now lives in Power BI, but ACME’s monthly zip-code export is still saved by hand.'],
     ['calendar', 'Convention events are manual', 'Entered by hand from pittsburghcc.com/events; we found no API to pull them automatically.'],
     ['dollar', 'Billing is not in HHC’s name yet', 'BigQuery billing runs on a team member’s credit card and needs to move to an HHC account.'],
   ]
@@ -222,7 +222,7 @@ export function Recs({ s }) {
 
 // ---------- future work: roadmap ----------
 export function Future({ s }) {
-  const it = [['ticket', 'Go live with ACME and Shopify', 'Production connections, a handoff for the next capstone team'], ['map', 'Automate the zip-code map', 'BigQuery → ArcGIS, monthly'], ['calendar', 'Automate convention events', 'Load pittsburghcc.com/events by API instead of by hand'], ['plus', 'Add more systems', 'Humanitru, Constant Contact, through the same model']]
+  const it = [['ticket', 'Go live with ACME and Shopify', 'Production connections, a handoff for the next capstone team'], ['map', 'Load zip codes from ACME', 'Pull them into BigQuery, so the monthly export step goes away'], ['calendar', 'Automate convention events', 'Load pittsburghcc.com/events by API instead of by hand'], ['plus', 'Add more systems', 'Humanitru, Constant Contact, through the same model']]
   return (
     <Frame s={s} theme="light" window="After the project" sources={['buildLog']}>
       <svg width="1696" height="140" viewBox="0 0 1696 140" style={{ marginTop: 40 }}>

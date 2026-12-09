@@ -40,24 +40,39 @@ export function Consolidate({ s }) {
 }
 
 // ---------- location selector (interactive) ----------
+
+// ---------- framed close-up of the real Power BI UI ----------
+function RealUI({ src, alt, caption, dark = false, width = '100%' }) {
+  return (
+    <div style={{ width }}>
+      <div className="kicker" style={{ display: 'flex', alignItems: 'center', gap: 10 }}><Icon name="eye" size={24} color={dark ? C.accentSoft : C.accent} />In the Power BI dashboard</div>
+      <div style={{ marginTop: 14, borderRadius: 8, overflow: 'hidden', border: `1px solid ${dark ? 'rgba(255,255,255,.18)' : 'rgba(0,0,0,.12)'}`, boxShadow: '0 14px 40px rgba(0,0,0,.18)' }}>
+        <img src={src} alt={alt} style={{ width: '100%', display: 'block' }} />
+      </div>
+      {caption && <div style={{ fontSize: 22, opacity: .7, marginTop: 12, lineHeight: 1.4 }}>{caption}</div>}
+    </div>
+  )
+}
+
 export function Location({ s }) {
   const [site, setSite] = useState(null)
   const sites = facts.sites
   const max = Math.max(...sites.map((x) => x.avgDaily))
   return (
     <Frame s={s} theme="dark" window="Average daily check-ins, ACME Oct 2023 – Jul 2026 · click a site" sources={['pbi', 'buildLog']}>
-      <div style={{ background: '#f3eee6', color: C.ink, borderRadius: 10, padding: '40px 50px', height: '92%', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 560px', gap: 56, height: '92%' }}>
+      <div style={{ background: '#f3eee6', color: C.ink, borderRadius: 10, padding: '40px 44px', height: '100%', display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span className="disp" style={{ fontSize: 34, fontWeight: 600 }}>Attendance</span>
-          <div style={{ display: 'flex', gap: 14 }}>
+          <span className="disp" style={{ fontSize: 32, fontWeight: 600 }}>Attendance</span>
+          <div style={{ display: 'flex', gap: 10 }}>
             {sites.map((x) => (
               <button key={x.id} onClick={() => setSite(site === x.id ? null : x.id)}
-                style={{ border: `2px solid ${ENTITY[x.id]}`, background: site === x.id ? ENTITY[x.id] : 'transparent', color: site === x.id ? '#fff' : C.ink, fontSize: 22, padding: '10px 24px', borderRadius: 6, fontWeight: 600 }}>{x.name}</button>
+                style={{ border: `2px solid ${ENTITY[x.id]}`, background: site === x.id ? ENTITY[x.id] : 'transparent', color: site === x.id ? '#fff' : C.ink, fontSize: 21, padding: '10px 18px', borderRadius: 6, fontWeight: 600 }}>{x.name}</button>
             ))}
           </div>
         </div>
         <div className="mono" style={{ fontSize: 20, opacity: .55, marginTop: 14 }}>{site ? `Showing: ${sites.find((x) => x.id === site).full}` : 'Showing: all three sites'}</div>
-        <div style={{ display: 'flex', alignItems: 'flex-end', gap: 80, flex: 1, padding: '30px 60px 0' }}>
+        <div style={{ display: 'flex', alignItems: 'flex-end', gap: 50, flex: 1, padding: '30px 30px 0' }}>
           {sites.map((x) => {
             const on = !site || site === x.id
             return (
@@ -69,6 +84,10 @@ export function Location({ s }) {
             )
           })}
         </div>
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <RealUI dark src="./img/pbi-location.png" alt="Location buttons in the Power BI Attendance page" caption="Click a museum to filter every chart on the page; click it again to see all three." />
+      </div>
       </div>
     </Frame>
   )
@@ -111,13 +130,16 @@ export function Period({ s }) {
   return (
     <Frame s={s} theme="light" window={`Web data Oct 2, 2023 – ${F.ga4End.label}`} sources={['pbi', 'buildLog']}>
       <div style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'center', gap: 60 }}>
-        <div style={{ display: 'flex', gap: 30, alignItems: 'center' }}>
-          <span className="kicker">Period</span>
-          <div className="seg">{opts.map(([k, l]) => <button key={k} className={o === k ? 'on' : ''} onClick={() => setO(k)}>{l}</button>)}</div>
-        </div>
-        <div>
-          <div className="mono" style={{ fontSize: 22, opacity: .55 }}>Header label</div>
-          <div className="disp" style={{ fontSize: 76, fontWeight: 600, marginTop: 10 }}>Showing {f(start)} – {f(end)}</div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 540px', gap: 60, alignItems: 'center' }}>
+          <div>
+            <div style={{ display: 'flex', gap: 30, alignItems: 'center' }}>
+              <span className="kicker">Period</span>
+              <div className="seg">{opts.map(([k, l]) => <button key={k} className={o === k ? 'on' : ''} onClick={() => setO(k)}>{l}</button>)}</div>
+            </div>
+            <div className="mono" style={{ fontSize: 22, opacity: .55, marginTop: 54 }}>Header label</div>
+            <div className="disp" style={{ fontSize: 54, fontWeight: 600, marginTop: 10, whiteSpace: 'nowrap' }}>Showing {f(start)} – {f(end)}</div>
+          </div>
+          <RealUI src="./img/pbi-period.png" alt="Period dropdown and date label in the Power BI header" caption="The dropdown and the date label sit in every page header." />
         </div>
         <div>
           <div style={{ position: 'relative', height: 56, background: 'rgba(0,0,0,.06)', borderRadius: 4 }}>
@@ -126,6 +148,38 @@ export function Period({ s }) {
           <div className="mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: 20, opacity: .55, marginTop: 12 }}>
             <span>Oct 2023</span><span>2024</span><span>2025</span><span>{F.ga4End.label} · latest refresh</span>
           </div>
+        </div>
+      </div>
+    </Frame>
+  )
+}
+
+// ---------- zip-code heat map ----------
+export function ZipMap({ s }) {
+  const stats = [[F.zipCheckins.label, 'check-ins with a zip code'], [F.zipCodes.label, 'zip codes'], [F.zipWestPA.label, 'from Western PA'], [F.zipOutState.label, 'from out of state']]
+  return (
+    <Frame s={s} theme="light" window="October 2026 · ACME zip-code export" sources={['zipExport', 'pbi']}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 640px', gap: 56, height: '100%' }}>
+        <div style={{ justifySelf: 'center', height: '100%', aspectRatio: '666 / 626', maxWidth: '100%', borderRadius: 8, overflow: 'hidden', border: '1px solid rgba(0,0,0,.12)', boxShadow: '0 20px 60px rgba(0,0,0,.16)', alignSelf: 'start' }}>
+          <img src="./img/pbi-zip.png" alt="Power BI zip-code heat map" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '22px 30px' }}>
+            {stats.map(([n, l], k) => (
+              <div key={l} style={{ borderTop: `3px solid ${k ? C.ink : C.accent}`, paddingTop: 12 }}>
+                <div className="hero" style={{ fontSize: 64, color: k ? C.ink : C.accent }}>{n}</div>
+                <div style={{ fontSize: 22, opacity: .72, marginTop: 4 }}>{l}</div>
+              </div>
+            ))}
+          </div>
+          <div className="card" style={{ padding: '22px 28px', marginTop: 8 }}>
+            <div className="kicker">Before · every month</div>
+            <div style={{ fontSize: 24, marginTop: 8, lineHeight: 1.4 }}>Load the export into ArcGIS, screenshot the map, paste it into Looker Studio</div>
+          </div>
+          <R at={1} className="card" style={{ padding: '22px 28px', borderLeft: `6px solid ${C.accent}` }}>
+            <div className="kicker" style={{ color: C.accent, opacity: 1 }}>Now</div>
+            <div style={{ fontSize: 24, marginTop: 8, lineHeight: 1.4 }}>Save the export into a folder and click <b>Refresh</b>; Power BI draws the heat map</div>
+          </R>
         </div>
       </div>
     </Frame>

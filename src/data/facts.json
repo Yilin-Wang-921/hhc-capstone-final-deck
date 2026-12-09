@@ -363,6 +363,31 @@
       "value": "2019-07-01/2027-12-31",
       "label": "Jul 2019 – Dec 2027",
       "src": "buildLog"
+    },
+    "zipCheckins": {
+      "value": 9906,
+      "label": "9,906",
+      "src": "zipExport"
+    },
+    "zipCodes": {
+      "value": 2478,
+      "label": "2,478",
+      "src": "zipExport"
+    },
+    "zipWestPA": {
+      "value": 34.3,
+      "label": "34%",
+      "src": "zipExport"
+    },
+    "zipOutState": {
+      "value": 53.7,
+      "label": "54%",
+      "src": "zipExport"
+    },
+    "zipMapped": {
+      "value": 98.2,
+      "label": "98%",
+      "src": "zipExport"
     }
   },
   "platforms": [
@@ -753,7 +778,8 @@
     "bqConsole": "HHC BigQuery project, total stored data and data billed per Power BI refresh (checked Dec 2026)",
     "pbiLicensing": "Microsoft Learn: Power BI email subscriptions and export-to-file licensing (reviewed Dec 5, 2026)",
     "review": "Client review meeting (Dec 2026)",
-    "repo": "Team deck repository on GitHub; build conversations with Claude (Nov–Dec 2026)"
+    "repo": "Team deck repository on GitHub; build conversations with Claude (Nov–Dec 2026)",
+    "zipExport": "ACME zip-code export, Oct 2026 (Power BI Zip Codes page)"
   },
   "references": [
     [
@@ -889,7 +915,8 @@
     "bqConsole": "HHC BigQuery console (Dec 2026)",
     "pbiLicensing": "Microsoft Learn: Power BI licensing (Dec 2026)",
     "review": "Client review meeting (Dec 2026)",
-    "repo": "Team deck repository (GitHub)"
+    "repo": "Team deck repository (GitHub)",
+    "zipExport": "ACME zip-code export (Oct 2026)"
   },
   "client": {
     "founded": 1879,
