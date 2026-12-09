@@ -244,16 +244,6 @@
       "label": "0",
       "src": "buildLog"
     },
-    "matchFY25": {
-      "value": -0.6,
-      "label": "−0.6%",
-      "src": "buildLog"
-    },
-    "matchFY26": {
-      "value": -2.4,
-      "label": "−2.4%",
-      "src": "buildLog"
-    },
     "adsCampaigns": {
       "value": 9,
       "label": "9",
@@ -388,6 +378,16 @@
       "value": 98.2,
       "label": "98%",
       "src": "zipExport"
+    },
+    "acmeFY25": {
+      "value": 196184,
+      "label": "196,184",
+      "src": "buildLog"
+    },
+    "acmeFY26": {
+      "value": 204629,
+      "label": "204,629",
+      "src": "buildLog"
     }
   },
   "platforms": [

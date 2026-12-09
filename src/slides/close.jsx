@@ -133,7 +133,7 @@ export function Recap({ s }) {
 export function Takeaways({ s }) {
   const card = { display: 'flex', flexDirection: 'column', padding: 44 }
   return (
-    <Frame s={s} theme="dark" window="Year-one costs · validation FY25–FY26" sources={['research', 'buildLog']}>
+    <Frame s={s} theme="dark" window="Year-one costs · integrity checks" sources={['research', 'buildLog']}>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 36, height: '100%', alignItems: 'center' }}>
         <R at={1} className="card" style={card}>
           <div className="kicker">01 · Cost</div>
@@ -158,16 +158,11 @@ export function Takeaways({ s }) {
         <R at={3} className="card" style={card}>
           <div className="kicker">03 · Trust</div>
           <div style={{ height: 300, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 22 }}>
-            {[['FY25', F.matchFY25.label, .6], ['FY26', F.matchFY26.label, 2.4]].map(([fy, l, v]) => (
-              <div key={fy}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 22 }}><span className="mono" style={{ opacity: .65 }}>{fy}</span><span className="disp" style={{ fontSize: 44, fontWeight: 600, color: C.accentSoft }}>{l}</span></div>
-                <div style={{ height: 10, background: 'rgba(255,255,255,.1)', marginTop: 8, borderRadius: 2 }}><div style={{ width: `${(v / 5) * 100}%`, height: '100%', background: C.accentSoft, borderRadius: 2 }} /></div>
-              </div>
-            ))}
-            <div className="mono" style={{ fontSize: 20, opacity: .5 }}>our total vs HHC’s own count · bar scale 0–5%</div>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 18 }}><span className="hero" style={{ fontSize: 150, lineHeight: 1, color: C.accentSoft }}>{F.orphans.label}</span><span style={{ fontSize: 26, opacity: .75 }}>broken links</span></div>
+            <div className="mono" style={{ fontSize: 20, opacity: .5 }}>across {F.refChecks.label} integrity checks</div>
           </div>
-          <h3>Data validated against HHC’s own numbers</h3>
-          <p>Our yearly ACME totals are within 2.4% of the totals HHC counts itself.</p>
+          <h3>Every record links up</h3>
+          <p>Each check-in ties to a date and a site, so the Power BI totals can be trusted.</p>
         </R>
       </div>
     </Frame>

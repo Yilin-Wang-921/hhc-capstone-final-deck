@@ -172,7 +172,7 @@ export function Volume({ s }) {
   )
 }
 
-// ---------- validation: monthly line + match ----------
+// ---------- validation: monthly line + yearly totals ----------
 export function Validation({ s }) {
   const m = facts.monthlyAttendance
   const { on, off, el } = useTip()
@@ -180,7 +180,7 @@ export function Validation({ s }) {
   const x = (i) => (i / 11) * W, y = (v) => H - (v / max) * H
   const line = (arr) => arr.map((v, i) => `${i ? 'L' : 'M'}${x(i)},${y(v)}`).join(' ')
   return (
-    <Frame s={s} theme="light" window="Fiscal years Jul–Jun · all three sites" sources={['looker', 'buildLog']}>
+    <Frame s={s} theme="light" window="Fiscal years Jul–Jun · all three sites" sources={['buildLog']}>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 440px', gap: 60, height: '100%' }}>
         <div style={{ position: 'relative' }}>
           <svg width="1200" height="560" viewBox="-90 -20 1200 560" style={{ overflow: 'visible' }}>
@@ -197,15 +197,15 @@ export function Validation({ s }) {
           </svg>
           {el}
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 34 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 34, paddingLeft: 36 }}>
           <div>
-            <div className="kicker">Our total vs HHC’s own count</div>
-            <div style={{ fontSize: 22, opacity: .7, marginTop: 10, lineHeight: 1.4 }}>Yearly ACME attendance in our warehouse, compared with HHC’s separate weekly summary. Negative = we count slightly fewer.</div>
+            <div className="kicker">ACME check-ins in the warehouse</div>
+            <div style={{ fontSize: 22, opacity: .7, marginTop: 10, lineHeight: 1.4 }}>Yearly totals, all three sites. Hover a point for the monthly count.</div>
           </div>
-          {[['FY25', F.matchFY25.label], ['FY26', F.matchFY26.label]].map(([fy, v]) => (
+          {[['FY25', F.acmeFY25.label], ['FY26', F.acmeFY26.label]].map(([fy, v]) => (
             <div key={fy} style={{ borderTop: `4px solid ${ENTITY[fy]}`, paddingTop: 18 }}>
-              <div className="mono" style={{ fontSize: 22, opacity: .6 }}>{fy} difference</div>
-              <div className="hero" style={{ fontSize: 110, color: fy === 'FY26' ? C.accent : C.ink, marginTop: 8 }}>{v}</div>
+              <div className="mono" style={{ fontSize: 22, opacity: .6 }}>{fy} check-ins</div>
+              <div className="hero" style={{ fontSize: 100, color: fy === 'FY26' ? C.accent : C.ink, marginTop: 8 }}>{v}</div>
             </div>
           ))}
         </div>

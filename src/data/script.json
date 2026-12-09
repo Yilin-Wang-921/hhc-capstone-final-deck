@@ -349,8 +349,8 @@
       "presenter": "sneha",
       "seconds": 50,
       "steps": 0,
-      "headline": "ACME attendance matches HHC's own weekly summary within 2.4%.",
-      "script": "To check the warehouse, we compared our yearly ACME attendance totals with the totals in HHC's own weekly summary, which is counted separately. Our numbers came out 0.6 percent lower for fiscal 2025 and 2.4 percent lower for fiscal 2026, so the warehouse closely matches what HHC already reports."
+      "headline": "ACME attendance follows the same seasonal pattern every year.",
+      "script": "With ACME check-ins in one warehouse, we can line up each fiscal year month by month. Fiscal 2025 and fiscal 2026 have the same shape: a summer peak, a winter low around January, then a climb back in spring. The warehouse holds {{acmeFY25}} check-ins for fiscal 2025 and {{acmeFY26}} for fiscal 2026. Staff can now see this pattern in Power BI without rebuilding it by hand."
     },
     {
       "id": "integrity",
@@ -477,7 +477,7 @@
       "seconds": 30,
       "steps": 3,
       "headline": "Key takeaways",
-      "script": "The warehouse can run at $0 in year one. The reporting tool is the real cost decision, and Power BI at {{pbiYear1}} a year for ten users is worth it. And the data is already validated: our ACME totals come within 2.4 percent of HHC's own count."
+      "script": "The warehouse can run at $0 in year one. The reporting tool is the real cost decision, and Power BI at {{pbiYear1}} a year for ten users is worth it. And the data passed our integrity checks: {{orphans}} broken links across {{refChecks}} checks."
     },
     {
       "id": "limitations",

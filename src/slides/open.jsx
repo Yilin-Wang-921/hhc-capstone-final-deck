@@ -76,7 +76,7 @@ const fmtMin = (t) => (t ? `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '
 // ---------- 3 findings: three hero numbers as horizontal bands ----------
 export function Findings({ s }) {
   const items = [
-    { n: F.acmeCheckins.label, k: 'Built', t: 'ACME check-ins in one warehouse', d: <>Annual totals within <b>2.4%</b> of HHC's own weekly summary</>, c: C.accentSoft },
+    { n: F.acmeCheckins.label, k: 'Built', t: 'ACME check-ins in one warehouse', d: <>Every record links to a date and a site: <b>{F.orphans.label}</b> broken links</>, c: C.accentSoft },
     { n: '$0', k: 'Cost', t: 'Warehouse cost in year one', d: <>Power BI adds <b>{F.pbiYear1.label}/yr</b> for {F.pbiUsers.label} users</>, c: '#f1ece4' },
     { n: <>{F.lookerPages.label}<span style={{ opacity: .35, margin: '0 .18em', fontSize: '.7em', verticalAlign: '.12em' }}>→</span>{F.pbiPages.label}</>, k: 'Simplified', t: 'Report pages', d: <>One page per topic, with a location selector instead of per-site copies</>, c: '#f1ece4' },
   ]

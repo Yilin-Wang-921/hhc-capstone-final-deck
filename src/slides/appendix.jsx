@@ -81,7 +81,6 @@ export function AppGrants({ s }) {
 export function AppMethod({ s }) {
   const items = [
     ['Year-one cost', `Platform, connector and licence charges for the first year. Power BI assumes ${F.pbiUsers.label} Pro users at the nonprofit rate of ${F.pbiRate.label}. Labor is excluded.`],
-    ['Validation', `Annual ACME totals in the warehouse compared with HHC's independent weekly summary: ${F.matchFY25.label} (FY25) and ${F.matchFY26.label} (FY26).`],
     ['Referential checks', `${F.refChecks.label} checks that every fact row joins to a date (and attendance to a site); ${F.orphans.label} orphan keys found.`],
     ['Operating days', `${F.calendarDays.label} calendar days minus ${F.closedDays.label} shared holidays when all sites close (New Year’s, Easter, Thanksgiving, Christmas) = ${F.operatingDays.label}. Closures at only one site are not included.`],
     ['Fit score', 'Five criteria scored 2 (strong), 1 (partial) or 0 (none), out of 10. Team judgment from vendor documentation.'],
