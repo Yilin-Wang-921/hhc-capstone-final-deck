@@ -189,8 +189,8 @@ export function FreeTier({ s }) {
       </div>
       {bullets([
         <>Opening or filtering the dashboard <b>does not trigger a refresh</b>; Power BI shows its own copy of the data.</>,
-        <>Power BI refreshes that copy a <b>maximum of {F.refreshMaxDay.label} times a day</b>.</>,
-        <>Each refresh only queries the report-ready tables in <b>hhc_marts</b>.</>,
+        <>Power BI allows a <b>maximum of {F.refreshMaxDay.label} refreshes a day</b>.</>,
+        <>Each refresh only queries tables in <b>hhc_marts</b>.</>,
         <>Website traffic is {F.refreshWebShare.label} of each refresh, so it is the one to watch as data grows.</>,
       ])}
     </div>
