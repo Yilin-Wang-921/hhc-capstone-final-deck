@@ -404,8 +404,8 @@
       "presenter": "yilin",
       "seconds": 25,
       "steps": 1,
-      "headline": "Nineteen Looker Studio pages became five Power BI pages.",
-      "script": "HHC's Looker Studio report has {{lookerPages}} pages, many of them copies for each site. Our Power BI report covers the same ground in {{pbiPages}} pages."
+      "headline": "Nineteen Looker Studio pages became seven Power BI pages.",
+      "script": "HHC's Looker Studio report has {{lookerPages}} pages, many of them copies for each site. Our Power BI report covers the same ground, plus site trends and the zip-code map, in {{pbiPages}} pages."
     },
     {
       "id": "location",

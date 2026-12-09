@@ -105,8 +105,8 @@
       "src": "looker"
     },
     "pbiPages": {
-      "value": 5,
-      "label": "5",
+      "value": 7,
+      "label": "7",
       "src": "pbi"
     },
     "platforms": {

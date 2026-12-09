@@ -2,11 +2,11 @@ import React, { useState } from 'react'
 import { Frame, R, Icon, useStep } from '../engine/core.jsx'
 import { F, facts, C, ENTITY } from '../data/index.js'
 
-// ---------- 19 → 5 pages ----------
+// ---------- 19 → 7 pages ----------
 export function Consolidate({ s }) {
   const step = useStep()
   const groups = [['Web', 3], ['Ads', 3], ['Shop', 2], ['Attendance', 8], ['Trends', 3]]
-  const pbi = ['Web Analytics', 'Google Ads', 'Shop', 'Attendance', 'Attendance Trends']
+  const pbi = ['Web Analytics', 'Google Ads', 'Shop', 'Attendance', 'Attendance Trends', 'Site Trends', 'Zip Codes']
   return (
     <Frame s={s} theme="light" window="Report structure, Nov 2026" sources={['looker', 'pbi']}>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 140px 1fr', alignItems: 'center', height: '100%' }}>
@@ -25,11 +25,11 @@ export function Consolidate({ s }) {
         <div style={{ textAlign: 'center' }}><Icon name="arrow" size={70} color={C.accent} /></div>
         <R at={1}>
           <div className="kicker">Power BI · {F.pbiPages.label} pages</div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 30 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 24 }}>
             {pbi.map((p, k) => (
-              <div key={p} style={{ height: 84, background: C.ink, color: '#fff', borderRadius: 4, display: 'flex', alignItems: 'center', padding: '0 28px', gap: 20, borderLeft: `8px solid ${k === 3 ? C.accent : ENTITY.powerbi}` }}>
+              <div key={p} style={{ height: 64, background: C.ink, color: '#fff', borderRadius: 4, display: 'flex', alignItems: 'center', padding: '0 28px', gap: 20, borderLeft: `8px solid ${k === 3 ? C.accent : ENTITY.powerbi}` }}>
                 <span className="mono" style={{ fontSize: 20, opacity: .55 }}>0{k + 1}</span>
-                <span className="disp" style={{ fontSize: 30, fontWeight: 600 }}>{p}</span>
+                <span className="disp" style={{ fontSize: 27, fontWeight: 600 }}>{p}</span>
               </div>
             ))}
           </div>
