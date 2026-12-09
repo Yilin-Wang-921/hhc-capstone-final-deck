@@ -330,8 +330,8 @@
       "src": "pbiRate"
     },
     "hhcStorage": {
-      "value": 0.27,
-      "label": "0.27 GB",
+      "value": 0.3,
+      "label": "0.3 GB",
       "src": "bqConsole"
     },
     "refreshRead": {

@@ -50,13 +50,22 @@ export function AppTables({ s }) {
     ['dim_product', 'Shopify products (mock)', `${F.shopifyProducts.label} products`, F.shopifyProducts.label, 10],
   ]
   return (
-    <Frame s={s} theme="light" head={s.headline} headClass="sm" window="Marts layer, Dec 2026" sources={['buildLog', 'bqConsole']} bodyStyle={{ marginTop: 28 }}>
-      <Table head={['Table', 'Contents', 'Volume', 'Rows', 'Read per refresh']} widths="385px 425px 1fr 150px 240px" size={21} pad={7}
+    <Frame s={s} theme="light" head={s.headline} headClass="sm" window="Marts layer, Dec 2026" sources={['buildLog', 'bqConsole']} bodyStyle={{ marginTop: 22 }}>
+      <Table head={['Table', 'Contents', 'Volume', 'Rows', 'Read per refresh']} widths="385px 425px 1fr 150px 240px" size={21} pad={3}
         rows={[
           ...rows.map(([n, d, v, r, mb]) => [<span className="mono">{n}</span>, d, v, r, `${mb} MB`]),
           ['Total', <b>{rows.length} tables</b>, '', '', <b>{rows.reduce((x, r) => x + r[4], 0)} MB (~{F.refreshRead.label})</b>],
         ]} />
-      <div style={{ fontSize: 21, marginTop: 18, opacity: .75 }}>BigQuery counts at least 10 MB per table; dim_date and dim_site read no stored data, so they count as 0.</div>
+      <div style={{ fontSize: 20, marginTop: 10, opacity: .75 }}>BigQuery counts at least 10 MB per table; dim_date and dim_site read no stored data, so they count as 0.</div>
+      <div style={{ margin: '28px 0 12px', fontSize: 21 }}>
+        <span className="disp" style={{ fontSize: 28, fontWeight: 600, marginRight: 20 }}>Where the storage comes from</span>
+        All of it is in hhc_raw. The tables above are views, so they store nothing themselves.
+      </div>
+      <Table head={['Source', 'Google Analytics', 'Google Ads', 'ACME check-ins', 'All others', 'Total']} widths="250px 300px 270px 300px 270px 1fr" size={21} pad={3}
+        rows={[
+          ['Storage', '160 MB', '120 MB', '18 MB', 'Under 1 MB', <b>299 MB (~{F.hhcStorage.label})</b>],
+          ['Share', '54%', '40%', '6%', 'Under 1%', <b>100%</b>],
+        ]} />
     </Frame>
   )
 }

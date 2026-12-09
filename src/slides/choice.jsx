@@ -145,13 +145,13 @@ export function FreeTier({ s }) {
           <rect x="0" y="0" width={MW} height="60" rx="6" fill="none" stroke={ENTITY.bigquery} strokeWidth="2.5" />
           <rect x="0" y="0" width={Math.max(mx(used), 8)} height="60" rx="6" fill={ENTITY.bigquery} />
           <path d={`M${Math.max(mx(used), 8) / 2} -8 L${Math.max(mx(used), 8) / 2} -40 L40 -40`} fill="none" stroke={C.ink} strokeWidth="2" />
-          <text x="52" y="-32" fontSize="24" fontWeight="600">HHC: {F.hhcStorage.label}, {(used / free * 100).toFixed(1)}% of the free allowance</text>
+          <text x="52" y="-32" fontSize="24" fontWeight="600">HHC: {F.hhcStorage.label}, {Math.round(used / free * 100)}% of the free allowance</text>
           {[0, 2, 4, 6, 8, 10].map((t) => <text key={t} x={mx(t)} y="96" textAnchor={t ? 'middle' : 'start'} fontSize="20" className="t-mono" opacity=".55">{t} GB</text>)}
         </svg>
       </div>
       {bullets([
-        <>That {F.hhcStorage.label} holds everything we loaded: about <b>1.6 million rows</b> of web traffic and ACME check-ins, plus the calendar, weather and shop tables (slide {slideNo('volume')}).</>,
-        <>It is only {(used / free * 100).toFixed(1)}% of the free {F.bqFreeStorage.label}, so there is still <b>a long way to go</b>.</>,
+        <>That {F.hhcStorage.label} holds everything we loaded: about <b>1.6 million rows</b> of web traffic and ACME check-ins, plus the Google Ads, weather and shop tables (slide {slideNo('volume')}).</>,
+        <>It is only {Math.round(used / free * 100)}% of the free {F.bqFreeStorage.label}, so there is still <b>a long way to go</b>.</>,
         <>Beyond {F.bqFreeStorage.label}, storage costs about <b>{F.bqStorageOver.label} per GB a month</b>.</>,
       ])}
     </div>
