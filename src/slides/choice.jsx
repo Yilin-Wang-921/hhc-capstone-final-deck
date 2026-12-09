@@ -117,10 +117,10 @@ export function FreeTier({ s }) {
   const MW = 820, mx = (v) => (v / free) * MW
   // queries: one month at Power BI Pro's maximum refresh schedule vs. the free 1 TB (1,024 GB)
   const month = F.refreshMonth.value, freeQ = F.bqFreeQuery.value * 1024
-  const W = 770, H = 250, maxT = 2, maxC = 7
+  const W = 770, H = 250, maxT = 4, maxC = 22
   const x = (tb) => (tb / maxT) * W, y = (usd) => H - (usd / maxC) * H
-  const here = x(month / freeQ), limit = x(1), top = F.bqQueryOver.value // bill at 2 TB
-  const share = (month / freeQ) * 100, times = Math.round(freeQ / month)
+  const here = x(month / freeQ), limit = x(1), bill = (tb) => Math.max(0, tb - 1) * F.bqQueryOver.value
+  const share = (month / freeQ) * 100
   const q = step >= 1
   const big = (n, l, col) => (
     <div><div className="hero" style={{ fontSize: 80, color: col }}>{n}</div><div style={{ fontSize: 24, opacity: .7, marginTop: 4 }}>{l}</div></div>
@@ -165,32 +165,32 @@ export function FreeTier({ s }) {
           {big(F.refreshMonth.label, 'a month at most', ENTITY.powerbi)}
           {big(F.bqFreeQuery.label, 'free every month', C.ink)}
         </div>
-        <svg width={W + 100} height={H + 110} viewBox={`-70 -30 ${W + 100} ${H + 110}`} style={{ marginTop: 34, overflow: 'visible' }}>
+        <svg width={W + 100} height={H + 118} viewBox={`-70 -30 ${W + 100} ${H + 118}`} style={{ marginTop: 34, overflow: 'visible' }}>
           <rect x="0" y="0" width={limit} height={H} fill={ENTITY.powerbi} opacity=".1" />
           <rect x={limit} y="0" width={W - limit} height={H} fill={C.accent} opacity=".07" />
           <text x="18" y="34" fontSize="24" fontWeight="600">Free</text>
           <text x={limit + 18} y="34" fontSize="24" fontWeight="600" fill={C.accent}>Paid: {F.bqQueryOver.label} per extra TB</text>
           <line x1={limit} x2={limit} y1="0" y2={H} stroke={C.accent} strokeWidth="2" strokeDasharray="7 6" />
-          {[0, 5].map((v) => <text key={v} x="-14" y={y(v) + 7} textAnchor="end" fontSize="20" className="t-mono" opacity=".55">${v}</text>)}
+          {[0, 10, 20].map((v) => <text key={v} x="-14" y={y(v) + 7} textAnchor="end" fontSize="20" className="t-mono" opacity=".55">${v}</text>)}
           <text x="-14" y="-8" textAnchor="end" fontSize="20" className="t-mono" opacity=".55">bill</text>
-          {[0, 1, 2].map((v) => <text key={v} x={x(v)} y={H + 34} textAnchor={v ? 'middle' : 'start'} fontSize="20" className="t-mono" opacity=".55">{v} TB</text>)}
-          <text x={W} y={H + 68} textAnchor="end" fontSize="20" className="t-mono" opacity=".55">data read per month →</text>
+          {[0, 1, 2, 3, 4].map((v) => <text key={v} x={x(v)} y={H + 42} textAnchor={v ? 'middle' : 'start'} fontSize="20" className="t-mono" opacity=".55">{v} TB</text>)}
+          <text x={W} y={H + 76} textAnchor="end" fontSize="20" className="t-mono" opacity=".55">data read per month →</text>
           <line x1="0" y1={H} x2={limit} y2={H} stroke={ENTITY.powerbi} strokeWidth="8" strokeLinecap="round" />
-          <line x1={limit} y1={H} x2={W} y2={y(top)} stroke={C.accent} strokeWidth="4" />
-          <circle cx={W} cy={y(top)} r="8" fill={C.accent} />
+          <line x1={limit} y1={H} x2={W} y2={y(bill(maxT))} stroke={C.accent} strokeWidth="4" />
+          {[2, 3, 4].map((v) => <g key={v}><circle cx={x(v)} cy={y(bill(v))} r="8" fill={C.accent} /><text x={x(v) - 14} y={y(bill(v)) - 14} textAnchor="end" fontSize="22" fontWeight="600" fill={C.accent}>{money(bill(v))}</text></g>)}
           <line x1={here + 26} x2={limit - 14} y1={H - 34} y2={H - 34} stroke={C.ink} strokeWidth="2" />
           <path d={`M${limit - 24} ${H - 41} L${limit - 12} ${H - 34} L${limit - 24} ${H - 27}`} fill="none" stroke={C.ink} strokeWidth="2" />
-          <text x={(here + limit) / 2 + 8} y={H - 48} textAnchor="middle" fontSize="22">{Math.floor(100 - share)}% still unused</text>
+          <text x={(here + limit) / 2 + 8} y={H - 48} textAnchor="middle" fontSize="22">{Math.floor(100 - share)}% unused</text>
           <line x1={here} x2={here} y1={H - 14} y2={H - 108} stroke={C.ink} strokeWidth="2" />
           <text x={here} y={H - 148} fontSize="28" fontWeight="700">HHC is here</text>
-          <text x={here} y={H - 118} fontSize="22">{F.refreshMonth.label} a month at most, $0</text>
+          <text x={here} y={H - 118} fontSize="22">{F.refreshMonth.label}, $0</text>
           <circle cx={here} cy={H} r="15" fill={ENTITY.powerbi} stroke={C.ink} strokeWidth="3" />
         </svg>
       </div>
       {bullets([
-        <>Power BI keeps its own copy of the data, so <b>viewing, filtering and clicking are free</b>.</>,
-        <>It only reads BigQuery when that copy <b>refreshes</b>, at most {F.refreshMaxDay.label} times a day.</>,
-        <>Even then, HHC would have to read about <b>{times} times as much</b> before paying anything.</>,
+        <>Opening or filtering the dashboard <b>does not trigger a refresh</b>; Power BI shows its own copy of the data.</>,
+        <>Power BI refreshes that copy a <b>maximum of {F.refreshMaxDay.label} times a day</b>.</>,
+        <>Each refresh only queries the report-ready tables in <b>hhc_marts</b>.</>,
         <>Website traffic is {F.refreshWebShare.label} of each refresh, so it is the one to watch as data grows.</>,
       ])}
     </div>
