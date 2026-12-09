@@ -555,13 +555,23 @@
       "script": ""
     },
     {
+      "id": "app-checks",
+      "section": "appendix",
+      "presenter": null,
+      "seconds": 0,
+      "steps": 0,
+      "appendix": true,
+      "headline": "Appendix D · The 9 integrity checks",
+      "script": ""
+    },
+    {
       "id": "app-grants",
       "section": "appendix",
       "presenter": null,
       "seconds": 0,
       "steps": 0,
       "appendix": true,
-      "headline": "Appendix D · Grants HHC could apply for",
+      "headline": "Appendix E · Grants HHC could apply for",
       "script": ""
     },
     {
@@ -571,7 +581,7 @@
       "seconds": 0,
       "steps": 0,
       "appendix": true,
-      "headline": "Appendix E · Methods, definitions and assumptions",
+      "headline": "Appendix F · Methods, definitions and assumptions",
       "script": ""
     },
     {
@@ -581,7 +591,7 @@
       "seconds": 0,
       "steps": 0,
       "appendix": true,
-      "headline": "Appendix F · References",
+      "headline": "Appendix G · References",
       "script": ""
     },
     {
@@ -591,7 +601,7 @@
       "seconds": 0,
       "steps": 0,
       "appendix": true,
-      "headline": "Appendix G · How we built this presentation",
+      "headline": "Appendix H · How we built this presentation",
       "script": ""
     }
   ]

@@ -70,6 +70,28 @@ export function AppTables({ s }) {
   )
 }
 
+export function AppChecks({ s }) {
+  const rows = [
+    ['ACME daily attendance', 'date', 'Check-ins per day'],
+    ['ACME daily attendance', 'museum', 'Which site each check-in was at'],
+    ['HHC weekly summary', 'museum', 'HHC’s own weekly attendance report'],
+    ['Pittsburgh daily context', 'date', 'Weather, holidays, convention events'],
+    ['GA4 web traffic', 'date', 'Website visits'],
+    ['Google Ads spend', 'date', 'Daily ad cost and clicks'],
+    ['Shop sales', 'date', 'Shopify orders'],
+    ['Shop sales', 'product', 'What was sold'],
+    ['RAD Staycation tickets', 'date', 'Weekly RAD tickets redeemed'],
+  ].map((r, i) => [String(i + 1).padStart(2, '0'), ...r, '0'])
+  return (
+    <Frame s={s} theme="light" head={s.headline} headClass="sm" window="Final audit after Google Ads was added, Nov 2026" sources={['buildLog']}>
+      <Table head={['#', 'Table checked', 'Must match a real…', 'What it holds', 'Broken links']} widths="70px 400px 300px 1fr 200px" size={22} pad={9} rows={rows} />
+      <div style={{ fontSize: 22, opacity: .75, marginTop: 22, lineHeight: 1.45 }}>
+        Each check confirms that every row links to a real date, museum or product, so nothing loaded is dropped when Power BI groups by day, site or product. These checks test how the warehouse is wired; they do not compare our totals with HHC’s separately kept counts.
+      </div>
+    </Frame>
+  )
+}
+
 export function AppGrants({ s }) {
   return (
     <Frame s={s} theme="light" head={s.headline} headClass="sm" window="None guaranteed · confirm with funders" sources={['grants']}>
@@ -81,7 +103,7 @@ export function AppGrants({ s }) {
 export function AppMethod({ s }) {
   const items = [
     ['Year-one cost', `Platform, connector and licence charges for the first year. Power BI assumes ${F.pbiUsers.label} Pro users at the nonprofit rate of ${F.pbiRate.label}. Labor is excluded.`],
-    ['Referential checks', `${F.refChecks.label} checks that every fact row joins to a date (and attendance to a site); ${F.orphans.label} orphan keys found.`],
+    ['Referential checks', `${F.refChecks.label} checks that every fact row joins to a date (and attendance to a site); ${F.orphans.label} orphan keys found (see Appendix D).`],
     ['Operating days', `${F.calendarDays.label} calendar days minus ${F.closedDays.label} shared holidays when all sites close (New Year’s, Easter, Thanksgiving, Christmas) = ${F.operatingDays.label}. Closures at only one site are not included.`],
     ['Fit score', 'Five criteria scored 2 (strong), 1 (partial) or 0 (none), out of 10. Team judgment from vendor documentation.'],
     ['Fiscal year', 'July to June. FY26 = Jul 2025 – Jun 2026.'],
