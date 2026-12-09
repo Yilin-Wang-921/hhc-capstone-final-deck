@@ -584,16 +584,6 @@
       "appendix": true,
       "headline": "Appendix G · How we built this presentation",
       "script": ""
-    },
-    {
-      "id": "app-marts",
-      "section": "appendix",
-      "presenter": null,
-      "seconds": 0,
-      "steps": 0,
-      "appendix": true,
-      "headline": "Appendix H · Storage and query size by table",
-      "script": ""
     }
   ]
 }
