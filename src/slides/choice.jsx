@@ -117,7 +117,9 @@ export function FreeTier({ s }) {
   const MW = 820, mx = (v) => (v / free) * MW
   // queries: one month at Power BI Pro's maximum refresh schedule vs. the free 1 TB (1,024 GB)
   const month = F.refreshMonth.value, freeQ = F.bqFreeQuery.value * 1024
-  const FW = 690, PW = 150, qx = (gb) => (gb / freeQ) * FW
+  const W = 770, H = 250, maxT = 2, maxC = 7
+  const x = (tb) => (tb / maxT) * W, y = (usd) => H - (usd / maxC) * H
+  const here = x(month / freeQ), limit = x(1), top = F.bqQueryOver.value // bill at 2 TB
   const share = (month / freeQ) * 100, times = Math.round(freeQ / month)
   const q = step >= 1
   const big = (n, l, col) => (
@@ -159,23 +161,30 @@ export function FreeTier({ s }) {
     <div style={panel}>
       <div>
         <div style={{ display: 'flex', gap: 64 }}>
-          {big(F.refreshRead.label, 'read per refresh', ENTITY.bigquery)}
-          {big(F.refreshMonth.label, 'a month at most', ENTITY.bigquery)}
+          {big(F.refreshRead.label, 'read per refresh', ENTITY.powerbi)}
+          {big(F.refreshMonth.label, 'a month at most', ENTITY.powerbi)}
           {big(F.bqFreeQuery.label, 'free every month', C.ink)}
         </div>
-        <svg width={FW + PW + 40} height="200" viewBox={`-10 -70 ${FW + PW + 40} 200`} style={{ marginTop: 60, overflow: 'visible' }}>
-          <defs>
-            <pattern id="pay-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="12" stroke={C.accent} strokeWidth="3" strokeOpacity=".22" /></pattern>
-          </defs>
-          <rect x={FW} y="0" width={PW} height="70" fill="url(#pay-hatch)" stroke={C.accent} strokeWidth="2.5" strokeDasharray="7 6" />
-          <rect x="0" y="0" width={FW} height="70" rx="6" fill="none" stroke={ENTITY.bigquery} strokeWidth="2.5" />
-          <rect x="0" y="0" width={qx(month)} height="70" rx="6" fill={ENTITY.bigquery} />
-          <path d={`M${qx(month) / 2} -8 L${qx(month) / 2} -40 L44 -40`} fill="none" stroke={C.ink} strokeWidth="2" />
-          <text x="54" y="-32" fontSize="24" fontWeight="600">HHC: {F.refreshMonth.label} at most, {share.toFixed(1)}% of what is free</text>
-          <text x={(qx(month) + FW) / 2} y="44" textAnchor="middle" fontSize="26" fontWeight="600" fill={ENTITY.bigquery}>Free: {Math.floor(100 - share)}% still unused</text>
-          <text x={FW + PW / 2} y="44" textAnchor="middle" fontSize="26" fontWeight="600" fill={C.accent}>Paid</text>
-          <text x={FW + PW} y="-32" textAnchor="end" fontSize="22" fontWeight="600" fill={C.accent}>{F.bqQueryOver.label} per extra TB</text>
-          {[[0, '0 GB'], [500, '500 GB'], [freeQ, '1 TB (1,024 GB)']].map(([g, l]) => <text key={l} x={qx(g)} y="106" textAnchor={g ? 'middle' : 'start'} fontSize="20" className="t-mono" opacity=".55">{l}</text>)}
+        <svg width={W + 100} height={H + 110} viewBox={`-70 -30 ${W + 100} ${H + 110}`} style={{ marginTop: 34, overflow: 'visible' }}>
+          <rect x="0" y="0" width={limit} height={H} fill={ENTITY.powerbi} opacity=".1" />
+          <rect x={limit} y="0" width={W - limit} height={H} fill={C.accent} opacity=".07" />
+          <text x="18" y="34" fontSize="24" fontWeight="600">Free</text>
+          <text x={limit + 18} y="34" fontSize="24" fontWeight="600" fill={C.accent}>Paid: {F.bqQueryOver.label} per extra TB</text>
+          <line x1={limit} x2={limit} y1="0" y2={H} stroke={C.accent} strokeWidth="2" strokeDasharray="7 6" />
+          {[0, 5].map((v) => <text key={v} x="-14" y={y(v) + 7} textAnchor="end" fontSize="20" className="t-mono" opacity=".55">${v}</text>)}
+          <text x="-14" y="-8" textAnchor="end" fontSize="20" className="t-mono" opacity=".55">bill</text>
+          {[0, 1, 2].map((v) => <text key={v} x={x(v)} y={H + 34} textAnchor={v ? 'middle' : 'start'} fontSize="20" className="t-mono" opacity=".55">{v} TB</text>)}
+          <text x={W} y={H + 68} textAnchor="end" fontSize="20" className="t-mono" opacity=".55">data read per month →</text>
+          <line x1="0" y1={H} x2={limit} y2={H} stroke={ENTITY.powerbi} strokeWidth="8" strokeLinecap="round" />
+          <line x1={limit} y1={H} x2={W} y2={y(top)} stroke={C.accent} strokeWidth="4" />
+          <circle cx={W} cy={y(top)} r="8" fill={C.accent} />
+          <line x1={here + 26} x2={limit - 14} y1={H - 34} y2={H - 34} stroke={C.ink} strokeWidth="2" />
+          <path d={`M${limit - 24} ${H - 41} L${limit - 12} ${H - 34} L${limit - 24} ${H - 27}`} fill="none" stroke={C.ink} strokeWidth="2" />
+          <text x={(here + limit) / 2 + 8} y={H - 48} textAnchor="middle" fontSize="22">{Math.floor(100 - share)}% still unused</text>
+          <line x1={here} x2={here} y1={H - 14} y2={H - 108} stroke={C.ink} strokeWidth="2" />
+          <text x={here} y={H - 148} fontSize="28" fontWeight="700">HHC is here</text>
+          <text x={here} y={H - 118} fontSize="22">{F.refreshMonth.label} a month at most, $0</text>
+          <circle cx={here} cy={H} r="15" fill={ENTITY.powerbi} stroke={C.ink} strokeWidth="3" />
         </svg>
       </div>
       {bullets([
