@@ -190,8 +190,8 @@ export function FreeTier({ s }) {
       {bullets([
         <>Opening or filtering the dashboard <b>does not trigger a refresh</b>; Power BI shows its own copy of the data.</>,
         <>Power BI’s <b>maximum is {F.refreshMaxDay.label} refreshes a day</b>.</>,
-        <>Each refresh only queries the <b>{F.martTables.label} tables in hhc_marts</b> (slide {slideNo('app-marts')}).</>,
-        <>Website traffic is {F.refreshWebShare.label} of each refresh, so it is the one to watch as data grows.</>,
+        <>Each refresh only queries the <b>{F.martTables.label} tables in hhc_marts</b>.</>,
+        <>Beyond {F.bqFreeQuery.label}, queries cost <b>{F.bqQueryOver.label} per TB</b>.</>,
       ])}
     </div>
   )

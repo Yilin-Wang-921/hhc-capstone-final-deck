@@ -349,11 +349,6 @@
       "label": "57 GB",
       "src": "bqConsole"
     },
-    "refreshWebShare": {
-      "value": 63,
-      "label": "63%",
-      "src": "bqConsole"
-    },
     "bqStorageOver": {
       "value": 0.02,
       "label": "$0.02",
