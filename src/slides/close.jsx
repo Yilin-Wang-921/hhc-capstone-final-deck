@@ -134,7 +134,7 @@ export function Takeaways({ s }) {
   const card = { display: 'flex', flexDirection: 'column', padding: 44 }
   return (
     <Frame s={s} theme="dark" window="Year-one costs · integrity checks" sources={['research', 'buildLog']}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 36, height: '100%', alignItems: 'center' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gridTemplateRows: 'auto', gap: 36, height: '100%', alignContent: 'center', alignItems: 'stretch' }}>
         <R at={1} className="card" style={card}>
           <div className="kicker">01 · Cost</div>
           <div style={{ height: 300, display: 'flex', alignItems: 'center' }}><span className="hero" style={{ fontSize: 220, color: '#8fb0cf' }}>$0</span></div>
@@ -143,11 +143,11 @@ export function Takeaways({ s }) {
         </R>
         <R at={2} className="card" style={card}>
           <div className="kicker">02 · Decision</div>
-          <div style={{ height: 300, display: 'flex', alignItems: 'flex-end', gap: 40, paddingBottom: 10, marginTop: 10 }}>
+          <div style={{ height: 300, display: 'flex', alignItems: 'flex-end', gap: 40, paddingBottom: 34 }}>
             {[['Looker', 0, ENTITY.looker], ['Power BI', 504, ENTITY.powerbi]].map(([n, v, c]) => (
               <div key={n} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                 <span className="disp" style={{ fontSize: 40, fontWeight: 600 }}>${v}</span>
-                <div style={{ width: 130, height: v ? 170 : 6, background: c, marginTop: 10, borderRadius: 2 }} />
+                <div style={{ width: 130, height: v ? 140 : 6, background: c, marginTop: 10, borderRadius: 2 }} />
                 <span className="mono" style={{ fontSize: 20, opacity: .65, marginTop: 10 }}>{n}</span>
               </div>
             ))}
