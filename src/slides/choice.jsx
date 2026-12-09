@@ -128,13 +128,13 @@ export function FreeTier({ s }) {
   const bullets = (items) => (
     <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 26 }}>
       {items.map((b, k) => (
-        <li key={k} style={{ display: 'grid', gridTemplateColumns: '26px 1fr', gap: 14, fontSize: 26, lineHeight: 1.35 }}>
-          <span style={{ width: 10, height: 10, borderRadius: 5, background: C.ink, marginTop: 13 }} /><span>{b}</span>
+        <li key={k} style={{ display: 'grid', gridTemplateColumns: '26px 1fr', gap: 14, fontSize: 32, lineHeight: 1.35 }}>
+          <span style={{ width: 11, height: 11, borderRadius: 6, background: C.ink, marginTop: 16 }} /><span>{b}</span>
         </li>
       ))}
     </ul>
   )
-  const panel = { width: 1696, flex: 'none', display: 'grid', gridTemplateColumns: '880px 1fr', gap: 90, alignItems: 'center', height: '100%' }
+  const panel = { width: 1696, flex: 'none', display: 'grid', gridTemplateColumns: '880px 1fr', gap: 70, alignItems: 'center', height: '100%' }
   const storage = (
     <div style={panel}>
       <div>
@@ -190,7 +190,7 @@ export function FreeTier({ s }) {
       {bullets([
         <>Opening or filtering the dashboard <b>does not trigger a refresh</b>; Power BI shows its own copy of the data.</>,
         <>Power BI allows a <b>maximum of {F.refreshMaxDay.label} refreshes a day</b>.</>,
-        <>Each refresh only queries tables in <b>hhc_marts</b>.</>,
+        <>Each refresh only queries the <b>{F.martTables.label} tables in hhc_marts</b> (slide {slideNo('app-marts')}).</>,
         <>Website traffic is {F.refreshWebShare.label} of each refresh, so it is the one to watch as data grows.</>,
       ])}
     </div>

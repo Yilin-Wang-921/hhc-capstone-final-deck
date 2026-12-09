@@ -241,7 +241,7 @@
       "seconds": 40,
       "steps": 1,
       "headline": "BigQuery's free tier covers HHC's current data.",
-      "script": "BigQuery's free tier has two parts. First, storage: {{bqFreeStorage}} free every month, and everything we loaded takes just {{hhcStorage}}. (Click.) Second, queries: {{bqFreeQuery}} free every month. Power BI keeps its own copy of the data, so opening the dashboard does not trigger a refresh. Each refresh queries only our report-ready tables, about {{refreshRead}} each time, and Power BI allows a maximum of eight a day. Even at that maximum, it is about {{refreshMonth}} a month, under six percent of what is free."
+      "script": "BigQuery's free tier has two parts. First, storage: {{bqFreeStorage}} free every month, and everything we loaded takes just {{hhcStorage}}. (Click.) Second, queries: {{bqFreeQuery}} free every month. Power BI keeps its own copy of the data, so opening the dashboard does not trigger a refresh. Each refresh queries only our {{martTables}} report-ready tables, about {{refreshRead}} each time, and Power BI allows a maximum of eight a day. Even at that maximum, it is about {{refreshMonth}} a month, under six percent of what is free."
     },
     {
       "id": "configs",
@@ -583,6 +583,16 @@
       "steps": 0,
       "appendix": true,
       "headline": "Appendix G · How we built this presentation",
+      "script": ""
+    },
+    {
+      "id": "app-marts",
+      "section": "appendix",
+      "presenter": null,
+      "seconds": 0,
+      "steps": 0,
+      "appendix": true,
+      "headline": "Appendix H · Storage and query size by table",
       "script": ""
     }
   ]

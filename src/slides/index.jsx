@@ -22,5 +22,5 @@ export default {
   consolidate: D.Consolidate, location: D.Location, webpage: D.WebPage, period: D.Period,
   'div-close': div('bottles.jpg', '50% 50%'),
   looker: Cl.Looker, toolchoice: Cl.ToolChoice, beforeafter: Cl.BeforeAfter, recap: Cl.Recap, takeaways: Cl.Takeaways, limitations: Cl.Limitations, recs: Cl.Recs, future: Cl.Future, qa: Cl.QA, deliverables: Cl.Deliverables, behind: Cl.Behind,
-  'app-costs': A.AppCosts, 'app-free': A.AppFree, 'app-tables': A.AppTables, 'app-grants': A.AppGrants, 'app-method': A.AppMethod, 'app-refs': A.AppRefs,
+  'app-costs': A.AppCosts, 'app-free': A.AppFree, 'app-tables': A.AppTables, 'app-grants': A.AppGrants, 'app-method': A.AppMethod, 'app-refs': A.AppRefs, 'app-marts': A.AppMarts,
 }

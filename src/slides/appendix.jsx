@@ -51,6 +51,36 @@ export function AppTables({ s }) {
   )
 }
 
+export function AppMarts({ s }) {
+  // [table, contents, rows, MB read per refresh]
+  const rows = [
+    ['ga4_web_traffic', 'Website traffic detail (Google Analytics)', F.ga4Rows.label, 151],
+    ['fact_attendance_daily', 'ACME check-ins by day and site', '2,271', 18],
+    ['ga4_pages', 'Website traffic by page (Google Analytics)', '96,122', 10],
+    ['fact_sales', 'Shopify sales by day and product (mock)', '5,346', 10],
+    ['pghhistory_daily', 'Prior-year attendance, weather, convention events', '1,155', 10],
+    ['fact_visitation_weekly', 'Weekly attendance and revenue summary', '424', 10],
+    ['fact_ads_spend', 'Google Ads spend by day and campaign', '138', 10],
+    ['acme_rad_staycation_tickets', 'RAD Staycation check-ins', '131', 10],
+    ['dim_product', 'Shopify products (mock)', '29', 10],
+    ['dim_date', 'Calendar', F.calendarDays.label, 0],
+    ['dim_site', 'History Center, Fort Pitt, Meadowcroft', '3', 0],
+  ]
+  return (
+    <Frame s={s} theme="light" head={s.headline} headClass="sm" window="hhc_marts, Dec 2026" sources={['bqConsole', 'buildLog']} bodyStyle={{ marginTop: 26 }}>
+      <Table head={['Table', 'Contents', 'Rows', 'Storage', 'Read per refresh']} widths="440px 1fr 200px 200px 260px" size={22} pad={6}
+        rows={[
+          ...rows.map(([a, b, n, mb]) => [<span className="mono">{a}</span>, b, n, '0 MB', `${mb} MB`]),
+          [<b>Total</b>, <b>{rows.length} tables</b>, '', <b>0 MB</b>, <b>{rows.reduce((x, r) => x + r[3], 0)} MB (~{F.refreshRead.label})</b>],
+        ]} />
+      <div style={{ fontSize: 22, lineHeight: 1.4, marginTop: 16, opacity: .78 }}>
+        <b>Storage:</b> these tables are views, so they hold no data. HHC’s {F.hhcStorage.label} sits in the source tables behind them.<br />
+        <b>Read per refresh:</b> BigQuery counts at least 10 MB per table. dim_date and dim_site are built into the view, so they count as 0.
+      </div>
+    </Frame>
+  )
+}
+
 export function AppGrants({ s }) {
   return (
     <Frame s={s} theme="light" head={s.headline} headClass="sm" window="None guaranteed · confirm with funders" sources={['grants']}>
