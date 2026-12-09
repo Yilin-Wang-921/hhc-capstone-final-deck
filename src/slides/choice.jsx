@@ -120,7 +120,6 @@ export function FreeTier({ s }) {
   const W = 770, H = 250, maxT = 4, maxC = 22
   const x = (tb) => (tb / maxT) * W, y = (usd) => H - (usd / maxC) * H
   const here = x(month / freeQ), limit = x(1), bill = (tb) => Math.max(0, tb - 1) * F.bqQueryOver.value
-  const share = (month / freeQ) * 100
   const q = step >= 1
   const big = (n, l, col) => (
     <div><div className="hero" style={{ fontSize: 80, color: col }}>{n}</div><div style={{ fontSize: 24, opacity: .7, marginTop: 4 }}>{l}</div></div>
@@ -178,9 +177,6 @@ export function FreeTier({ s }) {
           <line x1="0" y1={H} x2={limit} y2={H} stroke={ENTITY.powerbi} strokeWidth="8" strokeLinecap="round" />
           <line x1={limit} y1={H} x2={W} y2={y(bill(maxT))} stroke={C.accent} strokeWidth="4" />
           {[2, 3, 4].map((v) => <g key={v}><circle cx={x(v)} cy={y(bill(v))} r="8" fill={C.accent} /><text x={x(v) - 14} y={y(bill(v)) - 14} textAnchor="end" fontSize="22" fontWeight="600" fill={C.accent}>{money(bill(v))}</text></g>)}
-          <line x1={here + 26} x2={limit - 14} y1={H - 34} y2={H - 34} stroke={C.ink} strokeWidth="2" />
-          <path d={`M${limit - 24} ${H - 41} L${limit - 12} ${H - 34} L${limit - 24} ${H - 27}`} fill="none" stroke={C.ink} strokeWidth="2" />
-          <text x={(here + limit) / 2 + 8} y={H - 48} textAnchor="middle" fontSize="22">{Math.floor(100 - share)}% unused</text>
           <line x1={here} x2={here} y1={H - 14} y2={H - 108} stroke={C.ink} strokeWidth="2" />
           <text x={here} y={H - 148} fontSize="28" fontWeight="700">HHC is here</text>
           <text x={here} y={H - 118} fontSize="22">{F.refreshMonth.label}, $0</text>
@@ -199,7 +195,7 @@ export function FreeTier({ s }) {
     <span className="mono" style={{ fontSize: 21, padding: '8px 18px', borderRadius: 20, border: `2px solid ${on ? C.ink : 'rgba(0,0,0,.2)'}`, background: on ? C.ink : 'none', color: on ? C.paper : C.ink, opacity: on ? 1 : .55, transition: 'all .5s ease' }}>{n} · {l}</span>
   )
   return (
-    <Frame s={s} theme="light" window="Per month · 1 TB = 1,024 GB" sources={['bqPricing', 'bqConsole', 'pbiLicensing']}>
+    <Frame s={s} theme="light" sources={['bqPricing', 'bqConsole', 'pbiLicensing']}>
       {print ? (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, height: '100%' }}>
           <div style={{ zoom: .47 }}>{storage}</div><div style={{ zoom: .47 }}>{queries}</div>
