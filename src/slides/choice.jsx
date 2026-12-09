@@ -195,7 +195,7 @@ export function FreeTier({ s }) {
     <span className="mono" style={{ fontSize: 21, padding: '8px 18px', borderRadius: 20, border: `2px solid ${on ? C.ink : 'rgba(0,0,0,.2)'}`, background: on ? C.ink : 'none', color: on ? C.paper : C.ink, opacity: on ? 1 : .55, transition: 'all .5s ease' }}>{n} · {l}</span>
   )
   return (
-    <Frame s={s} theme="light" sources={['bqPricing', 'bqConsole', 'pbiLicensing']}>
+    <Frame s={s} theme="light" window={`Data as of ${F.bqAsOf.label}`} sources={['bqPricing', 'bqConsole', 'pbiLicensing']}>
       {print ? (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, height: '100%' }}>
           <div style={{ zoom: .47 }}>{storage}</div><div style={{ zoom: .47 }}>{queries}</div>

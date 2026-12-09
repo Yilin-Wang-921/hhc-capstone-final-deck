@@ -50,7 +50,7 @@ export function AppTables({ s }) {
     ['dim_product', 'Shopify products (mock)', `${F.shopifyProducts.label} products`, F.shopifyProducts.label, 10],
   ]
   return (
-    <Frame s={s} theme="light" head={s.headline} headClass="sm" window="Marts layer, Dec 2026" sources={['buildLog', 'bqConsole']} bodyStyle={{ marginTop: 22 }}>
+    <Frame s={s} theme="light" head={s.headline} headClass="sm" window={`Data as of ${F.bqAsOf.label} (row counts: Dec 1)`} sources={['buildLog', 'bqConsole']} bodyStyle={{ marginTop: 22 }}>
       <Table head={['Table', 'Contents', 'Volume', 'Rows', 'Read per refresh']} widths="385px 425px 1fr 150px 240px" size={21} pad={3}
         rows={[
           ...rows.map(([n, d, v, r, mb]) => [<span className="mono">{n}</span>, d, v, r, `${mb} MB`]),
